@@ -3,6 +3,7 @@ using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Mobs.Bosses.Necromancy;
 using ArcTwilightForest.Mobs.Bosses.Snake;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
@@ -19,6 +20,7 @@ internal static class TwilightBosses
     private static readonly List<Block> s_spawners = new();
 
     internal static BossKind Naga { get; private set; }
+    internal static BossKind Lich { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -29,7 +31,15 @@ internal static class TwilightBosses
             new MobVoice { Ambient = MobVoice.Sound("naga", "hiss"), Hurt = nagaHurt, Death = nagaHurt }, 0xA4D316,
             0x1B380B, Landmark.NagaCourtyard, 0x5E9916,
             new BossSummons(level => new Naga(level), ParticleType.ParticleCrit) { IsFarSighted = true });
+        Naga.Mob.MakeFallProof();
         Snake.Naga.DefineData(Naga.Mob.GameType);
+        Lich = Add("lich", Build<Lich>((type, level) => new Lich(level), 0.8f, 2.5f),
+            new MobVoice
+            {
+                Ambient = BossSounds.LichAmbient, Hurt = MobVoice.Sound("lich", "hurt"),
+                Death = MobVoice.Sound("lich", "death")
+            }, 0xACA489, 0x360472, Landmark.LichTower, 0xFF0000, new LichSummons());
+        TwilightLich.Register();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
     }
 
@@ -39,7 +49,7 @@ internal static class TwilightBosses
     private static BossKind Add<T>(string name, ArcEntityTypeBuilder<T> builder, MobVoice voice, int shell, int spots,
         Landmark lair, uint tint, BossSummons summons) where T : Mob
     {
-        var boss = new BossKind(MobRegistry.Add(name, builder, voice, shell, spots).MakeFallProof(), lair, tint);
+        var boss = new BossKind(MobRegistry.Add(name, builder, voice, shell, spots), lair, tint);
         boss.Spawner = BuildingBlocks.Add(name + "_boss_spawner", new BossSpawnerBlock(summons),
             ArcBlockSettings.Of(Material.Stone).Strength(-1.0f, SpawnerResistance).Sounds(SoundType.Metal).NonOpaque());
         s_spawners.Add(boss.Spawner);

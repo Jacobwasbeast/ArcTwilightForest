@@ -30,6 +30,10 @@ internal static class TwilightScepters
     internal static ParticleType ShieldShard { get; private set; }
     internal static Item ExanimateEssence { get; private set; }
     internal static Item MysticCrown { get; private set; }
+    internal static Item TwilightScepter { get; private set; }
+    internal static Item LifeScepter { get; private set; }
+    internal static Item ZombieScepter { get; private set; }
+    internal static Item FortificationScepter { get; private set; }
 
     internal static void Register()
     {
@@ -47,11 +51,11 @@ internal static class TwilightScepters
             new ExanimateEssenceItem().SetMaxStackSize(EssenceStack), TwilightShelves.Items);
         MysticCrown = Add("mystic_crown",
             new ArcItemSettings().EquipmentSlot(stack => EquipmentSlot.Head).Apply(new MysticCrownItem()));
-        Item twilight = Add("twilight_scepter", new TwilightScepterItem());
-        Add("lifedrain_scepter", new LifeScepterItem());
-        Add("zombie_scepter", new ZombieScepterItem());
-        Add("fortification_scepter", new FortificationScepterItem());
-        DispenserBlock.DispenserRegistry.Add(twilight, new TwilightScepterDispensing());
+        TwilightScepter = Add("twilight_scepter", new TwilightScepterItem());
+        LifeScepter = Add("lifedrain_scepter", new LifeScepterItem());
+        ZombieScepter = Add("zombie_scepter", new ZombieScepterItem());
+        FortificationScepter = Add("fortification_scepter", new FortificationScepterItem());
+        DispenserBlock.DispenserRegistry.Add(TwilightScepter, new TwilightScepterDispensing());
         CraftingRecipeTypeRegistry.Register(new Identifier(TwilightForestMod.Id, "scepter_repair"),
             ScepterRepairRecipe.Read);
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("essence_repair_recipe"),

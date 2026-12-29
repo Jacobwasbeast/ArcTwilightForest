@@ -45,6 +45,8 @@ public abstract class ForestBoss : ForestMonster, IHomebound
 
     internal BlockPos ChestSpot => Home.IsIn(Level) ? Home.Center.Value.Below() : new BlockPos(this);
 
+    protected virtual bool HasBar => true;
+
     private protected virtual BossBarColor BarTint => Boss.Tint;
 
     protected virtual BossBarOverlay BarOverlay => BossBarOverlay.Progress;
@@ -74,7 +76,8 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     public override void StartSeenByPlayer(Player player)
     {
         base.StartSeenByPlayer(player);
-        _bar.AddPlayer(player, 0);
+        if (HasBar)
+            _bar.AddPlayer(player, 0);
     }
 
     public override void StopSeenByPlayer(Player player)
@@ -94,6 +97,7 @@ public abstract class ForestBoss : ForestMonster, IHomebound
         if (!Level.IsClientSide && Level.GetDifficulty() == Difficulty.Peaceful)
         {
             RestoreSpawner();
+            Leave();
             Remove();
             return;
         }
@@ -104,7 +108,7 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     public override void CustomServerAiStep()
     {
         base.CustomServerAiStep();
-        UpdateBar();
+        _bar.SetPercent(GetBarShare());
     }
 
     public override void DropAllDeathLoot(bool hitByPlayer, int lootingLevel, DamageSource source)
@@ -126,13 +130,14 @@ public abstract class ForestBoss : ForestMonster, IHomebound
 
         if (!IsDeathOver)
         {
-            UpdateBar();
+            _bar.SetPercent(GetBarShare());
             return;
         }
 
         Level.BroadcastEntityEvent(this, VanishEvent, 0);
         if (LeavesSpoils)
             _spoils.Deposit(this, ChestSpot, PickChest());
+        Leave();
         Remove();
     }
 
@@ -196,7 +201,11 @@ public abstract class ForestBoss : ForestMonster, IHomebound
 
     protected virtual void Vanish() => Puff(X, Y, Z, ParticleType.ParticleExplode);
 
-    protected virtual void UpdateBar() => _bar.SetPercent(GetHealth() / GetMaxHealth());
+    protected virtual void Leave()
+    {
+    }
+
+    protected virtual float GetBarShare() => GetHealth() / GetMaxHealth();
 
     protected void RefreshBarStyle()
     {

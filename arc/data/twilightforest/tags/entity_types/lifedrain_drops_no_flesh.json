@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:wither_skeleton",
+    "minecraft:slime",
+    "minecraft:magma_cube",
+    "minecraft:blaze",
+    "minecraft:iron_golem",
+    "minecraft:phantom",
+    "minecraft:shulker",
+    "minecraft:skeleton_horse",
+    "minecraft:snow_golem",
+    "minecraft:vex",
+    "minecraft:wither",
+    "twilightforest:skeleton_druid",
+    "twilightforest:carminite_golem",
+    "twilightforest:death_tome",
+    "twilightforest:ice_crystal",
+    "twilightforest:lich",
+    "twilightforest:mosquito_swarm",
+    "twilightforest:snow_guardian",
+    "twilightforest:stable_ice_core",
+    "twilightforest:unstable_ice_core",
+    "twilightforest:wraith"
+  ]
+}

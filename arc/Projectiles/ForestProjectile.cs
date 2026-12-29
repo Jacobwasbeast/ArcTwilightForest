@@ -27,6 +27,9 @@ public abstract class ForestProjectile : ThrowableProjectile
 
     public sealed override bool OnHit(HitResult result)
     {
+        if (result.Entity is { } target &&
+            (!CanHit(target) || (target is IShotDeflector deflector && deflector.Deflects(this))))
+            return false;
         if (CanBeParried && Parrying.FindBlocker(this, result) is { } blocker)
         {
             Parrying.Deflect(this, blocker);
@@ -49,6 +52,8 @@ public abstract class ForestProjectile : ThrowableProjectile
         else
             base.HandleEntityEvent(@event, data);
     }
+
+    protected virtual bool CanHit(Entity target) => true;
 
     protected virtual void HitEntity(Entity target)
     {

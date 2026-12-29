@@ -1,3 +1,4 @@
+using System;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Models.Monsters;
 using ConsolesForever.Client.Renderer.Entities;
@@ -6,17 +7,20 @@ using ConsolesForever.Client.Renderer.Textures;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 
-namespace ArcTwilightForest.Rendering.Scepters;
+namespace ArcTwilightForest.Rendering.Mobs;
 
-internal sealed class LoyalZombieRenderer : HumanoidMobRenderer
+internal sealed class TintedZombieRenderer : HumanoidMobRenderer
 {
     private const float Shadow = 0.5f;
-    private const float Tint = 0.25f;
 
     private static readonly ResourceLocation s_texture = new(TextureName.MobZombie);
 
-    internal LoyalZombieRenderer(EntityRenderDispatcher dispatcher) : base(dispatcher, new ZombieModel(), Shadow)
+    private readonly Func<LivingEntity, float> _tint;
+
+    internal TintedZombieRenderer(EntityRenderDispatcher dispatcher, Func<LivingEntity, float> tint)
+        : base(dispatcher, new ZombieModel(), Shadow)
     {
+        _tint = tint;
     }
 
     public override ResourceLocation GetTextureLocation(Entity entity) => s_texture;
@@ -26,7 +30,8 @@ internal sealed class LoyalZombieRenderer : HumanoidMobRenderer
     public override void RenderModel(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks,
         float netHeadYaw, float headPitch, float scale)
     {
-        GlStateManager.Color4f(Tint, 1.0f, Tint, 1.0f);
+        float tint = _tint(entity);
+        GlStateManager.Color4f(tint, 1.0f, tint, 1.0f);
         base.RenderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
         GlStateManager.Color4f(1.0f, 1.0f, 1.0f, 1.0f);
     }

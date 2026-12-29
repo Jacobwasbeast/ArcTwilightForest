@@ -1,3 +1,4 @@
+using ArcTwilightForest.Mobs;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Damage;
@@ -24,18 +25,11 @@ internal static class LifeHarvest
 
     internal static void Finish(LivingEntity target, DamageSource drain)
     {
-        if (HasFlesh(target))
-        {
-            int flesh = target.Random.NextInt(MostFlesh + 1);
-            if (flesh > 0)
-                target.SpawnAtLocation(new ItemInstance(ConsolesForever.Items.Items.RottenFlesh, flesh), 0.0f);
-            ShowCrumbs(target);
-        }
-
+        int flesh = HasFlesh(target) ? target.Random.NextInt(MostFlesh + 1) : 0;
+        if (flesh > 0)
+            target.SpawnAtLocation(new ItemInstance(ConsolesForever.Items.Items.RottenFlesh, flesh), 0.0f);
         (target as Mob)?.SpawnAnim();
-        if (target.GetDeathSound() is { } cry)
-            target.Level.PlaySound(null, target.X, target.Y, target.Z, cry, SoundSource.Hostile, 1.0f,
-                target.GetVoicePitch(), Sounds.TwilightSounds.Range);
+        Shatter(target);
         if (target is Player)
         {
             target.InvulnerableTime = 0;
@@ -48,7 +42,16 @@ internal static class LifeHarvest
         }
     }
 
-    private static bool HasFlesh(LivingEntity target) => target is not (AbstractSkeleton or Golem);
+    internal static void Shatter(LivingEntity target)
+    {
+        if (HasFlesh(target))
+            ShowCrumbs(target);
+        if (target.GetDeathSound() is { } cry)
+            target.Level.PlaySound(null, target.X, target.Y, target.Z, cry, SoundSource.Hostile, 1.0f,
+                target.GetVoicePitch(), Sounds.TwilightSounds.Range);
+    }
+
+    private static bool HasFlesh(LivingEntity target) => !MobTag.Fleshless.Contains(target);
 
     private static void ShowCrumbs(LivingEntity target)
     {

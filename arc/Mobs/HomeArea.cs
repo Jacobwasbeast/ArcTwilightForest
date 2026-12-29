@@ -41,16 +41,16 @@ internal sealed class HomeArea
         _dimension = level.Dimension.GetDimensionType().Id;
     }
 
-    internal bool Contains(Entity entity)
+    internal bool Contains(Entity entity) => Contains(entity.Level, entity.X, entity.Y, entity.Z);
+
+    internal bool Contains(Level level, double x, double y, double z)
     {
-        if (Center is not { } center || !IsIn(entity.Level))
+        if (Center is not { } center || !IsIn(level))
             return true;
         return _boxHeight > 0
-            ? Math.Abs(center.X - Mth.Floor(entity.X)) <= _radius &&
-              Math.Abs(center.Z - Mth.Floor(entity.Z)) <= _radius &&
-              Math.Abs(center.Y - Mth.Floor(entity.Y)) <= _boxHeight
-            : (entity.Y > _lowest && entity.Y < _highest &&
-                center.DistSqr(entity.X, entity.Y, entity.Z) < _radius * _radius);
+            ? Math.Abs(center.X - Mth.Floor(x)) <= _radius && Math.Abs(center.Z - Mth.Floor(z)) <= _radius &&
+              Math.Abs(center.Y - Mth.Floor(y)) <= _boxHeight
+            : y > _lowest && y < _highest && center.DistSqr(x, y, z) < _radius * _radius;
     }
 
     internal bool IsIn(Level level) =>

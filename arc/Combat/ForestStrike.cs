@@ -1,3 +1,4 @@
+using ArcTwilightForest.Mobs.Bosses.Necromancy;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Damage;
 using ConsolesForever.Network.Packets.Clientbound;
@@ -59,6 +60,16 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
 
     internal static ForestStrike StaleSandwich(Entity attacker) =>
         new("{0} was turned into a stale sandwich by {1}", attacker, attacker);
+
+    internal static DamageSource Bolt(Entity direct, Entity attacker) =>
+        Cast(attacker is Lich
+            ? "The Lich's aim was better than {0}"
+            : "The Lich and {1} had better aim than {0}", direct, attacker);
+
+    internal static DamageSource Bomb(Entity direct, Entity attacker) =>
+        Cast(attacker is Lich
+            ? "{0} succumbed to the Lich's explosive magic"
+            : "{0} succumbed to the Lich's explosive magic while escaping {1}", direct, attacker).SetExplosion();
 
     internal static DamageSource Remains(Entity remains, bool isOwn) =>
         new ForestStrike(isOwn
