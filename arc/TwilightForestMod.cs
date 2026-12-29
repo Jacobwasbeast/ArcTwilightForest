@@ -41,6 +41,7 @@ using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Records;
 using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Scepters;
+using ArcTwilightForest.Shelves;
 using ArcTwilightForest.Sounds;
 using ArcTwilightForest.Terrain;
 using ArcTwilightForest.Thorns;
@@ -70,6 +71,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightJars.Register();
         TwilightRacks.Register();
         TwilightMasonry.Register();
+        TwilightShelving.Register();
         TwilightBanisters.Register();
         TwilightHollowLogs.Register();
         TwilightIronwork.Register();

@@ -27,6 +27,7 @@ internal static class TwilightModels
     private const string ForceField = "twilightforest:force_field";
     private const string Giant = "twilightforest:giant_block";
     private const string PerView = "neoforge:separate_transforms";
+    private const string Carpet = "twilightforest:royal_rags";
     private const string Travellers = "twilightforest:travellers_gear";
     private const string MossPatch = "block/moss_patch";
     private const string CloverPatch = "block/clover_patch";
@@ -106,6 +107,8 @@ internal static class TwilightModels
                 return model;
             case Joined:
                 return JoinedTextures.Describe(id.GetPath(), model);
+            case Carpet:
+                return JoinedTextures.DescribeCarpet(id, model);
             case Giant:
                 return DescribeGiant(model);
             case PerView:

@@ -11,19 +11,22 @@ internal sealed class JoinedStyle
     private readonly List<string> _names;
     private Block[] _blocks;
 
-    internal JoinedStyle(string joinedTexture, List<string> names, bool hasBase, int tint, int emission)
+    internal JoinedStyle(string joinedTexture, List<string> names, bool hasBase, int tint, int emission,
+        bool isCarpet = false)
     {
         JoinedTexture = joinedTexture;
         _names = names;
         HasBase = hasBase;
         Tint = tint;
         Emission = emission;
+        IsCarpet = isCarpet;
     }
 
     internal string JoinedTexture { get; }
     internal bool HasBase { get; }
     internal int Tint { get; }
     internal int Emission { get; }
+    internal bool IsCarpet { get; }
 
     internal bool Joins(Block block)
     {

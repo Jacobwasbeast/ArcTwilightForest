@@ -12,6 +12,7 @@ internal static class TwilightMasonry
 {
     private const int StoneLevel = 1;
     private const int DiamondLevel = 3;
+    private const float CarpetHardness = 0.1f;
     private const float StoneHardness = 1.5f;
     private const float StoneResistance = 6.0f;
     private const float AncientHardness = 100.0f;
@@ -63,6 +64,9 @@ internal static class TwilightMasonry
 
     private static void RegisterCanopyRoom()
     {
+        BuildingBlocks.Add("coronation_carpet", new RoyalCarpetBlock(),
+            ArcBlockSettings.Of(Material.ClothDecoration, MaterialColor.ColorRed).Strength(CarpetHardness)
+                .Sounds(SoundType.Cloth).NonOpaque());
         CanopyWindow = BuildingBlocks.Add("canopy_window", new ClearBlock("canopy_window"), Glazed());
         CanopyPane = BuildingBlocks.Add("canopy_window_pane",
             new ThinFenceBlock("canopy_window", "canopy_window", Material.Glass), Glazed());

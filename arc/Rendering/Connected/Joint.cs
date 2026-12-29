@@ -4,7 +4,7 @@ internal readonly record struct Joint(bool IsJoined, float U, float V, float Wid
 {
     internal const int Count = 5;
 
-    private const float Whole = 16.0f;
+    internal const float Whole = 16.0f;
     private const float Half = 8.0f;
 
     private static readonly Joint[] s_joints =

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Arc.Api.Client.Models;
+using Arc.Api.Util;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Renderer.Textures;
 using ConsolesForever.Util.Io;
@@ -42,6 +43,14 @@ internal static class JoinedTextures
         AppendCube(text, "#overlay", string.Create(CultureInfo.InvariantCulture,
             $",\"tintindex\":{style.Tint},\"neoforge_data\":{{\"block_light\":{style.Emission}}}"));
         return ModelLoadingContext.Parse(text.Append("]}").ToString());
+    }
+
+    internal static JsonValue DescribeCarpet(Identifier id, JsonValue model)
+    {
+        model.Members.Remove("loader");
+        s_styles[id.GetPath()] = new JoinedStyle(model.Members["textures"].Members["wool_ctm"].Text,
+            new List<string> { id.GetNamespace() + ":" + id.GetPath()["block/".Length..] }, false, -1, 0, true);
+        return model;
     }
 
     internal static JavaBakedModel Join(string path, IIconRegister atlas, JavaBakedModel model)
