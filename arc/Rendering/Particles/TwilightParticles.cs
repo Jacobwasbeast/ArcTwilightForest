@@ -1,4 +1,5 @@
 using Arc.Api.Client.Particles;
+using ArcTwilightForest.Candles;
 using ArcTwilightForest.Castle;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Critters;
@@ -25,6 +26,9 @@ internal static class TwilightParticles
         factories.Register(CloudPuffs.Puff, new CloudPuffProvider());
         factories.Register(JetSparks.HugeSmoke, new HugeSmokeProvider());
         factories.Register(JetSparks.LargeFlame, new LargeFlameProvider());
+        factories.Register(CandleFlames.Small, new SmallFlameProvider());
+        factories.Register(CandleFlames.Dim, sprites => new PaintedFlameProvider(sprites));
+        factories.Register(CandleFlames.Ominous, sprites => new PaintedFlameProvider(sprites));
         factories.Register(TwilightFrost.Snow, sprites => new SnowProvider(sprites));
         factories.Register(TwilightScepters.Dust, new MagicDustProvider());
         factories.Register(TwilightScepters.Orb, sprites => new ScrapProvider(sprites, false));

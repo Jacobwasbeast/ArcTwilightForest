@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Arc.Api.Client.Models;
 using Arc.Api.Util;
+using ConsolesForever.Blocks.States;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Renderer.State;
 using ConsolesForever.Client.Renderer.Textures;
@@ -16,10 +17,17 @@ internal sealed class DrawnModel
     private static int s_loads;
 
     private readonly Identifier _id;
+    private readonly Func<JavaBakedModel> _find;
     private int _list = NoList;
     private int _loaded;
 
-    internal DrawnModel(string path) => _id = new Identifier(TwilightForestMod.Id, path);
+    internal DrawnModel(string path)
+    {
+        _id = new Identifier(TwilightForestMod.Id, path);
+        _find = () => ModelLoadingRegistry.GetModel(_id) as JavaBakedModel;
+    }
+
+    internal DrawnModel(BlockState state) => _find = () => FindModel(state);
 
     internal static void Reload() => ++s_loads;
 
@@ -35,10 +43,17 @@ internal sealed class DrawnModel
             _list = NoList;
         }
 
-        if (_list == NoList && ModelLoadingRegistry.GetModel(_id) is JavaBakedModel model)
+        if (_list == NoList && _find() is { } model)
             _list = Record(model.Quads);
         if (_list != NoList)
             GlStateManager.CallList(_list);
+    }
+
+    private static JavaBakedModel FindModel(BlockState state)
+    {
+        var parts = new List<JavaBakedModel>();
+        JavaBlockModels.Get(state, 0, 0, 0, parts);
+        return parts.Count > 0 ? parts[0] : null;
     }
 
     private static int Record(List<JavaModelQuad> quads)

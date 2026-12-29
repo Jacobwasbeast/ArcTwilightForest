@@ -11,7 +11,8 @@ namespace ArcTwilightForest.Trinkets;
 
 internal static class EntityChange
 {
-    private static readonly string[] s_ownTraits = { "Attributes", "Health", "Passengers", "id" };
+    private static readonly string[] s_ownTraits =
+        { "Attributes", "DeathTime", "Health", "HurtTime", "Passengers", "id" };
 
     internal static bool TryChange(LivingEntity old, ResourceLocation type)
     {

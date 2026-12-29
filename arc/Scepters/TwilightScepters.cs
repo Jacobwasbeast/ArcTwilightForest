@@ -6,6 +6,7 @@ using Arc.Api.Registries;
 using Arc.Api.Util;
 using ArcTwilightForest.Gear;
 using ArcTwilightForest.Materials;
+using ArcTwilightForest.Ominous;
 using ArcTwilightForest.Projectiles;
 using ConsolesForever.Blocks.Containers;
 using ConsolesForever.Core;
@@ -43,7 +44,7 @@ internal static class TwilightScepters
                 .Dimensions(EntityDimensions.Changing(LoyalZombie.Width, LoyalZombie.Height))
                 .TrackRangeBlocks(ZombieRange).ParentType(EntityType.TamableAnimal).Build());
         ExanimateEssence = TwilightRegistry.AddItem("exanimate_essence",
-            new UncommonItem().SetMaxStackSize(EssenceStack), TwilightShelves.Items);
+            new ExanimateEssenceItem().SetMaxStackSize(EssenceStack), TwilightShelves.Items);
         MysticCrown = Add("mystic_crown",
             new ArcItemSettings().EquipmentSlot(stack => EquipmentSlot.Head).Apply(new MysticCrownItem()));
         Item twilight = Add("twilight_scepter", new TwilightScepterItem());

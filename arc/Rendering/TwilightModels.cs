@@ -5,6 +5,7 @@ using Arc.Api.Client.Models;
 using Arc.Api.Resource;
 using Arc.Api.Util;
 using ArcTwilightForest.Rendering.Aurora;
+using ArcTwilightForest.Rendering.Candles;
 using ArcTwilightForest.Rendering.Connected;
 using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Trees;
@@ -34,7 +35,9 @@ internal static class TwilightModels
 
     private static void Load(ModelLoadingContext context)
     {
+        context.RegisterResourceProvider(CandleModels.Describe);
         context.RegisterResourceProvider(id => Read(context, id));
+        CandleModels.Link(context);
         UseOneModel(context, TwilightTrees.TimeLeaves, "time_leaves");
         UseOneModel(context, TwilightTrees.TransformationLeaves, "transformation_leaves");
         UseOneModel(context, TwilightTrees.MiningLeaves, "mining_leaves");

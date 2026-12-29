@@ -1,7 +1,9 @@
+using ArcTwilightForest.Candles;
 using Arc.Api.Networking;
 using Arc.Api.Util;
 using ArcTwilightForest.Geometry;
 using ConsolesForever.Blocks.Plants;
+using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Mobs;
@@ -27,7 +29,7 @@ internal static class FanGust
     internal static int Blow(Level level, Player player, Item fan)
     {
         AABB box = FindBox(player);
-        return BlowFlowers(level, box) + BlowEntities(level, player, box, fan);
+        return BlowBlocks(level, box) + BlowEntities(level, player, box, fan);
     }
 
     internal static void Show(Player player)
@@ -59,14 +61,22 @@ internal static class FanGust
         return new AABB(x - Radius, y - Radius, z - Radius, x + Radius, y + Radius, z + Radius);
     }
 
-    private static int BlowFlowers(Level level, AABB box)
+    private static int BlowBlocks(Level level, AABB box)
     {
         int blown = 0;
         var low = new BlockPos(box.MinX, box.MinY, box.MinZ);
         var high = new BlockPos(box.MaxX, box.MaxY, box.MaxZ);
         foreach (BlockPos pos in BlockBox.Each(low, high))
         {
-            if (level.GetBlock(pos) is not FlowerBlock || level.Random.NextInt(FlowerOdds) != 0)
+            BlockState state = level.GetBlockState(pos);
+            if (CandleFlames.IsLit(state))
+            {
+                CandleFlames.Extinguish(level, pos, state);
+                ++blown;
+                continue;
+            }
+
+            if (state.GetBlock() is not FlowerBlock || level.Random.NextInt(FlowerOdds) != 0)
                 continue;
             level.DestroyBlock(pos, true);
             ++blown;

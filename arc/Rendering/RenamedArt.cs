@@ -20,6 +20,7 @@ internal static class RenamedArt
         ["minecraft:block/door_top_left_open"] = TopRight,
         ["minecraft:block/door_top_right"] = TopRight,
         ["minecraft:block/door_top_right_open"] = TopLeft,
+        ["minecraft:block/candle_lit"] = "twilightforest:block/candle_lit",
         ["minecraft:block/short_grass"] = "minecraft:block/grass"
     };
 

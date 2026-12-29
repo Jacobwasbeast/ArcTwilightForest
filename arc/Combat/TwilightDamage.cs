@@ -21,6 +21,9 @@ internal sealed class TwilightDamage : DamageSource
         new TwilightDamage(" failed to show their mettle and drank themselves to death").BypassArmor();
     internal static DamageSource FireJet { get; } = new TwilightDamage(" was burnt to a crisp").SetIsFire();
 
+    internal static DamageSource OminousFire { get; } =
+        new TwilightDamage(" was subsumed by ominous fire").BypassArmor().SetMagic();
+
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity entity)
     {
         LivingEntity killer = entity.GetKillCredit();

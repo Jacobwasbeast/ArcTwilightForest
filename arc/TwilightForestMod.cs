@@ -6,6 +6,7 @@ using ArcTwilightForest.Bows;
 using ArcTwilightForest.Brewing;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
+using ArcTwilightForest.Candles;
 using ArcTwilightForest.Caskets;
 using ArcTwilightForest.Castle;
 using ArcTwilightForest.Charms;
@@ -74,6 +75,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightIronwork.Register();
         TwilightRopes.Register();
         TwilightThreads.Register();
+        TwilightCandles.Register();
         TwilightClouds.Register();
         TwilightDevices.Register();
         TwilightReactor.Register();

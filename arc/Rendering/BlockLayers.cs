@@ -1,6 +1,7 @@
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
+using ArcTwilightForest.Candles;
 using ArcTwilightForest.Castle;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Fields;
@@ -10,6 +11,7 @@ using ArcTwilightForest.Ironwork;
 using ArcTwilightForest.Jars;
 using ArcTwilightForest.Miniatures;
 using ArcTwilightForest.Mushrooms;
+using ArcTwilightForest.Ominous;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Portals;
 using ArcTwilightForest.Reactor;
@@ -51,6 +53,9 @@ internal static class BlockLayers
             TwilightCastle.PinkDoor, TwilightCastle.BlueDoor);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightMiniatures.Portal, TwilightMiniatures.NagaCourtyard,
             TwilightMiniatures.LichTower, TwilightMiniatures.Labyrinth, TwilightMiniatures.DarkTower);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightCandles.Candelabra, TwilightOminous.Fire);
+        foreach (CandleColour colour in CandleColour.All)
+            layers.PutBlocks(RenderLayer.GetCutout(), colour.Candle);
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightReactor.Debris);
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightFields.Violet, TwilightFields.Pink,
             TwilightFields.Orange, TwilightFields.Green, TwilightFields.Blue);

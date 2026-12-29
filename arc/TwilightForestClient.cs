@@ -3,6 +3,7 @@ using ArcTwilightForest.Notices;
 using ArcTwilightForest.Rendering;
 using ArcTwilightForest.Rendering.Armour;
 using ArcTwilightForest.Rendering.Aurora;
+using ArcTwilightForest.Rendering.Candles;
 using ArcTwilightForest.Rendering.Caskets;
 using ArcTwilightForest.Rendering.Charms;
 using ArcTwilightForest.Rendering.Cloth;
@@ -41,6 +42,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         ClientNotices.Register();
         CritterRendering.Register();
         JarRendering.Register();
+        CandleRendering.Register();
         ThreadSight.Register();
         ArmourRendering.Register();
         CasketRendering.Register();

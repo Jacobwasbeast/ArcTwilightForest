@@ -32,6 +32,11 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
     internal static ForestStrike StaleSandwich(Entity attacker) =>
         new("{0} was turned into a stale sandwich by {1}", attacker, attacker);
 
+    internal static DamageSource Remains(Entity remains, bool isOwn) =>
+        new ForestStrike(isOwn
+            ? "{0} was killed by the zombified remains of themselves"
+            : "{0} was killed by the zombified remains of {1}", remains, remains).BypassArmor().SetMagic();
+
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity victim)
     {
         string attacker = (GetEntity() ?? GetDirectEntity()).GetNetworkName();

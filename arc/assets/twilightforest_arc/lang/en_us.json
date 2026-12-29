@@ -2,5 +2,22 @@
   "dimension.twilightforest.entering": "Entering the Twilight Forest",
   "dimension.twilightforest.leaving": "Leaving the Twilight Forest",
   "travellers_gear.tap_left": "left",
-  "travellers_gear.tap_right": "right"
+  "travellers_gear.tap_right": "right",
+  "block.twilightforest.candle": "Candle",
+  "block.twilightforest.white_candle": "White Candle",
+  "block.twilightforest.light_gray_candle": "Light Gray Candle",
+  "block.twilightforest.gray_candle": "Gray Candle",
+  "block.twilightforest.black_candle": "Black Candle",
+  "block.twilightforest.red_candle": "Red Candle",
+  "block.twilightforest.orange_candle": "Orange Candle",
+  "block.twilightforest.yellow_candle": "Yellow Candle",
+  "block.twilightforest.green_candle": "Green Candle",
+  "block.twilightforest.lime_candle": "Lime Candle",
+  "block.twilightforest.blue_candle": "Blue Candle",
+  "block.twilightforest.cyan_candle": "Cyan Candle",
+  "block.twilightforest.light_blue_candle": "Light Blue Candle",
+  "block.twilightforest.purple_candle": "Purple Candle",
+  "block.twilightforest.magenta_candle": "Magenta Candle",
+  "block.twilightforest.pink_candle": "Pink Candle",
+  "block.twilightforest.brown_candle": "Brown Candle"
 }
