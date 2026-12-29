@@ -7,6 +7,8 @@ namespace ArcTwilightForest.Mobs.Animals;
 
 internal static class TwilightAnimals
 {
+    internal const SpawnPlacementType Anywhere = SpawnPlacementType.SpawnPlacementType1;
+
     internal static MobKind Bighorn { get; private set; }
     internal static MobKind Boar { get; private set; }
     internal static MobKind Deer { get; private set; }
@@ -44,6 +46,7 @@ internal static class TwilightAnimals
         TinyBird = Add<TinyBird>("tiny_bird", (type, level) => new TinyBird(level), 0.3f, 0.3f,
             MakeBirdVoice("tiny_bird", "chirp", "hurt"), 0x33AADD, 0x1188EE).MakeFallProof();
         ResourceManagerHelper.Get(ResourceType.ServerData).RegisterReloadListener(new RamQuest());
+        MobSpawnPlacementsLocal.PlacementType[Penguin.GameType] = Anywhere;
         Animals.DwarfRabbit.DefineData(DwarfRabbit.GameType);
         Animals.QuestRam.DefineData(QuestRam.GameType);
         Animals.Raven.DefineData(Raven.GameType);

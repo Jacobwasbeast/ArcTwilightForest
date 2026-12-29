@@ -134,6 +134,7 @@ public sealed class TwilightForestMod : IModInitializer
         CastleMonsters.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
+        ForestSpawns.Register();
         TwilightPortals.Register();
     }
 }

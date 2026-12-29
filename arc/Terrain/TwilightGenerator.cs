@@ -80,7 +80,7 @@ public sealed class TwilightGenerator : ChunkGenerator
 
     public override List<MobSpawnerData> GetMobsAt(MobCategory category, BlockPos pos)
     {
-        return _level.GetBiome(pos).GetMobs(category);
+        return ForestSpawns.GetMobs(_level.GetBiome(pos), category, pos);
     }
 
     public override void RecreateLogicStructuresForChunk(LevelChunk chunk, int chunkX, int chunkZ)
