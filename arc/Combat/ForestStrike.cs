@@ -29,6 +29,16 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
     internal static DamageSource Drain(Entity attacker) =>
         new ForestStrike("{0}'s life was drained by {1}", attacker, attacker).BypassArmor();
 
+    internal static ForestStrike Axing(Entity attacker) => new("{0} was chopped up by {1}", attacker, attacker);
+
+    internal static ForestStrike Haunt(Entity attacker) => new("{0} joined the {1}'s haunt", attacker, attacker);
+
+    internal static DamageSource LeafBrain(Entity direct, Entity attacker)
+    {
+        return new ForestStrike("{0}'s brain was turned into leaves by {1}", direct, attacker).BypassArmor()
+            .SetProjectile().SetMagic();
+    }
+
     internal static ForestStrike StaleSandwich(Entity attacker) =>
         new("{0} was turned into a stale sandwich by {1}", attacker, attacker);
 

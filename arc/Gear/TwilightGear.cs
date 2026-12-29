@@ -26,6 +26,9 @@ internal static class TwilightGear
     internal static Item KnightmetalShield { get; private set; }
     internal static Item GiantSword { get; private set; }
     internal static Item GiantPickaxe { get; private set; }
+    internal static Item GoldMinotaurAxe { get; private set; }
+    internal static Item IronwoodBoots { get; private set; }
+    internal static Item IronwoodPickaxe { get; private set; }
 
     internal static void Register()
     {
@@ -54,10 +57,12 @@ internal static class TwilightGear
         Add("ironwood_helmet", MakeArmour(ArmourMetal.Ironwood, EquipmentSlot.Head), ("aqua_affinity", 1));
         Add("ironwood_chestplate", MakeArmour(ArmourMetal.Ironwood, EquipmentSlot.Chest), ("protection", 1));
         Add("ironwood_leggings", MakeArmour(ArmourMetal.Ironwood, EquipmentSlot.Legs), ("protection", 1));
-        Add("ironwood_boots", MakeArmour(ArmourMetal.Ironwood, EquipmentSlot.Feet), ("feather_falling", 1));
+        IronwoodBoots = Add("ironwood_boots", MakeArmour(ArmourMetal.Ironwood, EquipmentSlot.Feet),
+            ("feather_falling", 1));
         Add("ironwood_sword", new ForestSwordItem(GearMetal.Ironwood, GearTraits.Plain), ("knockback", 1));
         Add("ironwood_shovel", new ForestShovelItem(GearMetal.Ironwood, GearTraits.Plain), ("unbreaking", 1));
-        Add("ironwood_pickaxe", new ForestPickaxeItem(GearMetal.Ironwood, GearTraits.Plain), ("efficiency", 1));
+        IronwoodPickaxe = Add("ironwood_pickaxe", new ForestPickaxeItem(GearMetal.Ironwood, GearTraits.Plain),
+            ("efficiency", 1));
         Add("ironwood_axe", new ForestAxeItem(GearMetal.Ironwood, GearTraits.Plain, IronwoodAxeSwing),
             ("fortune", 1));
         Add("ironwood_hoe", new ForestHoeItem(GearMetal.Ironwood, GearTraits.Plain, IronwoodHoeSwing),
@@ -102,7 +107,8 @@ internal static class TwilightGear
     {
         Add("mazebreaker_pickaxe", new MazebreakerPickaxeItem(new GearTraits(Rarity.Rare)), ("efficiency", 4),
             ("unbreaking", 3), ("fortune", 2));
-        Add("gold_minotaur_axe", new MinotaurAxeItem(ItemTier.Gold, new GearTraits(Rarity.Common, "minotaur_axe")));
+        GoldMinotaurAxe = Add("gold_minotaur_axe",
+            new MinotaurAxeItem(ItemTier.Gold, new GearTraits(Rarity.Common, "minotaur_axe")));
         Add("diamond_minotaur_axe",
             new MinotaurAxeItem(ItemTier.Diamond, new GearTraits(Rarity.Uncommon, "minotaur_axe")));
     }

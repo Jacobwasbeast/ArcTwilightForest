@@ -6,6 +6,7 @@ using ArcTwilightForest.Critters;
 using ArcTwilightForest.Frost;
 using ArcTwilightForest.Jets;
 using ArcTwilightForest.MagicWood;
+using ArcTwilightForest.Mobs.Monsters;
 using ArcTwilightForest.Racks;
 using ArcTwilightForest.Scepters;
 using ArcTwilightForest.Travellers;
@@ -28,6 +29,8 @@ internal static class TwilightParticles
         factories.Register(CloudPuffs.Puff, new CloudPuffProvider());
         factories.Register(JetSparks.HugeSmoke, new HugeSmokeProvider());
         factories.Register(JetSparks.LargeFlame, new LargeFlameProvider());
+        factories.Register(TwilightMonsters.MazestoneDust,
+            new BlockDustProvider(TwilightRegistry.FindBlock("mazestone_brick")));
         factories.Register(CandleFlames.Small, new SmallFlameProvider());
         factories.Register(CandleFlames.Dim, sprites => new PaintedFlameProvider(sprites));
         factories.Register(CandleFlames.Ominous, sprites => new PaintedFlameProvider(sprites));

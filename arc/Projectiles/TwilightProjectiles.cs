@@ -15,16 +15,18 @@ namespace ArcTwilightForest.Projectiles;
 
 internal static class TwilightProjectiles
 {
-    private const float SmallWidth = 0.25f;
+    internal const float SmallWidth = 0.25f;
     private const int ShortRange = 80;
     private const int LongRange = 150;
     private const int IceUpdates = 2;
     private const int WormUpdates = 3;
+    private const int BoltUpdates = 5;
 
     private const int BerryUses = 64;
 
     internal static EntityType<IceBomb> IceBombType { get; private set; }
     internal static EntityType<MoonwormShot> MoonwormType { get; private set; }
+    internal static EntityType<NatureBolt> NatureBoltType { get; private set; }
     internal static EntityType<SpikedBall> SpikedBallType { get; private set; }
     internal static Item MoonwormQueen { get; private set; }
     internal static Item BlockAndChain { get; private set; }
@@ -35,6 +37,8 @@ internal static class TwilightProjectiles
             IceUpdates);
         MoonwormType = Add<MoonwormShot>("moonworm_shot", (type, level) => new MoonwormShot(level), SmallWidth,
             LongRange, WormUpdates);
+        NatureBoltType = Add<NatureBolt>("nature_bolt", (type, level) => new NatureBolt(level), SmallWidth, LongRange,
+            BoltUpdates);
         SpikedBallType = Add<SpikedBall>("chain_block", (type, level) => new SpikedBall(level), SpikedBall.Width,
             ShortRange, 1);
         SpikedBall.DefineData();

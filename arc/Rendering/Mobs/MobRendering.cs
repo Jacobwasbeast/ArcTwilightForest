@@ -14,7 +14,7 @@ internal static class MobRendering
     private const float SmallShadow = 0.3f;
     private const float PenguinShadow = 0.375f;
 
-    private delegate EntityRenderer RendererMaker(EntityRenderDispatcher dispatcher);
+    internal delegate EntityRenderer RendererMaker(EntityRenderDispatcher dispatcher);
 
     internal static void Register()
     {
@@ -39,6 +39,6 @@ internal static class MobRendering
     private static void AddBird(MobKind kind, Func<Model> model, float shadow, MobTextures textures) =>
         Add(kind, dispatcher => new BirdRenderer(dispatcher, model(), shadow, textures));
 
-    private static void Add(MobKind kind, RendererMaker make) =>
+    internal static void Add(MobKind kind, RendererMaker make) =>
         EntityRendererRegistry.Instance.Register(kind.Type, (dispatcher, context) => make(dispatcher));
 }
