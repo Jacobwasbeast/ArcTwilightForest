@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "-#",
+    "-o",
+    "-#"
+  ],
+  "key": {
+    "#": {
+      "tag": "twilightforest:towerwood"
+    },
+    "-": {
+      "tag": "c:ingots/knightmetal"
+    },
+    "o": {
+      "item": "twilightforest:knightmetal_ring"
+    }
+  },
+  "result": {
+    "item": "twilightforest:knightmetal_shield"
+  }
+}
