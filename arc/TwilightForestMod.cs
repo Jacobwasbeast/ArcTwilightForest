@@ -1,5 +1,6 @@
 using Arc;
 using ArcTwilightForest.Banisters;
+using ArcTwilightForest.Banners;
 using ArcTwilightForest.Beanstalk;
 using ArcTwilightForest.Bows;
 using ArcTwilightForest.Building;
@@ -91,6 +92,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightMaps.Register();
         TwilightPaintings.Register();
         TwilightRecords.Register();
+        TwilightBanners.Register();
         TwilightFlasks.Register();
         TwilightProspecting.Register();
         TwilightFood.Register();
