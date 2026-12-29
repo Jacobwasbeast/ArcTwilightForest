@@ -62,7 +62,7 @@ internal sealed class NagaRenderer : ForestMobRenderer
         double up = Way(segment.Yo, segment.Y, partialTick) - Way(naga.Yo, naga.Y, partialTick);
         double ahead = Way(segment.Zo, segment.Z, partialTick) - Way(naga.Zo, naga.Z, partialTick);
         GlStateManager.Translatef((float)(x + left), (float)(y + up), (float)(z + ahead));
-        GlStateManager.Rotatef(Mth.Lerp(partialTick, segment.YRotO, segment.YRot), 0.0f, 1.0f, 0.0f);
+        GlStateManager.Rotatef(Mth.Lerp(segment.YRotO, segment.YRot, partialTick), 0.0f, 1.0f, 0.0f);
         GlStateManager.Rotatef(segment.XRot, 1.0f, 0.0f, 0.0f);
         GlStateManager.Scalef(SegmentScale, SegmentScale, SegmentScale);
         GlStateManager.Translatef(0.0f, SegmentDrop, 0.0f);

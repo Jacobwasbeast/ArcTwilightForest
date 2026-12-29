@@ -31,5 +31,5 @@ internal sealed class PageFlip
         _page += _speed;
     }
 
-    internal float Get(float partialTicks) => Mth.Lerp(partialTicks, _lastPage, _page);
+    internal float Get(float partialTicks) => Mth.Lerp(_lastPage, _page, partialTicks);
 }

@@ -124,7 +124,7 @@ public class CarminiteGhastguard : Ghast, IHomebound
 
     internal void ShowWinding(bool isWinding) => EntityData.Set(s_winding, isWinding, true);
 
-    internal float GetCharge(float partialTicks) => Mth.Lerp(partialTicks, _lastCharge, _charge) / FullCharge;
+    internal float GetCharge(float partialTicks) => Mth.Lerp(_lastCharge, _charge, partialTicks) / FullCharge;
 
     protected void SetStats(double health, double sight)
     {
