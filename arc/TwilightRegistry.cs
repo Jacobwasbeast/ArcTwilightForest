@@ -15,6 +15,8 @@ internal static class TwilightRegistry
 {
     internal static Identifier Id(string name) => new(TwilightForestMod.Id, name);
 
+    internal static Block FindBlock(string name) => Registry.Blocks.Get(Id(name));
+
     internal static T AddBlock<T>(string name, T block, ArcBlockSettings settings) where T : Block
     {
         return Registry.Register(Registry.Blocks, TwilightForestMod.Id + ":" + name, settings.Apply(block));

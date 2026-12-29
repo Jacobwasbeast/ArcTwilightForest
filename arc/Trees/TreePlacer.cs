@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcTwilightForest.Terrain.Decoration;
 using ArcTwilightForest.Woods;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
@@ -75,7 +76,7 @@ internal sealed class TreePlacer
         PlaceWood(pos.North());
     }
 
-    internal void Place(BlockPos pos, BlockState state) => Level.SetBlock(pos, state, _flags, false);
+    internal void Place(BlockPos pos, BlockState state) => ForestEdits.Set(Level, pos, state, _flags);
 
     internal void ReplaceWithLog(BlockPos pos) => Replace(pos, _palette.Log);
 

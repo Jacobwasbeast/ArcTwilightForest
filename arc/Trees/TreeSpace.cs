@@ -46,6 +46,20 @@ internal static class TreeSpace
         return block == GameBlocks.GrassBlock || block == GameBlocks.Farmland || DirtBlock.IsDirt(block);
     }
 
+    internal static bool FindSoil(Level level, BlockPos origin, int lowest, out BlockPos foot)
+    {
+        for (foot = origin; foot.Y > lowest; foot = foot.Below())
+        {
+            BlockState ground = level.GetBlockState(foot.Below());
+            if (IsSoil(ground))
+                return true;
+            if (ground.GetMaterial() == Material.Stone || ground.GetMaterial() == Material.Sand)
+                return false;
+        }
+
+        return false;
+    }
+
     internal static bool IsSkippedByRoots(BlockState state) => s_skippedByRoots.Contains(state.GetBlock());
 
     internal static bool CanRootGrowIn(Level level, BlockPos pos)

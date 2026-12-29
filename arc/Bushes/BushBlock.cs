@@ -16,7 +16,7 @@ namespace ArcTwilightForest.Bushes;
 
 public abstract class BushBlock : Block
 {
-    protected const int RipeAge = 3;
+    internal const int RipeAge = 3;
     protected const int GrownAge = 2;
     private const int GrowthOdds = 20;
     private const float SoundRange = 16.0f;

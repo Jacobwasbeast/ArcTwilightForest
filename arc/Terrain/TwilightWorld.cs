@@ -1,4 +1,5 @@
 using Arc.Api.Dimension;
+using ArcTwilightForest.Terrain.Decoration;
 using ConsolesForever.Levels.Dimensions;
 
 namespace ArcTwilightForest.Terrain;
@@ -10,6 +11,7 @@ internal static class TwilightWorld
     internal static void Register()
     {
         TwilightBiomes.Register();
+        ForestGrowths.Register();
         Forest = ArcDimensions.Register(TwilightRegistry.Id("twilight_forest"),
             new DimensionType(() => new TwilightDimension())
             {

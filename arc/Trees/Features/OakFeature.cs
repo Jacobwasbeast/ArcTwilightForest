@@ -18,6 +18,8 @@ internal sealed class OakFeature : TwilightTreeFeature
         _clearance = clearance;
     }
 
+    internal float VineChance { get; init; }
+
     protected override bool Grow(TreePlacer tree, BlockPos origin)
     {
         int height = ShortestTrunk + tree.Random.NextInt(TrunkHeights);
@@ -31,6 +33,8 @@ internal sealed class OakFeature : TwilightTreeFeature
         for (int row = 0; row < LeafRows; ++row)
             PlaceLeafRow(tree, origin.Above(height - row), row);
         TreeRoots.Living.Place(tree, origin);
+        if (VineChance > 0.0f)
+            HangingVines.Place(tree, VineChance);
         return true;
     }
 

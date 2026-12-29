@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Woods;
 using ConsolesForever.Core;
 using ConsolesForever.Levels;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
@@ -8,6 +9,7 @@ namespace ArcTwilightForest.Trees.Shapes;
 
 internal sealed class HollowTree
 {
+    private const int StumpDepth = 4;
     private const int DungeonOdds = 8;
     private const double SmallestBranch = 2.0;
 
@@ -45,6 +47,47 @@ internal sealed class HollowTree
         PlaceRing(_height - 2, 4, 0.28, 1, PlaceBranch);
         PlaceRing(_height, 4, 0.15, 2, PlaceTwig);
         PlaceRing(_height, 2, 0.05, 1, PlaceTwig);
+    }
+
+    internal void BuildStump()
+    {
+        PlaceStump();
+        PlaceRootRing(3, 2, 6, 0.75);
+        PlaceRootRing(1, 2, 8, 0.9);
+    }
+
+    private void PlaceStump()
+    {
+        int hollow = _radius / 2;
+        for (int x = -_radius; x <= _radius; ++x)
+        {
+            for (int z = -_radius; z <= _radius; ++z)
+            {
+                int far = Math.Max(Math.Abs(x), Math.Abs(z));
+                int near = Math.Min(Math.Abs(x), Math.Abs(z));
+                BlockPos column = _origin.Offset(x, 0, z);
+                if (far + near / 2 > _radius)
+                    continue;
+                PlaceStumpBase(column, far + near / 2 > hollow);
+                int height = 2 + Random.NextInt(3) + Random.NextInt(2);
+                for (int y = 0; y <= height && far + near / 2 > hollow; ++y)
+                    _tree.PlaceLog(column.Above(y));
+            }
+        }
+    }
+
+    private void PlaceStumpBase(BlockPos column, bool isShell)
+    {
+        for (int y = 1; y <= StumpDepth; ++y)
+        {
+            BlockPos pos = column.Below(y);
+            if (!TreeSpace.HasAirAround(_tree.Level, pos))
+                TreeRoots.PlaceBuried(_tree, pos, TwilightWoods.Root.DefaultBlockState);
+            else if (isShell)
+                _tree.ForceLog(pos);
+            else
+                _tree.ReplaceWithWood(pos);
+        }
     }
 
     private void PlaceTrunk()

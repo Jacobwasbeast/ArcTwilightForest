@@ -4,7 +4,6 @@ using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Trees.Features;
-using ArcTwilightForest.Trees.Shapes;
 using ArcTwilightForest.Woods;
 using ConsolesForever.Blocks;
 
@@ -20,9 +19,6 @@ internal static class TwilightTrees
     private const int LeafIgnition = 30;
     private const int LeafBurning = 60;
     private const int DarkBurning = 1;
-    private const int ForestOakHeight = 24;
-    private const int SavannaOakHeight = 16;
-    private const int MangrovePlainRoots = 4;
 
     internal static TwilightLeafBlock OakLeaves { get; private set; }
     internal static TwilightLeafBlock CanopyLeaves { get; private set; }
@@ -75,28 +71,28 @@ internal static class TwilightTrees
 
     private static void RegisterSaplings()
     {
-        TreePalette oak = MakePalette(TwilightWoods.TwilightOak, OakLeaves);
-        TreePalette rainbow = MakePalette(TwilightWoods.TwilightOak, RainbowOakLeaves);
-        TreePalette canopy = MakePalette(TwilightWoods.Canopy, CanopyLeaves);
+        TreePalette oak = TreePalette.Of(TwilightWoods.TwilightOak, OakLeaves);
+        TreePalette rainbow = TreePalette.Of(TwilightWoods.TwilightOak, RainbowOakLeaves);
+        TreePalette canopy = TreePalette.Of(TwilightWoods.Canopy, CanopyLeaves);
         AddSapling("twilight_oak", CommonCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
             Single = new OakFeature(oak, new TreeClearance(1, 0, 1), true),
             RareSingle = new LargeOakFeature(oak, true),
-            Mega = new MegaOakFeature(oak, ForestOakHeight, true),
-            RareMega = new MegaOakFeature(oak, SavannaOakHeight, true)
+            Mega = new MegaOakFeature(oak, TreeRecipes.ForestOakHeight, true),
+            RareMega = new MegaOakFeature(oak, TreeRecipes.SavannaOakHeight, true)
         }));
         AddSapling("canopy", CommonCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
-            Single = MakeCanopyTree(canopy, true),
+            Single = TreeRecipes.MakeCanopy(canopy, true),
             Mega = new MegaCanopyFeature(canopy, true)
         }));
         AddSapling("mangrove", CommonCompost, new MangroveSaplingBlock(new SaplingGrowth
         {
-            Single = MakeMangroveTree(MakePalette(TwilightWoods.Mangrove, MangroveLeaves), true)
+            Single = TreeRecipes.MakeMangrove(TreePalette.Of(TwilightWoods.Mangrove, MangroveLeaves), true)
         }));
         AddSapling("darkwood", CommonCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
-            Single = MakeDarkTree(MakePalette(TwilightWoods.Dark, DarkLeaves), true)
+            Single = TreeRecipes.MakeDark(TreePalette.Of(TwilightWoods.Dark, DarkLeaves), true)
         }));
         AddSapling("hollow_oak", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
@@ -109,75 +105,16 @@ internal static class TwilightTrees
         }));
         AddSapling("time", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
-            Single = new TimeTreeFeature(MakePalette(TwilightWoods.Time, TimeLeaves), true)
+            Single = new TimeTreeFeature(TreePalette.Of(TwilightWoods.Time, TimeLeaves), true)
         }));
         AddSapling("mining", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
-            Single = new MiningTreeFeature(MakePalette(TwilightWoods.Mining, MiningLeaves), true)
+            Single = new MiningTreeFeature(TreePalette.Of(TwilightWoods.Mining, MiningLeaves), true)
         }));
         AddSapling("sorting", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
-            Single = new SortingTreeFeature(MakePalette(TwilightWoods.Sorting, SortingLeaves), true)
+            Single = new SortingTreeFeature(TreePalette.Of(TwilightWoods.Sorting, SortingLeaves), true)
         }));
-    }
-
-    private static BranchingTreeFeature MakeCanopyTree(TreePalette palette, bool notifies)
-    {
-        return new BranchingTreeFeature(palette, notifies)
-        {
-            Trunk = new BranchingTrunk
-            {
-                BaseHeight = 20, ExtraHeight = 5, MoreHeight = 5, BranchDrop = 12, Branches = 3, ExtraBranches = 1,
-                BranchLength = 10.0, BranchTurn = 0.3, BranchTilt = 0.2, CoversBase = true
-            },
-            Foliage = new SpheroidFoliage
-            {
-                Width = System.MathF.Sqrt(17.0f), Height = 1.5f, Bias = -0.2f, Tufts = 24
-            },
-            Roots = TreeRoots.Living,
-            Clearance = new TreeClearance(20, 0, 5),
-            Fireflies = 2
-        };
-    }
-
-    private static BranchingTreeFeature MakeMangroveTree(TreePalette palette, bool notifies)
-    {
-        return new BranchingTreeFeature(palette, notifies)
-        {
-            Trunk = new BranchingTrunk
-            {
-                BaseHeight = 7, ExtraHeight = 4, Rise = 4, BranchDrop = 6, ExtraBranches = 3,
-                BranchLength = 6.0, BranchTurn = 0.3, BranchTilt = 0.25
-            },
-            Foliage = new SpheroidFoliage { Width = 2.5f, Height = 1.5f, ExtraWidth = 2, Bias = -0.25f, Tufts = 15 },
-            Roots = new TreeRoots
-            {
-                Strands = 3, ExtraStrands = 1, Length = 12, PlainWeight = MangrovePlainRoots,
-                Exposed = TwilightWoods.MangroveRoot
-            },
-            Clearance = new TreeClearance(4, 1, 1),
-            VineChance = 0.125f
-        };
-    }
-
-    private static DarkTreeFeature MakeDarkTree(TreePalette palette, bool notifies)
-    {
-        return new DarkTreeFeature(palette, notifies)
-        {
-            Trunk = new BranchingTrunk
-            {
-                BaseHeight = 9, ExtraHeight = 1, MoreHeight = 1, BranchDrop = 6, Branches = 4,
-                BranchLength = 8.0, BranchTurn = 0.23, BranchTilt = 0.23
-            },
-            Foliage = new SpheroidFoliage { Width = 4.5f, Height = 2.25f, ExtraWidth = 1, Bias = 0.45f, Tufts = 36 },
-            Roots = TreeRoots.Living,
-            Clearance = new TreeClearance(4, 1, 1)
-        };
-    }
-
-    private static TreePalette MakePalette(WoodSet woods, Block leaves)
-    {
-        return TreePalette.Of(woods.Log, woods.Wood, leaves);
     }
 
     private static void AddSapling(string wood, float compost, TwilightSaplingBlock sapling)

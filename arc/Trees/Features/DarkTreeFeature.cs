@@ -15,22 +15,8 @@ internal sealed class DarkTreeFeature : BranchingTreeFeature
 
     protected override bool Grow(TreePlacer tree, BlockPos origin)
     {
-        return FindGround(tree.Level, origin, out BlockPos foot) && CanStand(tree.Level, foot) &&
+        return TreeSpace.FindSoil(tree.Level, origin, 0, out BlockPos foot) && CanStand(tree.Level, foot) &&
                base.Grow(tree, foot);
-    }
-
-    private static bool FindGround(Level level, BlockPos origin, out BlockPos foot)
-    {
-        for (foot = origin; foot.Y > 0; foot = foot.Below())
-        {
-            BlockState ground = level.GetBlockState(foot.Below());
-            if (TreeSpace.IsSoil(ground))
-                return true;
-            if (ground.GetMaterial() == Material.Stone || ground.GetMaterial() == Material.Sand)
-                return false;
-        }
-
-        return false;
     }
 
     private static bool CanStand(Level level, BlockPos foot)

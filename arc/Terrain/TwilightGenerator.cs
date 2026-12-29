@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ArcTwilightForest.Terrain.Decoration;
 using ConsolesForever.Blocks.Building.Falling;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -24,6 +25,7 @@ public sealed class TwilightGenerator : ChunkGenerator
     private readonly TwilightSurface _surface = new();
     private readonly TwilightCaves _caves;
     private readonly ForestBlankets _blankets;
+    private readonly ForestDecorator _decorator;
     private readonly double[] _heights = new double[Width * Width];
 
     internal TwilightGenerator(Level level)
@@ -35,6 +37,7 @@ public sealed class TwilightGenerator : ChunkGenerator
         _terrain = new TerrainHeights(seed, _biomes);
         _caves = new TwilightCaves(seed, _biomes);
         _blankets = new ForestBlankets(_biomes);
+        _decorator = new ForestDecorator(level, _biomes);
         LevelSize = level.GetLevelData().GetXZSize();
         ConfigureStructures(level, level.GetLevelData().IsGenerateMapFeatures(), false);
     }
@@ -49,6 +52,7 @@ public sealed class TwilightGenerator : ChunkGenerator
         _blankets.Lay(primer, chunkX, chunkZ);
         if (AdditionalStructures != null)
             StructureStages.Prepare(AdditionalStructures, chunkX, chunkZ, primer, null);
+        ForestEdits.Finish(_level, primer, chunkX, chunkZ);
         var chunk = new LevelChunk(_level, primer, chunkX, chunkZ);
         for (int i = 0; i < chunk.Biomes.Length; ++i)
         {
@@ -65,10 +69,14 @@ public sealed class TwilightGenerator : ChunkGenerator
         FallingBlock.FallInstantly = true;
         if (AdditionalStructures != null)
             StructureStages.Place(AdditionalStructures, new ChunkPos(chunkX, chunkZ), null);
+        _decorator.Decorate(chunkX, chunkZ);
         FallingBlock.FallInstantly = false;
     }
 
-    public override bool PostProcessLoadedChunk(LevelChunk chunk, int chunkX, int chunkZ) => false;
+    public override bool PostProcessLoadedChunk(LevelChunk chunk, int chunkX, int chunkZ)
+    {
+        return ForestEdits.Finish(_level, chunkX, chunkZ);
+    }
 
     public override List<MobSpawnerData> GetMobsAt(MobCategory category, BlockPos pos)
     {
