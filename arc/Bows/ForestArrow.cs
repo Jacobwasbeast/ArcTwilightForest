@@ -1,3 +1,4 @@
+using ArcTwilightForest.Gear;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Projectiles;
@@ -26,6 +27,15 @@ public abstract class ForestArrow : Arrow
     {
         _plain?.DoPostHurtEffects(entity);
         base.DoPostHurtEffects(entity);
+    }
+
+    public override bool OnHit(HitResult result)
+    {
+        if (Parrying.FindBlocker(this, result) is not { } blocker)
+            return base.OnHit(result);
+        Parrying.Deflect(this, blocker);
+        Owner = blocker;
+        return false;
     }
 
     protected void Trail(ParticleType particle, int[] data)

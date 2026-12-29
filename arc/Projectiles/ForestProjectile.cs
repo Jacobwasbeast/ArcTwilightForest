@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Gear;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Projectiles;
@@ -12,8 +13,17 @@ public abstract class ForestProjectile : ThrowableProjectile
 
     protected ForestProjectile(Level level, LivingEntity owner) : base(level, owner) => FjDerivedCtorCalls();
 
+    protected virtual bool CanBeParried => true;
+
     public sealed override bool OnHit(HitResult result)
     {
+        if (CanBeParried && Parrying.FindBlocker(this, result) is { } blocker)
+        {
+            Parrying.Deflect(this, blocker);
+            Owner = blocker;
+            return false;
+        }
+
         IProjectile.OnHit(this, result);
         if (result.Entity != null)
             HitEntity(result.Entity);

@@ -22,6 +22,7 @@ internal static class TwilightGear
     };
 
     internal static Item KnightmetalPickaxe { get; private set; }
+    internal static Item KnightmetalShield { get; private set; }
     internal static Item GiantSword { get; private set; }
     internal static Item GiantPickaxe { get; private set; }
 
@@ -83,6 +84,7 @@ internal static class TwilightGear
         KnightmetalPickaxe = Add("knightmetal_pickaxe",
             new KnightmetalPickaxeItem(new GearTraits(Rarity.Common, "knightmetal_pickaxe")));
         Add("knightmetal_axe", new KnightmetalAxeItem(new GearTraits(Rarity.Common, "knightmetal_axe")));
+        KnightmetalShield = Add("knightmetal_shield", new KnightmetalShieldItem());
     }
 
     private static void AddFiery()

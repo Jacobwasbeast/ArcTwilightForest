@@ -13,6 +13,7 @@ using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
 using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Prospecting;
+using ArcTwilightForest.Rendering.Shields;
 using ArcTwilightForest.Rendering.Scepters;
 using ArcTwilightForest.Rendering.Trinkets;
 using ArcTwilightForest.Rendering.Weather;
@@ -43,6 +44,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         ProjectileRendering.Register();
         ScepterRendering.Register();
         MagicPaintingRenderer.Register();
+        ShieldRendering.Register();
         FlaskRendering.Register();
         OreMeterView.Register();
         FanGustView.Register();
