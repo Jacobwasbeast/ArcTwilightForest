@@ -13,6 +13,7 @@ using ArcTwilightForest.Rendering.Flasks;
 using ArcTwilightForest.Rendering.Jars;
 using ArcTwilightForest.Rendering.MagicWood;
 using ArcTwilightForest.Rendering.Mobs;
+using ArcTwilightForest.Rendering.Mobs.Bosses;
 using ArcTwilightForest.Rendering.Mobs.Ice;
 using ArcTwilightForest.Rendering.Mobs.Tower;
 using ArcTwilightForest.Rendering.Paintings;
@@ -62,6 +63,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         MobRendering.Register();
         MonsterRendering.Register();
         LairRendering.Register();
+        BossRendering.Register();
         IceRendering.Register();
         TowerRendering.Register();
         WandererRendering.Register();

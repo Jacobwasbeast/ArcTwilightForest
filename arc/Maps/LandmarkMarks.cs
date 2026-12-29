@@ -22,10 +22,11 @@ internal static class LandmarkMarks
 
     internal static MapDecorationType Find(int icon) => IsLandmark(icon) ? s_types[icon - FirstIcon] : null;
 
-    internal static bool TryGetKind(MapDecoration mark, out Landmark kind)
+    internal static bool TryGetKind(MapDecoration mark, out Landmark kind, out bool isConquered)
     {
         int icon = (int)mark.GetImg();
-        kind = (Landmark)(icon - FirstIcon);
+        kind = (Landmark)((icon - FirstIcon) % Kinds);
+        isConquered = icon >= FirstIcon + Kinds;
         return IsLandmark(icon);
     }
 
@@ -79,24 +80,27 @@ internal static class LandmarkMarks
                     Upright * 16 / 360, saved[i], false);
     }
 
-    private static bool IsLandmark(int icon) => icon is >= FirstIcon and < FirstIcon + Kinds;
+    private static bool IsLandmark(int icon) => icon is >= FirstIcon and < FirstIcon + Kinds * 2;
 
     private static void Add(MapItemSavedData map, Level level, BlockPos center)
     {
         int id = FirstId | (center.X >> 8 & RegionMask) << RegionBits | center.Z >> 8 & RegionMask;
-        if (map.DecorationsById.ContainsKey(id))
+        bool isConquered = LandmarkConquests.IsConquered(level, center);
+        if (map.DecorationsById.TryGetValue(id, out MapDecoration known) &&
+            (!isConquered || (int)known.GetImg() >= FirstIcon + Kinds))
             return;
         Landmark kind = LandmarkPicker.Pick(level, center.X >> 4, center.Z >> 4);
         if ((int)kind >= Kinds)
             return;
-        map.AddDecoration(s_types[(int)kind], level, id, center.X, 0.0, center.Z, Upright, false);
+        map.AddDecoration(s_types[(int)kind + (isConquered ? Kinds : 0)], level, id, center.X, 0.0, center.Z, Upright,
+            false);
         map.SetDirty();
     }
 
     private static MapDecorationType[] CreateTypes()
     {
-        var types = new MapDecorationType[Kinds];
-        for (int i = 0; i < Kinds; ++i)
+        var types = new MapDecorationType[Kinds * 2];
+        for (int i = 0; i < types.Length; ++i)
             types[i] = new MapDecorationType(FirstIcon + i, true, false, -1);
         return types;
     }

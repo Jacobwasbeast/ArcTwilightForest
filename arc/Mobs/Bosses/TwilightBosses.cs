@@ -1,0 +1,51 @@
+using System.Collections.Generic;
+using Arc.Api.BlockEntities;
+using Arc.Api.Entity;
+using Arc.Api.ObjectBuilder;
+using ArcTwilightForest.Building;
+using ArcTwilightForest.Mobs.Bosses.Snake;
+using ArcTwilightForest.Terrain;
+using ConsolesForever.Blocks;
+using ConsolesForever.Core;
+using ConsolesForever.Entities.Mobs;
+using ConsolesForever.Sounds;
+
+namespace ArcTwilightForest.Mobs.Bosses;
+
+internal static class TwilightBosses
+{
+    private const float SpawnerResistance = 3600000.0f * 0.8f;
+
+    private static readonly List<Block> s_spawners = new();
+
+    internal static BossKind Naga { get; private set; }
+    internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
+    internal static SoundEvent ChestAppear { get; private set; }
+    internal static SoundEvent NagaRattle { get; private set; }
+
+    internal static void Register()
+    {
+        ChestAppear = TwilightRegistry.AddSound("block.twilightforest.boss_chest.appear");
+        NagaRattle = MobVoice.Sound("naga", "rattle");
+        SoundEvent nagaHurt = MobVoice.Sound("naga", "hurt");
+        Naga = Add("naga", Build<Naga>((type, level) => new Naga(level), 2.0f, 3.0f).FireImmune(),
+            new MobVoice { Ambient = MobVoice.Sound("naga", "hiss"), Hurt = nagaHurt, Death = nagaHurt }, 0xA4D316,
+            0x1B380B, Landmark.NagaCourtyard, 0x5E9916,
+            new BossSummons(level => new Naga(level), ParticleType.ParticleCrit) { IsFarSighted = true });
+        Snake.Naga.DefineData(Naga.Mob.GameType);
+        SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
+    }
+
+    private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)
+        where T : Mob => MobRegistry.Build(SpawnGroup.Monster, create, width, height);
+
+    private static BossKind Add<T>(string name, ArcEntityTypeBuilder<T> builder, MobVoice voice, int shell, int spots,
+        Landmark lair, uint tint, BossSummons summons) where T : Mob
+    {
+        var boss = new BossKind(MobRegistry.Add(name, builder, voice, shell, spots).MakeFallProof(), lair, tint);
+        boss.Spawner = BuildingBlocks.Add(name + "_boss_spawner", new BossSpawnerBlock(summons),
+            ArcBlockSettings.Of(Material.Stone).Strength(-1.0f, SpawnerResistance).Sounds(SoundType.Metal).NonOpaque());
+        s_spawners.Add(boss.Spawner);
+        return boss;
+    }
+}
