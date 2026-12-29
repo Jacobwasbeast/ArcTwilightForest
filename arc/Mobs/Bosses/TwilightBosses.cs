@@ -3,6 +3,7 @@ using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Mobs.Bosses.HydraLair;
 using ArcTwilightForest.Mobs.Bosses.Labyrinth;
 using ArcTwilightForest.Mobs.Bosses.Necromancy;
 using ArcTwilightForest.Mobs.Bosses.Snake;
@@ -25,6 +26,7 @@ internal static class TwilightBosses
     internal static BossKind Lich { get; private set; }
     internal static BossKind Minoshroom { get; private set; }
     internal static BossKind AlphaYeti { get; private set; }
+    internal static BossKind Hydra { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -45,6 +47,7 @@ internal static class TwilightBosses
             }, 0xACA489, 0x360472, Landmark.LichTower, 0xFF0000, new LichSummons());
         TwilightLich.Register();
         AddLairBosses();
+        AddHydra();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
     }
 
@@ -67,6 +70,18 @@ internal static class TwilightBosses
             }, 0xCDCDCD, 0x29486E, Landmark.YetiLair, 0xB4F0F0,
             new BossSummons(level => new AlphaYeti(level), ParticleType.ParticleDripWater) { Lowest = -4 });
         TwilightYeti.Register();
+    }
+
+    private static void AddHydra()
+    {
+        Hydra = Add("hydra", Build<Hydra>((type, level) => new Hydra(level), 16.0f, 12.0f).FireImmune(),
+            new MobVoice
+            {
+                Ambient = BossSounds.HydraGrowl, Hurt = MobVoice.Sound("hydra", "hurt"),
+                Death = MobVoice.Sound("hydra", "death")
+            }, 0x142940, 0x29806B, Landmark.HydraLair, 0x05EBB9,
+            new BossSummons(level => new Hydra(level), ParticleType.ParticleFlame) { IsFarSighted = true });
+        TwilightHydra.Register();
     }
 
     private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)

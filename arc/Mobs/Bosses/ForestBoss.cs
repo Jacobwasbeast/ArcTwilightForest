@@ -223,6 +223,16 @@ public abstract class ForestBoss : ForestMonster, IHomebound
                 Random.NextGaussian() * CloudDrift, Array.Empty<int>());
     }
 
+    internal void Smash(AABB box)
+    {
+        if (!Griefing.IsAllowed(Level))
+            return;
+        foreach (BlockPos pos in BlockBox.Each(new BlockPos(box.MinX, box.MinY, box.MinZ),
+                     new BlockPos(box.MaxX, box.MaxY, box.MaxZ)))
+            if (Griefing.CanBreak(Level, pos, Level.GetBlockState(pos)))
+                Level.DestroyBlock(pos, false);
+    }
+
     private void RestoreSpawner()
     {
         if (LeavesSpawner && Home.IsIn(Level) && Level.HasChunkAt(Home.Center.Value))

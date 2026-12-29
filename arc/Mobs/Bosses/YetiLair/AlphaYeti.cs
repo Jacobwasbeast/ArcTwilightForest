@@ -182,16 +182,6 @@ public sealed class AlphaYeti : ForestBoss, IRangedAttackMob, IHostileMount
         Level.AddEntity(bomb);
     }
 
-    internal void Smash(AABB box)
-    {
-        if (!Griefing.IsAllowed(Level))
-            return;
-        foreach (BlockPos pos in BlockBox.Each(new BlockPos(box.MinX, box.MinY, box.MinZ),
-                     new BlockPos(box.MaxX, box.MaxY, box.MaxZ)))
-            if (Griefing.CanBreak(Level, pos, Level.GetBlockState(pos)))
-                Level.DestroyBlock(pos, false);
-    }
-
     private protected override HomeArea MakeHome() => new(HomeRadius);
 
     protected override Block PickChest() => TwilightRegistry.FindBlock("canopy_chest");

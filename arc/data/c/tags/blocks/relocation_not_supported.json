@@ -32,6 +32,7 @@
     "twilightforest:naga_boss_spawner",
     "twilightforest:lich_boss_spawner",
     "twilightforest:minoshroom_boss_spawner",
+    "twilightforest:hydra_boss_spawner",
     "twilightforest:alpha_yeti_boss_spawner"
   ]
 }

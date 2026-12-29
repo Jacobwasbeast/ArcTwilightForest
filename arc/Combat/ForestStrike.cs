@@ -74,6 +74,15 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
     internal static DamageSource Slam(Entity attacker) =>
         new ForestStrike("{0} was chopped up by {1}", attacker, attacker).BypassArmor();
 
+    internal static ForestStrike Bite(Entity attacker) =>
+        new("{0}'s skin was ripped off by the Hydra", attacker, attacker);
+
+    internal static DamageSource Roast(Entity attacker) =>
+        new ForestStrike("{0} was roasted alive by the Hydra", attacker, attacker).SetIsFire();
+
+    internal static DamageSource Mortar(Entity direct, Entity attacker) =>
+        new ForestStrike("{0} burned to death", direct, attacker).SetIsFire();
+
     internal static DamageSource Remains(Entity remains, bool isOwn) =>
         new ForestStrike(isOwn
             ? "{0} was killed by the zombified remains of themselves"
