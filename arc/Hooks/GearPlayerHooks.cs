@@ -1,5 +1,6 @@
 using Arc;
 using ArcTwilightForest.Travellers;
+using ArcTwilightForest.Travellers.Moves;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Entities.Players;
 
@@ -19,6 +20,10 @@ public static class GearPlayerHooks
     [Inject("GetDestroySpeed", At.Return)]
     public static void Digging(Player self, BlockState state, ref CallbackInfo ci, ref float result) =>
         result *= VestHaste.FindBoost(self);
+
+    [Inject("GetSpeed", At.Return)]
+    public static void Walking(Player self, ref CallbackInfo ci, ref float result) =>
+        result *= StraightAhead.FindBoost(self);
 
     [WrapCall("JumpFromGround", "Player::CauseFoodExhaustion")]
     public static bool Tiring(Player player, ref float exhaustion)

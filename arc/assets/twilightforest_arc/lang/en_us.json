@@ -1,4 +1,6 @@
 {
   "dimension.twilightforest.entering": "Entering the Twilight Forest",
-  "dimension.twilightforest.leaving": "Leaving the Twilight Forest"
+  "dimension.twilightforest.leaving": "Leaving the Twilight Forest",
+  "travellers_gear.tap_left": "left",
+  "travellers_gear.tap_right": "right"
 }

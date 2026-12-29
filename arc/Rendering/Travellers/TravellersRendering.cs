@@ -1,7 +1,9 @@
 using System;
 using Arc.Api.Client.Rendering;
 using Arc.Api.Client.Event.Lifecycle;
+using ArcTwilightForest.Rendering.Travellers.Moves;
 using ArcTwilightForest.Travellers;
+using ArcTwilightForest.Travellers.Moves;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Players;
 using ConsolesForever.Client.Renderer.Entities;
@@ -31,15 +33,25 @@ internal static class TravellersRendering
         Use(TravellersGear.Wings, (wearer, stack) => s_wings.Value);
         Use(TravellersGear.Belt, (wearer, stack) => s_belt.Value);
         GearTooltip.Register();
+        MoveView.Register();
         ClientTickEvents.EndClientTick.Register(client =>
         {
             foreach (LocalPlayer player in client.LocalPlayers)
                 if (player != null)
-                    StepUp.Tick(player);
+                    Tick(player);
         });
     }
 
     internal static HumanoidModel FindGloves(LivingEntity wearer) => s_gloves.Find(wearer);
+
+    private static void Tick(LocalPlayer player)
+    {
+        GearMotion motion = GearMotion.Of(player);
+        StepUp.Tick(player);
+        SideStep.Recharge(player, motion);
+        GradualGlide.Slow(player);
+        GearMoves.TickShared(player, motion);
+    }
 
     private static void Use(Item item, Func<LivingEntity, ItemInstance, HumanoidModel> choose) =>
         ArmorRenderingRegistry.RegisterModel((ArmorItem)item, (wearer, stack, slot, original) => choose(wearer, stack));

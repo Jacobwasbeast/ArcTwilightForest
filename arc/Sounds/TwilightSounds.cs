@@ -25,6 +25,9 @@ internal static class TwilightSounds
     internal static SoundEvent LoyalZombieDeath { get; private set; }
     internal static SoundEvent LoyalZombieStep { get; private set; }
     internal static SoundEvent CicadaSong { get; private set; }
+    internal static SoundEvent DoubleJump { get; private set; }
+    internal static SoundEvent SideStep { get; private set; }
+    internal static SoundEvent SideStepReady { get; private set; }
     internal static SoundEvent PerfectDodge { get; private set; }
     internal static SoundEvent RackFill { get; private set; }
     internal static SoundEvent RackEmpty { get; private set; }
@@ -139,6 +142,9 @@ internal static class TwilightSounds
         OreMeterCrackle = Add("item.twilightforest.ore_meter.crackle");
         OreMeterTarget = Add("item.twilightforest.ore_meter.target_block");
         OreMeterClear = Add("item.twilightforest.ore_meter.clear");
+        DoubleJump = Add("item.twilightforest.travellers_gear.double_jump");
+        SideStep = Add("item.twilightforest.travellers_gear.side_step");
+        SideStepReady = Add("item.twilightforest.travellers_gear.side_step_ready");
         PerfectDodge = Add("item.twilightforest.travellers_gear.perfect_dodge");
         RackFill = Add("block.twilightforest.drying_rack.add_item");
         RackEmpty = Add("block.twilightforest.drying_rack.remove_item");

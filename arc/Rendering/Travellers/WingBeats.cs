@@ -1,3 +1,4 @@
+using ArcTwilightForest.Travellers.Moves;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 
@@ -19,8 +20,15 @@ internal static class WingBeats
     private static readonly WingBeat s_fastFall = new(2.0f, TenDegrees * 4.0f, -1.1f, -0.3f, NarrowSwing);
     private static readonly WingBeat s_sprint = new(2.0f, TenDegrees * 3.0f, -0.3f, 0.0f, WideSwing);
 
+    private static readonly WingBeat s_doubleJump = new(0.0f, -0.4f, -0.8f, -0.1f, WideSwing, 3.0f);
+    private static readonly WingBeat s_stepLeft =
+        new(2.0f, TenDegrees * 3.0f, -0.6f, 0.0f, WideSwing) { IsSideways = true, LeftTurn = -0.4f };
+    private static readonly WingBeat s_stepRight = s_stepLeft with { RightTurn = 0.4f, LeftTurn = 0.6f };
+
     internal static WingBeat Find(LivingEntity wearer, float legSwing)
     {
+        if (wearer is Player mover && FindMove(mover) is { } move)
+            return move;
         if (wearer.IsPassenger())
             return s_ride;
         if (wearer.IsSwimming())
@@ -31,5 +39,18 @@ internal static class WingBeats
         if (wearer.IsSprinting())
             return s_sprint;
         return legSwing > WalkingLegs ? s_walk : s_idle;
+    }
+
+    private static WingBeat? FindMove(Player player)
+    {
+        GearMotion motion = GearMotion.Of(player);
+        if (player.TickCount >= motion.MoveEndTick)
+            return null;
+        return motion.Move switch
+        {
+            GearMove.StepLeft => s_stepLeft,
+            GearMove.StepRight => s_stepRight,
+            _ => player.OnGround ? null : s_doubleJump
+        };
     }
 }
