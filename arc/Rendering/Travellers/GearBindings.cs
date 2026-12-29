@@ -54,7 +54,7 @@ internal static class GearBindings
         {
             LocalPlayer player = game.LocalPlayers[pad];
             bool isSwapping = WasPressed(s_swapHotbar, pad);
-            if (player == null)
+            if (player == null || player.UserIndex != pad)
                 continue;
             bool canAct = CanAct(game, player);
             if (isSwapping && canAct && HasPocket(player))
