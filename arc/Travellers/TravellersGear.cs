@@ -34,6 +34,7 @@ internal static class TravellersGear
         StepUp.Register();
         PerfectDodge.Register();
         GearMoves.Register();
+        GearButtons.Register();
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("shaped_upgrade"), ShapedUpgradeRecipe.Read);
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("shapeless_upgrade"), ShapelessUpgradeRecipe.Read);
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("vest_gloves"), VestGlovesRecipe.Read);

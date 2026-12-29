@@ -28,6 +28,8 @@ public sealed class TravellersItem : ForestArmourItem
             ? new Dictionary<AttributeId, AttributeModifier>()
             : base.GetDefaultAttributeModifiers(slot);
 
+    public override bool CanFitInsideContainerItems() => this != TravellersGear.Belt;
+
     internal static bool IsBroken(ItemInstance stack) =>
         stack.IsDamageableItem() && stack.AuxValue >= stack.GetMaxDamage() - 1;
 

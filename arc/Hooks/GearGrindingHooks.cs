@@ -1,5 +1,7 @@
 using Arc;
 using ArcTwilightForest.Travellers;
+using ConsolesForever.Entities.Players;
+using ConsolesForever.Items;
 using ConsolesForever.Menus;
 
 namespace ArcTwilightForest.Hooks;
@@ -16,4 +18,8 @@ public static class GearGrindingHooks
         self.BroadcastChanges();
         ci.Cancel();
     }
+
+    [Inject("OnTakeResult", At.Head)]
+    public static void Taking(GrindstoneMenu self, Player player, ItemInstance item, ref CallbackInfo ci,
+        ref ItemInstance result) => UpgradeRemoval.ReturnContents(player, self.RepairSlots);
 }

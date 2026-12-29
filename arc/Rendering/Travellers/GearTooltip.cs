@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Arc.Api.Client.Item;
 using ArcTwilightForest.Notices;
 using ArcTwilightForest.Travellers;
+using ArcTwilightForest.Travellers.Storage;
 using ConsolesForever.Items;
 using ConsolesForever.Packs;
 using ConsolesForever.Util.Text;
@@ -37,6 +38,10 @@ internal static class GearTooltip
 
         for (int i = Upgrades.Count(stack); i < gear.UpgradeRoom; ++i)
             Add(lines, Bullet + HoverLines.Fill("travellers_gear.modifier.empty"), MinecraftColour.HTMLColor8);
+        if (BeltPocket.IsFilled(stack))
+            foreach (ItemInstance stored in BeltPocket.Read(stack).Items)
+                if (!stored.IsEmpty())
+                    HoverLines.AddPlain(lines, stored.GetHoverName() + " x" + stored.GetCount());
     }
 
     private static void Add(List<HtmlString> lines, string text, MinecraftColour colour) =>

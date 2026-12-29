@@ -18,6 +18,7 @@ internal static class Upgrades
     internal static Upgrade AgileRanger { get; } = new("agile_ranger", EquipmentSlot.Legs);
     internal static Upgrade DoubleJump { get; } = new("double_jump", EquipmentSlot.Legs);
     internal static Upgrade SideStep { get; } = new("side_step", EquipmentSlot.Legs);
+    internal static Upgrade SwapHotbar { get; } = new("swap_hotbar", EquipmentSlot.Legs);
     internal static Upgrade StraightAhead { get; } = new("straight_ahead", EquipmentSlot.Feet);
     internal static Upgrade SlimySoles { get; } = new("slimy_soles", EquipmentSlot.Feet);
     internal static Upgrade Unrestrained { get; } = new("unrestrained", EquipmentSlot.Feet);
@@ -26,7 +27,8 @@ internal static class Upgrades
     internal static Upgrade[] All { get; } =
     {
         AutoRepair, AquaticAgility, AllNightGoggles, Stealth, ArrowMagnetism, EfficientEater, PerfectDodge, Haste,
-        GradualGlide, AgileRanger, DoubleJump, SideStep, StraightAhead, SlimySoles, Unrestrained, WaterWalk
+        GradualGlide, AgileRanger, DoubleJump, SideStep, SwapHotbar, StraightAhead, SlimySoles, Unrestrained,
+        WaterWalk
     };
 
     internal static Upgrade Find(string name)

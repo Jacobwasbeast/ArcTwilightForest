@@ -28,6 +28,7 @@ internal static class TwilightSounds
     internal static SoundEvent DoubleJump { get; private set; }
     internal static SoundEvent SideStep { get; private set; }
     internal static SoundEvent SideStepReady { get; private set; }
+    internal static SoundEvent SwapHotbar { get; private set; }
     internal static SoundEvent PerfectDodge { get; private set; }
     internal static SoundEvent RackFill { get; private set; }
     internal static SoundEvent RackEmpty { get; private set; }
@@ -145,6 +146,7 @@ internal static class TwilightSounds
         DoubleJump = Add("item.twilightforest.travellers_gear.double_jump");
         SideStep = Add("item.twilightforest.travellers_gear.side_step");
         SideStepReady = Add("item.twilightforest.travellers_gear.side_step_ready");
+        SwapHotbar = Add("item.twilightforest.travellers_gear.swap_hotbar");
         PerfectDodge = Add("item.twilightforest.travellers_gear.perfect_dodge");
         RackFill = Add("block.twilightforest.drying_rack.add_item");
         RackEmpty = Add("block.twilightforest.drying_rack.remove_item");

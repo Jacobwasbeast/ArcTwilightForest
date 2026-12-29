@@ -1,0 +1,15 @@
+{
+  "type": "twilightforest:shapeless_upgrade",
+  "upgrade": "swap_hotbar",
+  "ingredients": [
+    {
+      "item": "twilightforest:travellers_wings"
+    },
+    {
+      "item": "twilightforest:travellers_belt"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:travellers_wings"
+  }
+}

@@ -21,6 +21,7 @@ internal static class TravellersRendering
     private static readonly GloveModels s_gloves = new(false);
     private static readonly GloveModels s_glovedVest = new(true);
     private static readonly Lazy<WingsModel> s_wings = new(() => new WingsModel(true, false));
+    private static readonly Lazy<WingsModel> s_beltedWings = new(() => new WingsModel(true, true));
     private static readonly Lazy<WingsModel> s_belt = new(() => new WingsModel(false, true));
 
     internal static void Register()
@@ -30,10 +31,12 @@ internal static class TravellersRendering
         Use(TravellersGear.Vest,
             (wearer, stack) => VestGloves.AreShown(stack) ? s_glovedVest.Find(wearer) : s_vest.Value);
         Use(TravellersGear.Gloves, (wearer, stack) => s_gloves.Find(wearer));
-        Use(TravellersGear.Wings, (wearer, stack) => s_wings.Value);
+        Use(TravellersGear.Wings,
+            (wearer, stack) => Upgrades.SwapHotbar.IsOn(stack) ? s_beltedWings.Value : s_wings.Value);
         Use(TravellersGear.Belt, (wearer, stack) => s_belt.Value);
         GearTooltip.Register();
         MoveView.Register();
+        GearBindings.Register();
         ClientTickEvents.EndClientTick.Register(client =>
         {
             foreach (LocalPlayer player in client.LocalPlayers)
