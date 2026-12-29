@@ -73,7 +73,6 @@ internal static class TwilightSounds
     internal static SoundEvent FanWhoosh { get; private set; }
     internal static SoundEvent LampBurn { get; private set; }
     internal static SoundEvent PowderUse { get; private set; }
-    internal static SoundEvent QuestRamAmbient { get; private set; }
     internal static SoundEvent FlaskFill { get; private set; }
     internal static SoundEvent FlaskCrack { get; private set; }
     internal static SoundEvent FlaskBreak { get; private set; }
@@ -158,7 +157,6 @@ internal static class TwilightSounds
         FanWhoosh = Add("item.twilightforest.fan.whoosh");
         LampBurn = Add("item.twilightforest.lamp.burn");
         PowderUse = Add("item.twilightforest.transformation_powder.use");
-        QuestRamAmbient = Add("entity.twilightforest.quest_ram.ambient");
         FlaskFill = Add("item.twilightforest.flask.fill");
         FlaskCrack = Add("item.twilightforest.flask.crack");
         FlaskBreak = Add("item.twilightforest.flask.break");

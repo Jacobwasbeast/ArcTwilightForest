@@ -1,4 +1,5 @@
 using Arc.Api.Entity;
+using Arc.Api.Resource;
 using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Sounds;
 
@@ -11,6 +12,7 @@ internal static class TwilightAnimals
     internal static MobKind Deer { get; private set; }
     internal static MobKind DwarfRabbit { get; private set; }
     internal static MobKind Penguin { get; private set; }
+    internal static MobKind QuestRam { get; private set; }
     internal static MobKind Raven { get; private set; }
     internal static MobKind Squirrel { get; private set; }
     internal static MobKind TinyBird { get; private set; }
@@ -33,13 +35,17 @@ internal static class TwilightAnimals
             MobVoice.Of("dwarf_rabbit"), 0xFEFEEE, 0xCCAA99);
         Penguin = Add<Penguin>("penguin", (type, level) => new Penguin(level), 0.5f, 0.9f, MobVoice.Of("penguin"),
             0x12151B, 0xF9EDD2).MakeFallProof();
+        QuestRam = Add<QuestRam>("quest_ram", (type, level) => new QuestRam(level), 1.25f, 2.9f,
+            MobVoice.Of("quest_ram", true), 0xFEFEEE, 0x33AADD);
         Raven = Add<Raven>("raven", (type, level) => new Raven(level), 0.3f, 0.5f, MakeBirdVoice("raven", "caw",
             "squawk"), 0x000011, 0x222233).MakeFallProof();
         Squirrel = Add<Squirrel>("squirrel", (type, level) => new Squirrel(level), 0.3f, 0.5f,
             MobVoice.Of("squirrel"), 0x904F12, 0xEEEEEE).MakeFallProof();
         TinyBird = Add<TinyBird>("tiny_bird", (type, level) => new TinyBird(level), 0.3f, 0.3f,
             MakeBirdVoice("tiny_bird", "chirp", "hurt"), 0x33AADD, 0x1188EE).MakeFallProof();
+        ResourceManagerHelper.Get(ResourceType.ServerData).RegisterReloadListener(new RamQuest());
         Animals.DwarfRabbit.DefineData(DwarfRabbit.GameType);
+        Animals.QuestRam.DefineData(QuestRam.GameType);
         Animals.Raven.DefineData(Raven.GameType);
         Animals.TinyBird.DefineData(TinyBird.GameType);
     }

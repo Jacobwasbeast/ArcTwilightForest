@@ -1,6 +1,7 @@
 using System;
 using ArcTwilightForest.Gear;
 using ArcTwilightForest.Geometry;
+using ArcTwilightForest.Mobs.Animals;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
@@ -67,7 +68,7 @@ public sealed class CrumbleHornItem : Item
     private static void Toot(Level level, Player player)
     {
         if (!level.IsClientSide)
-            level.PlaySound(null, player.X, player.Y, player.Z, TwilightSounds.QuestRamAmbient,
+            level.PlaySound(null, player.X, player.Y, player.Z, TwilightAnimals.QuestRam.Voice.Ambient,
                 player.GetSoundSource(), 1.0f, Pitch, TwilightSounds.Range);
     }
 }

@@ -22,6 +22,8 @@ internal static class MobRendering
             LargeShadow, new MobTextures("wildboar"));
         AddPlain(TwilightAnimals.Deer, () => new DeerModel(), LargeShadow, new MobTextures("wilddeer"));
         AddPlain(TwilightAnimals.Squirrel, () => new SquirrelModel(), SmallShadow, new MobTextures("squirrel2"));
+        Add(TwilightAnimals.QuestRam, dispatcher => new QuestRamRenderer(dispatcher));
+        HudLayerRegistry.AttachAfter(VanillaHudLayers.Crosshair, TwilightRegistry.Id("quest_ram"), RamHint.Draw);
         Add(TwilightAnimals.Bighorn, dispatcher => new BighornRenderer(dispatcher, LargeShadow));
         AddBird(TwilightAnimals.Penguin, () => new PenguinModel(), PenguinShadow, new MobTextures("penguin"));
         AddBird(TwilightAnimals.Raven, () => new BirdModel("raven", "leg", 1.0f, true), SmallShadow,
