@@ -19,38 +19,51 @@ internal static class GearBindings
     private const string Category = "key.twilightforest.categories.travellers_gear";
     private const string ArtFolder = "twilightforest_arc:textures/gui/";
     private const int ScancodeV = 25;
+    private const int ScancodeZ = 29;
     private const int DPadRight = 6;
+    private const int DPadUp = 7;
 
     private static KeyBinding s_swapHotbar;
+    private static KeyBinding s_zoom;
 
     internal static void Register()
     {
-        s_swapHotbar = Add("swap_hotbar", ScancodeV, DPadRight, HasPocket);
+        s_swapHotbar = Add("swap_hotbar", ScancodeV, DPadRight);
+        AddTouch("swap_hotbar", player => Send(player, GearButton.SwapHotbar), HasPocket);
+        s_zoom = Add("zoom", ScancodeZ, DPadUp);
+        AddTouch("zoom", GoggleZoom.Latch, GoggleZoom.IsPossible);
         ClientTickEvents.EndClientTick.Register(Tick);
     }
 
-    private static KeyBinding Add(string name, int key, int button, Predicate<LocalPlayer> isUsable)
-    {
-        KeyBinding binding = KeyBindingHelper.RegisterKeyBinding(
-            new KeyBinding("key.twilightforest." + name, key, button, Category));
-        TouchButtonRegistry.Register(new TouchButton(new Identifier(ArtFolder + name + ".png"), binding)
+    internal static void Send(LocalPlayer player, GearButton button) =>
+        ClientPlayNetworking.Send(player.PacketListener, GearButtons.Channel,
+            PacketByteBufs.Create().WriteByte((byte)button));
+
+    private static KeyBinding Add(string name, int key, int button) =>
+        KeyBindingHelper.RegisterKeyBinding(new KeyBinding("key.twilightforest." + name, key, button, Category));
+
+    private static void AddTouch(string name, Action<LocalPlayer> pressed, Predicate<LocalPlayer> isUsable) =>
+        TouchButtonRegistry.Register(new TouchButton(new Identifier(ArtFolder + name + ".png"), pressed)
         {
             IsShown = isUsable
         });
-        return binding;
-    }
 
     private static void Tick(Minecraft game)
     {
         for (int pad = 0; pad < game.LocalPlayers.Length; ++pad)
         {
             LocalPlayer player = game.LocalPlayers[pad];
-            if (IsPressed(s_swapHotbar, pad) && CanAct(game, player) && HasPocket(player))
+            bool isSwapping = WasPressed(s_swapHotbar, pad);
+            if (player == null)
+                continue;
+            bool canAct = CanAct(game, player);
+            if (isSwapping && canAct && HasPocket(player))
                 Send(player, GearButton.SwapHotbar);
+            GoggleZoom.Tick(player, canAct && s_zoom.IsPressed(pad));
         }
     }
 
-    private static bool IsPressed(KeyBinding binding, int pad)
+    private static bool WasPressed(KeyBinding binding, int pad)
     {
         bool isPressed = false;
         while (binding.WasPressed(pad))
@@ -59,14 +72,10 @@ internal static class GearBindings
     }
 
     private static bool CanAct(Minecraft game, LocalPlayer player) =>
-        player != null && game.Screen == null && player.IsAlive() &&
+        game.Screen == null && player.IsAlive() &&
         !ConsoleUIController.Instance.GetMenuDisplayed(player.UserIndex) &&
         (!player.Abilities.Flying || C4JInput.Instance.UsesKeyboard(player.UserIndex) ||
             C4JInput.Instance.UsesTouch(player.UserIndex));
 
     private static bool HasPocket(LocalPlayer player) => BeltPocket.IsOn(player.GetItemSlot(EquipmentSlot.Legs));
-
-    private static void Send(LocalPlayer player, GearButton button) =>
-        ClientPlayNetworking.Send(player.PacketListener, GearButtons.Channel,
-            PacketByteBufs.Create().WriteByte((byte)button));
 }

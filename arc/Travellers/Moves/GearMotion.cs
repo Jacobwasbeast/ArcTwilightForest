@@ -14,6 +14,7 @@ internal sealed class GearMotion
     internal bool IsStriding { get; set; }
     internal bool IsJumpHeld { get; set; }
     internal bool IsStepRecharging { get; set; }
+    internal bool IsZooming { get; set; }
     internal double Bounce { get; set; }
     internal double Rebound { get; set; }
     internal double JumpBoost { get; set; }

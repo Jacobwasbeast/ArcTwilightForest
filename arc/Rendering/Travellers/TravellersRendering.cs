@@ -7,6 +7,7 @@ using ArcTwilightForest.Travellers.Moves;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Players;
 using ConsolesForever.Client.Renderer.Entities;
+using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Combat;
@@ -15,6 +16,8 @@ namespace ArcTwilightForest.Rendering.Travellers;
 
 internal static class TravellersRendering
 {
+    private static readonly ResourceLocation s_goggleEyes =
+        new("twilightforest:textures/models/armor/travellers_layer_1_down.png");
     private static readonly Lazy<GogglesModel> s_goggles = new(() => new GogglesModel());
     private static readonly Lazy<TravellersBootsModel> s_boots = new(() => new TravellersBootsModel());
     private static readonly Lazy<VestModel> s_vest = new(() => new VestModel(true, false, false));
@@ -37,6 +40,10 @@ internal static class TravellersRendering
         GearTooltip.Register();
         MoveView.Register();
         GearBindings.Register();
+        GoggleZoom.Register();
+        ArmorRenderingRegistry.RegisterTexture((ArmorItem)TravellersGear.Goggles,
+            (wearer, stack, slot, isInner, isOverlay, original) =>
+                GoggleZoom.IsActive(wearer) ? s_goggleEyes : original);
         ClientTickEvents.EndClientTick.Register(client =>
         {
             foreach (LocalPlayer player in client.LocalPlayers)

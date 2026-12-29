@@ -2,5 +2,7 @@ namespace ArcTwilightForest.Travellers;
 
 internal enum GearButton : byte
 {
-    SwapHotbar
+    SwapHotbar,
+    ZoomIn,
+    ZoomOut
 }
