@@ -1,0 +1,21 @@
+{
+  "type": "twilightforest:potion_shapeless",
+  "potion": "minecraft:water",
+  "ingredients": [
+    {
+      "item": "minecraft:potion"
+    },
+    {
+      "item": "twilightforest:twilight_oak_sapling"
+    },
+    {
+      "item": "twilightforest:root_strand"
+    },
+    {
+      "item": "twilightforest:twilight_oak_leaves"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:tannin"
+  }
+}

@@ -3,6 +3,7 @@ using Arc.Api.Event.Player;
 using Arc.Api.Loot;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Registries;
+using ArcTwilightForest.Brewing;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
 
@@ -30,6 +31,7 @@ internal static class TwilightGear
     {
         ArmourMetal.Prepare();
         EnchantedRecipe.Register();
+        PotionRecipe.Register();
         AddIronwood();
         AddSteeleaf();
         AddKnightmetal();
