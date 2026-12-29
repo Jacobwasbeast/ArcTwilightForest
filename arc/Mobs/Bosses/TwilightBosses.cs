@@ -3,6 +3,7 @@ using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Mobs.Bosses.DarkTower;
 using ArcTwilightForest.Mobs.Bosses.HydraLair;
 using ArcTwilightForest.Mobs.Bosses.Labyrinth;
 using ArcTwilightForest.Mobs.Bosses.Necromancy;
@@ -29,6 +30,7 @@ internal static class TwilightBosses
     internal static BossKind AlphaYeti { get; private set; }
     internal static BossKind Hydra { get; private set; }
     internal static BossKind KnightPhantom { get; private set; }
+    internal static BossKind UrGhast { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -51,6 +53,7 @@ internal static class TwilightBosses
         AddLairBosses();
         AddHydra();
         AddKnights();
+        AddUrGhast();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
     }
 
@@ -100,6 +103,21 @@ internal static class TwilightBosses
             "knight_phantom.plural");
         KnightPhantom.Mob.MakeFallProof();
         TwilightKnights.Register();
+    }
+
+    private static void AddUrGhast()
+    {
+        UrGhast = Add("ur_ghast",
+            Build<UrGhast>((type, level) => new UrGhast(level), DarkTower.UrGhast.Width, DarkTower.UrGhast.Height)
+                .FireImmune(),
+            new MobVoice
+            {
+                Ambient = BossSounds.GhastAmbient, Hurt = MobVoice.Sound("ur_ghast", "hurt"),
+                Death = MobVoice.Sound("ur_ghast", "death")
+            }, 0xBCBCBC, 0xB77878, Landmark.DarkTower, 0xFF0000,
+            new BossSummons(level => new UrGhast(level), ParticleType.ParticleRedDust) { Lowest = -4 });
+        UrGhast.Mob.MakeFallProof();
+        TwilightGhast.Register();
     }
 
     private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)

@@ -7,6 +7,7 @@ using ArcTwilightForest.Frost;
 using ArcTwilightForest.GhastTrap;
 using ArcTwilightForest.Jets;
 using ArcTwilightForest.MagicWood;
+using ArcTwilightForest.Mobs.Bosses.DarkTower;
 using ArcTwilightForest.Mobs.Monsters;
 using ArcTwilightForest.Mobs.Monsters.Ice;
 using ArcTwilightForest.Racks;
@@ -51,6 +52,7 @@ internal static class TwilightParticles
         factories.Register(DoubleJump.Puff, new WingPuffProvider());
         factories.Register(PerfectDodge.Spark, new DodgeProvider());
         factories.Register(TwilightRacks.Haze, new HazeProvider());
+        factories.Register(TwilightGhast.Tear, new TearProvider());
         factories.Register(TwilightCastle.Annihilate, sprites => new AnnihilateProvider(sprites));
     }
 }

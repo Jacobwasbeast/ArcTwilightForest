@@ -28,16 +28,25 @@ internal static class WideMobs
             Mob mob = mobs[i];
             if (mob.Removed || mob.Released)
                 mobs.RemoveAt(i);
-            else if (mob.Level == level && !mob.BoundingBox.Intersects(box))
-                AddParts(mob, excluded, box, filter, found);
+            else if (mob.Level == level && !found.Contains(mob))
+                AddMob(mob, excluded, box, filter, found);
         }
     }
 
-    private static void AddParts(Mob mob, Entity excluded, AABB box, Predicate<Entity> filter, List<Entity> found)
+    private static void AddMob(Mob mob, Entity excluded, AABB box, Predicate<Entity> filter, List<Entity> found)
     {
-        foreach (Entity part in mob.GetSubEntities())
-            if (part != excluded && part.BoundingBox.Intersects(box) && (filter == null || filter.Apply(part)))
-                found.Add(part);
+        AddPart(mob, excluded, box, filter, found);
+        if (mob.GetSubEntities() is not { } parts)
+            return;
+        foreach (Entity part in parts)
+            if (!found.Contains(part))
+                AddPart(part, excluded, box, filter, found);
+    }
+
+    private static void AddPart(Entity part, Entity excluded, AABB box, Predicate<Entity> filter, List<Entity> found)
+    {
+        if (part != excluded && part.BoundingBox.Intersects(box) && (filter == null || filter.Apply(part)))
+            found.Add(part);
     }
 
     private static List<Mob> Get(Level level) => level.IsClientSide ? s_client : s_server;

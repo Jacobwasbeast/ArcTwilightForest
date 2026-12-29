@@ -103,7 +103,11 @@ public abstract class ForestBoss : ForestMonster, IHomebound
             return;
         }
 
+        if (Level.IsClientSide)
+            FarSight.IsOpen = true;
         base.Tick();
+        if (Level.IsClientSide)
+            FarSight.IsOpen = false;
     }
 
     public override void CustomServerAiStep()

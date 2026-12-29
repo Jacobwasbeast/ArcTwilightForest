@@ -24,6 +24,8 @@ internal sealed class TwilightDamage : DamageSource
     internal static TwilightDamage ThrownBlock { get; } = new(" was squashed by a thrown block");
     internal static DamageSource FallingIce { get; } =
         new TwilightDamage(" was squashed by a falling block").BypassMagic();
+    internal static DamageSource GhastTear { get; } =
+        new TwilightDamage(" was scalded by fiery tears").BypassArmor();
     internal static DamageSource FireJet { get; } = new TwilightDamage(" was burnt to a crisp").SetIsFire();
 
     internal static DamageSource OminousFire { get; } =

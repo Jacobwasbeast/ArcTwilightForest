@@ -1,5 +1,7 @@
+using Arc.Api.Client.Event.Lifecycle;
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Mobs.Bosses;
+using ArcTwilightForest.Mobs.Bosses.DarkTower;
 using ArcTwilightForest.Mobs.Bosses.HydraLair;
 using ArcTwilightForest.Mobs.Bosses.Necromancy;
 using ArcTwilightForest.Mobs.Bosses.Stronghold;
@@ -21,8 +23,7 @@ internal static class BossRendering
     {
         BlockRenderLayerMap.Instance.PutBlocks(RenderLayer.GetCutout(), TwilightBosses.Naga.Spawner,
             TwilightBosses.Lich.Spawner, TwilightBosses.Minoshroom.Spawner, TwilightBosses.AlphaYeti.Spawner,
-            TwilightBosses.Hydra.Spawner,
-            TwilightBosses.KnightPhantom.Spawner);
+            TwilightBosses.Hydra.Spawner, TwilightBosses.KnightPhantom.Spawner, TwilightBosses.UrGhast.Spawner);
         MobRendering.Add(TwilightBosses.Naga.Mob, dispatcher => new NagaRenderer(dispatcher));
         MobRendering.Add(TwilightBosses.Lich.Mob, dispatcher => new LichRenderer(dispatcher));
         MobRendering.Add(TwilightLich.Minion, dispatcher => new TintedZombieRenderer(dispatcher,
@@ -32,6 +33,8 @@ internal static class BossRendering
             dispatcher => new ForestHumanoidRenderer(dispatcher, new AlphaYetiModel(), YetiShadow, "yetialpha"));
         MobRendering.Add(TwilightBosses.Hydra.Mob, dispatcher => new HydraRenderer(dispatcher));
         MobRendering.Add(TwilightBosses.KnightPhantom.Mob, dispatcher => new KnightPhantomRenderer(dispatcher));
+        MobRendering.Add(TwilightBosses.UrGhast.Mob, dispatcher => new UrGhastRenderer(dispatcher));
+        ClientTickEvents.EndClientTick.Register(client => GhastRain.Tick());
         EntityRendererRegistry renderers = EntityRendererRegistry.Instance;
         renderers.Register(TwilightLich.BoltType,
             (dispatcher, context) => new OrbRenderer(dispatcher, OrbRenderer.Twilight, false));

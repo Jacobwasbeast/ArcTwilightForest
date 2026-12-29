@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Arc.Api.Util;
+using ArcTwilightForest.Mobs.Bosses.DarkTower;
 using ArcTwilightForest.Mobs.Monsters.Tower;
 using ArcTwilightForest.Tower;
 using ConsolesForever.Blocks.BlockEntities;
@@ -21,6 +22,7 @@ public sealed class GhastTrapBlockEntity : BlockEntity, ITickable
     private const double PullWidth = 6.0;
     private const double Pull = -0.1;
     private const double PullHeight = 1.5;
+    private const double BossPullHeight = 2.5;
     private const int HurtChance = 10;
     private const float Damage = 10.0f;
 
@@ -97,6 +99,10 @@ public sealed class GhastTrapBlockEntity : BlockEntity, ITickable
             if (Level.Random.NextInt(HurtChance) == 0)
                 entity.Hurt(DamageSource.Generic, Damage);
         }
+
+        foreach (Entity entity in Level.GetEntitiesOfClass(typeof(UrGhast), PullBox))
+            ((UrGhast)entity).Reel((entity.X - Pos.X - 0.5) * Pull, (entity.Y - Pos.Y - BossPullHeight) * Pull,
+                (entity.Z - Pos.Z - 0.5) * Pull);
 
         if (_ticks >= ActiveTicks)
             Level.SetBlockAndUpdate(Pos, state.SetValue(VanishingBlock.Active, false));
