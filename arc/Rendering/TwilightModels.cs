@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Text;
 using Arc.Api.Client.Models;
 using Arc.Api.Resource;
@@ -21,6 +23,8 @@ internal static class TwilightModels
     private const string Joined = "twilightforest:connected_texture_block";
     private const string Noise = "twilightforest:noise_varying";
     private const string ForceField = "twilightforest:force_field";
+    private const string Giant = "twilightforest:giant_block";
+    private const string PerView = "neoforge:separate_transforms";
     private const string MossPatch = "block/moss_patch";
     private const string CloverPatch = "block/clover_patch";
 
@@ -61,6 +65,7 @@ internal static class TwilightModels
             CloverPatch => new PatchModel(model, false),
             DebrisModel.Id => new DebrisModel(model, atlas),
             NoiseModel.Id => new NoiseModel(model, atlas),
+            { } path when path.StartsWith(GiantModel.Prefix, StringComparison.Ordinal) => new GiantModel(model),
             _ => JoinedTextures.Join(id.GetPath(), atlas, model)
         };
     }
@@ -87,6 +92,10 @@ internal static class TwilightModels
                 return model;
             case Joined:
                 return JoinedTextures.Describe(id.GetPath(), model);
+            case Giant:
+                return DescribeGiant(model);
+            case PerView:
+                return MergeViews(context, model);
             case Noise:
                 return Read(context, new Identifier(model.Members["variants"].Items[0].Text));
             case Patch:
@@ -96,5 +105,29 @@ internal static class TwilightModels
             default:
                 return model;
         }
+    }
+
+    private static JsonValue DescribeGiant(JsonValue model)
+    {
+        model.Members.Remove(Loader);
+        model.Members["parent"] = new JsonValue
+        {
+            Type = JsonValueType.String,
+            Text = model.Members["textures"].Members.ContainsKey("all")
+                ? "minecraft:block/cube_all"
+                : "minecraft:block/cube"
+        };
+        return model;
+    }
+
+    private static JsonValue MergeViews(ModelLoadingContext context, JsonValue model)
+    {
+        JsonValue menu = model.Members["perspectives"].Members["gui"];
+        JsonValue held = CompositeModel.LoadParent(context, model.Members["base"]);
+        JsonValue display = CompositeModel.LoadParent(context, menu).Members["display"];
+        foreach (KeyValuePair<string, JsonValue> view in held.Members["display"].Members)
+            display.Members.TryAdd(view.Key, view.Value);
+        menu.Members["display"] = display;
+        return menu;
     }
 }

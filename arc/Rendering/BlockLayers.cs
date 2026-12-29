@@ -4,9 +4,11 @@ using ArcTwilightForest.Bushes;
 using ArcTwilightForest.Castle;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Fields;
+using ArcTwilightForest.Giants;
 using ArcTwilightForest.HollowLogs;
 using ArcTwilightForest.Ironwork;
 using ArcTwilightForest.Jars;
+using ArcTwilightForest.Miniatures;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Reactor;
@@ -31,7 +33,7 @@ internal static class BlockLayers
             TwilightTrees.MangroveLeaves, TwilightTrees.DarkLeaves, TwilightTrees.HardenedDarkLeaves,
             TwilightTrees.RainbowOakLeaves, TwilightTrees.TimeLeaves, TwilightTrees.TransformationLeaves,
             TwilightTrees.MiningLeaves, TwilightTrees.SortingLeaves, TwilightTrees.BeanstalkLeaves,
-            TwilightThorns.Leaves);
+            TwilightThorns.Leaves, TwilightGiants.Leaves);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightTrees.Saplings.ToArray());
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightPlants.Cutouts.ToArray());
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightThorns.Cutouts);
@@ -45,6 +47,8 @@ internal static class BlockLayers
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightReactor.Reactor);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightCastle.YellowDoor, TwilightCastle.VioletDoor,
             TwilightCastle.PinkDoor, TwilightCastle.BlueDoor);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightMiniatures.Portal, TwilightMiniatures.NagaCourtyard,
+            TwilightMiniatures.LichTower, TwilightMiniatures.Labyrinth, TwilightMiniatures.DarkTower);
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightReactor.Debris);
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightFields.Violet, TwilightFields.Pink,
             TwilightFields.Orange, TwilightFields.Green, TwilightFields.Blue);

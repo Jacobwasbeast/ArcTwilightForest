@@ -33,6 +33,7 @@ internal static class TwilightSounds
     internal static SoundEvent DoorActivate { get; private set; }
     internal static SoundEvent DoorReappear { get; private set; }
     internal static SoundEvent DoorVanish { get; private set; }
+    internal static SoundEvent BeanstalkGrow { get; private set; }
     internal static SoundType Jar { get; private set; }
 
     internal static void Register()
@@ -63,6 +64,7 @@ internal static class TwilightSounds
         DoorActivate = Add("block.twilightforest.door.activate");
         DoorReappear = Add("block.twilightforest.door.reappear");
         DoorVanish = Add("block.twilightforest.door.vanish");
+        BeanstalkGrow = Add("block.twilightforest.beanstalk.grow");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),
             Add("block.twilightforest.jar.fall"));

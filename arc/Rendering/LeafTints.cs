@@ -1,3 +1,4 @@
+using ArcTwilightForest.Giants;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Trees;
@@ -21,7 +22,7 @@ internal static class LeafTints
     internal static void Register()
     {
         BlockTints.Register(GetFoliage, GetPlainFoliage, TwilightTrees.OakLeaves, TwilightTrees.DarkLeaves,
-            TwilightTrees.HardenedDarkLeaves, TwilightPlants.FallenLeaves);
+            TwilightTrees.HardenedDarkLeaves, TwilightPlants.FallenLeaves, TwilightGiants.Leaves);
         BlockTints.Register(GetGrass, () => (int)GrassColor.Get(HalfClimate, FullClimate) & Opaque,
             TwilightPlants.Fiddlehead, TwilightPlants.PottedFiddlehead);
         BlockTints.Register((view, pos) => Blend(GetFoliage(view, pos), CanopyShade),

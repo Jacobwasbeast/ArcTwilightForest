@@ -1,6 +1,8 @@
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.HollowLogs;
+using ArcTwilightForest.Miniatures;
 using ConsolesForever.Blocks;
+using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Levels.Biomes;
 
@@ -24,6 +26,10 @@ internal static class LayerTints
             return (int)color & Opaque;
         }, TwilightHollowLogs.Lying);
         RegisterFoliage(TwilightHollowLogs.Climbable);
+        RegisterFoliage(TwilightMiniatures.Portal, TwilightMiniatures.NagaCourtyard);
+        ColorProviderRegistry.Item.Register(
+            (stack, index) => index == 1 ? (int)FoliageColor.GetDefaultColor() & Opaque : Opaque,
+            Item.ByBlock(TwilightMiniatures.Portal), Item.ByBlock(TwilightMiniatures.NagaCourtyard));
     }
 
     private static void RegisterFoliage(params Block[] blocks)
