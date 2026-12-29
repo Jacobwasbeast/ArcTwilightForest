@@ -23,7 +23,8 @@ internal static class BossRendering
     {
         BlockRenderLayerMap.Instance.PutBlocks(RenderLayer.GetCutout(), TwilightBosses.Naga.Spawner,
             TwilightBosses.Lich.Spawner, TwilightBosses.Minoshroom.Spawner, TwilightBosses.AlphaYeti.Spawner,
-            TwilightBosses.Hydra.Spawner, TwilightBosses.KnightPhantom.Spawner, TwilightBosses.UrGhast.Spawner);
+            TwilightBosses.Hydra.Spawner, TwilightBosses.KnightPhantom.Spawner, TwilightBosses.UrGhast.Spawner,
+            TwilightBosses.SnowQueen.Spawner);
         MobRendering.Add(TwilightBosses.Naga.Mob, dispatcher => new NagaRenderer(dispatcher));
         MobRendering.Add(TwilightBosses.Lich.Mob, dispatcher => new LichRenderer(dispatcher));
         MobRendering.Add(TwilightLich.Minion, dispatcher => new TintedZombieRenderer(dispatcher,
@@ -34,6 +35,7 @@ internal static class BossRendering
         MobRendering.Add(TwilightBosses.Hydra.Mob, dispatcher => new HydraRenderer(dispatcher));
         MobRendering.Add(TwilightBosses.KnightPhantom.Mob, dispatcher => new KnightPhantomRenderer(dispatcher));
         MobRendering.Add(TwilightBosses.UrGhast.Mob, dispatcher => new UrGhastRenderer(dispatcher));
+        MobRendering.Add(TwilightBosses.SnowQueen.Mob, dispatcher => new SnowQueenRenderer(dispatcher));
         ClientTickEvents.EndClientTick.Register(client => GhastRain.Tick());
         EntityRendererRegistry renderers = EntityRendererRegistry.Instance;
         renderers.Register(TwilightLich.BoltType,

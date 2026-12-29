@@ -10,6 +10,8 @@ public sealed class IceCrystal : IceMonster
     private const double Attack = 5.0;
     private const int Group = 4;
 
+    private int _lifetime = -1;
+
     public IceCrystal(Level level) : base(level)
     {
     }
@@ -24,5 +26,14 @@ public sealed class IceCrystal : IceMonster
         SetStats(Health, Pace, Attack);
     }
 
+    public override void AiStep()
+    {
+        base.AiStep();
+        if (!Level.IsClientSide && _lifetime > 0 && TickCount >= _lifetime)
+            Remove();
+    }
+
     public override int GetMaxSpawnClusterSize() => Group;
+
+    internal void LiveFor(int ticks) => _lifetime = ticks;
 }

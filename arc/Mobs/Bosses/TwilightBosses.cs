@@ -3,6 +3,8 @@ using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Frost;
+using ArcTwilightForest.Mobs.Bosses.AuroraPalace;
 using ArcTwilightForest.Mobs.Bosses.DarkTower;
 using ArcTwilightForest.Mobs.Bosses.HydraLair;
 using ArcTwilightForest.Mobs.Bosses.Labyrinth;
@@ -31,6 +33,7 @@ internal static class TwilightBosses
     internal static BossKind Hydra { get; private set; }
     internal static BossKind KnightPhantom { get; private set; }
     internal static BossKind UrGhast { get; private set; }
+    internal static BossKind SnowQueen { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -54,6 +57,7 @@ internal static class TwilightBosses
         AddHydra();
         AddKnights();
         AddUrGhast();
+        AddSnowQueen();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
     }
 
@@ -118,6 +122,19 @@ internal static class TwilightBosses
             new BossSummons(level => new UrGhast(level), ParticleType.ParticleRedDust) { Lowest = -4 });
         UrGhast.Mob.MakeFallProof();
         TwilightGhast.Register();
+    }
+
+    private static void AddSnowQueen()
+    {
+        SnowQueen = Add("snow_queen", Build<SnowQueen>((type, level) => new SnowQueen(level), 0.7f, 2.5f),
+            new MobVoice
+            {
+                Ambient = BossSounds.QueenAmbient, Hurt = MobVoice.Sound("snow_queen", "hurt"),
+                Death = MobVoice.Sound("snow_queen", "death")
+            }, 0xB1B2D4, 0x87006E, Landmark.AuroraPalace, 0x8CF0F0,
+            new BossSummons(level => new SnowQueen(level), TwilightFrost.Snow) { Lowest = -4 });
+        SnowQueen.Mob.MakeFallProof();
+        TwilightQueen.Register();
     }
 
     private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)

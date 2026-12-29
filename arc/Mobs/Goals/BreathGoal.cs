@@ -71,39 +71,14 @@ internal sealed class BreathGoal<T> : Goal where T : Mob, IBreather
         _mob.IsBreathing = false;
     }
 
-    private static bool IsPrey(Entity entity)
-    {
-        return entity is LivingEntity && entity.IsAlive() &&
-               !(entity is Player player && (player.Abilities.Instabuild || player.IsSpectator()));
-    }
-
     private bool CanReach(LivingEntity target) =>
-        IsPrey(target) && _mob.DistanceToSqr(target) <= _range * _range && _mob.GetSensing().CanSee(target);
+        SightLine.IsPrey(target) && _mob.DistanceToSqr(target) <= _range * _range && _mob.GetSensing().CanSee(target);
 
     private Entity FindInSight()
     {
         Vec3 look = _mob.GetViewVector(1.0f);
-        Vec3 from = Vec3.NewTemp(_mob.X, _mob.Y + AimHeight, _mob.Z);
-        Vec3 to = Vec3.NewTemp(_mob.X + look.X * AimRange, _mob.Y + AimHeight + look.Y * AimRange,
-            _mob.Z + look.Z * AimRange);
-        AABB sight = _mob.BoundingBox.Move(look.X * AimOffset, look.Y * AimOffset, look.Z * AimOffset)
-            .Grow(AimSpread);
-        Entity nearest = null;
-        double shortest = double.MaxValue;
-        foreach (Entity entity in _mob.Level.GetEntities(_mob, sight, null))
-        {
-            if (!entity.IsPickable() || !IsPrey(entity))
-                continue;
-            AABB box = entity.BoundingBox.Grow(entity.GetPickRadius());
-            double distance = box.Contains(from) ? 0.0 : box.Clip(from, to)?.Location.DistanceToSqr(from) ??
-                                                         double.MaxValue;
-            if (distance >= shortest)
-                continue;
-            nearest = entity;
-            shortest = distance;
-        }
-
-        return nearest;
+        return SightLine.FindPrey(_mob, AimRange,
+            _mob.BoundingBox.Move(look.X * AimOffset, look.Y * AimOffset, look.Z * AimOffset).Grow(AimSpread));
     }
 
     private void FaceAim()

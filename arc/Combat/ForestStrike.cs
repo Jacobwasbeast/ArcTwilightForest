@@ -58,6 +58,12 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
     internal static ForestStrike Squash(Entity attacker) =>
         new("{0} was squashed like an ant by {1}", attacker, attacker);
 
+    internal static ForestStrike Squish(Entity attacker) =>
+        new("{0} was squashed by the Snow Queen", attacker, attacker);
+
+    internal static ForestStrike Chill(Entity attacker) =>
+        new("{0} was frozen to death by the Snow Queen", attacker, attacker);
+
     internal static ForestStrike StaleSandwich(Entity attacker) =>
         new("{0} was turned into a stale sandwich by {1}", attacker, attacker);
 
