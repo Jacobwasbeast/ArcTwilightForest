@@ -4,6 +4,7 @@ using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Damage;
 using ConsolesForever.Entities.Players;
+using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Loot;
 using ConsolesForever.Menus.Containers;
@@ -24,13 +25,24 @@ internal sealed class BossSpoils
 
     private readonly SimpleContainer _items = new("", Slots);
 
-    internal void Collect(ForestBoss boss, DamageSource source, Player killer)
+    internal void Collect(ForestBoss boss, ResourceLocation table, DamageSource source, Player killer)
     {
         LootTableContextBuilder builder = new LootTableContextBuilder(boss.Level).WithLootedEntity(boss)
             .WithDamageSource(source);
         if (killer != null)
             builder.WithPlayer(killer).WithLuck(killer.GetLuck());
-        boss.Level.LootTables.Get(boss.GetDefaultLootTable()).Fill(_items, boss.GetRandom(), builder.Build());
+        boss.Level.LootTables.Get(table).Fill(_items, boss.GetRandom(), builder.Build());
+    }
+
+    internal void MoveTo(ForestBoss boss, BossSpoils heir)
+    {
+        for (int i = 0; i < Slots; ++i)
+        {
+            ItemInstance left = heir._items.AddItem(_items.Items[i]);
+            if (!left.IsEmpty())
+                boss.SpawnAtLocation(left, 0.0f);
+            _items.Items[i] = ItemInstance.Empty;
+        }
     }
 
     internal void Deposit(ForestBoss boss, BlockPos pos, Block chest)

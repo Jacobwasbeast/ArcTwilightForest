@@ -116,8 +116,9 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     {
         _bar.SetPercent(0.0f);
         DropExperience(hitByPlayer);
-        _spoils.Collect(this, source, hitByPlayer ? LastHurtByPlayer : null);
-        LandmarkConquests.Conquer(Level, Home, Boss.Lair);
+        Player killer = hitByPlayer ? LastHurtByPlayer : null;
+        AddSpoils(GetDefaultLootTable(), source, killer);
+        Finish(source, killer);
     }
 
     public override void TickDeath()
@@ -195,6 +196,23 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     private protected abstract HomeArea MakeHome();
 
     protected abstract Block PickChest();
+
+    protected virtual void Finish(DamageSource source, Player killer) =>
+        LandmarkConquests.Conquer(Level, Home, Boss.Lair);
+
+    protected void AddSpoils(ResourceLocation table, DamageSource source, Player killer) =>
+        _spoils.Collect(this, table, source, killer);
+
+    protected void Bequeath(ForestBoss heir) => _spoils.MoveTo(this, heir._spoils);
+
+    protected void ShowBar(double range)
+    {
+        foreach (Player player in Level.Players)
+            if (player.DistanceToSqr(this) <= range * range)
+                _bar.AddPlayer(player, 0);
+    }
+
+    protected void HideBar() => _bar.RemoveAllPlayers();
 
     protected virtual void ShowDeath()
     {

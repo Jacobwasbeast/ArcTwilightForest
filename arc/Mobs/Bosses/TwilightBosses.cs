@@ -7,6 +7,7 @@ using ArcTwilightForest.Mobs.Bosses.HydraLair;
 using ArcTwilightForest.Mobs.Bosses.Labyrinth;
 using ArcTwilightForest.Mobs.Bosses.Necromancy;
 using ArcTwilightForest.Mobs.Bosses.Snake;
+using ArcTwilightForest.Mobs.Bosses.Stronghold;
 using ArcTwilightForest.Mobs.Bosses.YetiLair;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
@@ -27,6 +28,7 @@ internal static class TwilightBosses
     internal static BossKind Minoshroom { get; private set; }
     internal static BossKind AlphaYeti { get; private set; }
     internal static BossKind Hydra { get; private set; }
+    internal static BossKind KnightPhantom { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -48,6 +50,7 @@ internal static class TwilightBosses
         TwilightLich.Register();
         AddLairBosses();
         AddHydra();
+        AddKnights();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
     }
 
@@ -84,13 +87,28 @@ internal static class TwilightBosses
         TwilightHydra.Register();
     }
 
+    private static void AddKnights()
+    {
+        KnightPhantom = Add("knight_phantom",
+            Build<KnightPhantom>((type, level) => new KnightPhantom(level), Stronghold.KnightPhantom.Width,
+                Stronghold.KnightPhantom.Height),
+            new MobVoice
+            {
+                Ambient = BossSounds.PhantomAmbient, Hurt = MobVoice.Sound("knight_phantom", "hurt"),
+                Death = MobVoice.Sound("knight_phantom", "death")
+            }, 0xA6673B, 0xD3E7BC, Landmark.KnightStronghold, 0x86BF37, new KnightSummons(),
+            "knight_phantom.plural");
+        KnightPhantom.Mob.MakeFallProof();
+        TwilightKnights.Register();
+    }
+
     private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)
         where T : Mob => MobRegistry.Build(SpawnGroup.Monster, create, width, height);
 
     private static BossKind Add<T>(string name, ArcEntityTypeBuilder<T> builder, MobVoice voice, int shell, int spots,
-        Landmark lair, uint tint, BossSummons summons) where T : Mob
+        Landmark lair, uint tint, BossSummons summons, string title = null) where T : Mob
     {
-        var boss = new BossKind(MobRegistry.Add(name, builder, voice, shell, spots), lair, tint);
+        var boss = new BossKind(MobRegistry.Add(name, builder, voice, shell, spots), title ?? name, lair, tint);
         boss.Spawner = BuildingBlocks.Add(name + "_boss_spawner", new BossSpawnerBlock(summons),
             ArcBlockSettings.Of(Material.Stone).Strength(-1.0f, SpawnerResistance).Sounds(SoundType.Metal).NonOpaque());
         s_spawners.Add(boss.Spawner);

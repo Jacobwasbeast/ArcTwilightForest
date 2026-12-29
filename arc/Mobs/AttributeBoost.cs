@@ -8,6 +8,7 @@ internal sealed class AttributeBoost
 {
     internal const int Add = 0;
     internal const int MultiplyBase = 1;
+    internal const int MultiplyTotal = 2;
 
     private readonly Attribute _attribute;
     private readonly AttributeModifier _modifier;

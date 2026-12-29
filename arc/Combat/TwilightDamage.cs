@@ -19,6 +19,8 @@ internal sealed class TwilightDamage : DamageSource
         new TwilightDamage("'s life expired").BypassArmor().BypassInvul();
     internal static DamageSource FailedChallenge { get; } =
         new TwilightDamage(" failed to show their mettle and drank themselves to death").BypassArmor();
+    internal static TwilightDamage ThrownAxe { get; } = new(" was decapitated by a thrown axe");
+    internal static TwilightDamage ThrownPickaxe { get; } = new(" was decapitated by a thrown pickaxe");
     internal static TwilightDamage ThrownBlock { get; } = new(" was squashed by a thrown block");
     internal static DamageSource FallingIce { get; } =
         new TwilightDamage(" was squashed by a falling block").BypassMagic();

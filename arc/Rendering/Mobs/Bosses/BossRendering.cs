@@ -2,6 +2,7 @@ using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Mobs.Bosses;
 using ArcTwilightForest.Mobs.Bosses.HydraLair;
 using ArcTwilightForest.Mobs.Bosses.Necromancy;
+using ArcTwilightForest.Mobs.Bosses.Stronghold;
 using ArcTwilightForest.Mobs.Bosses.YetiLair;
 using ArcTwilightForest.Rendering.Projectiles;
 using ConsolesForever.Client.Renderer.Entities;
@@ -20,7 +21,8 @@ internal static class BossRendering
     {
         BlockRenderLayerMap.Instance.PutBlocks(RenderLayer.GetCutout(), TwilightBosses.Naga.Spawner,
             TwilightBosses.Lich.Spawner, TwilightBosses.Minoshroom.Spawner, TwilightBosses.AlphaYeti.Spawner,
-            TwilightBosses.Hydra.Spawner);
+            TwilightBosses.Hydra.Spawner,
+            TwilightBosses.KnightPhantom.Spawner);
         MobRendering.Add(TwilightBosses.Naga.Mob, dispatcher => new NagaRenderer(dispatcher));
         MobRendering.Add(TwilightBosses.Lich.Mob, dispatcher => new LichRenderer(dispatcher));
         MobRendering.Add(TwilightLich.Minion, dispatcher => new TintedZombieRenderer(dispatcher,
@@ -29,12 +31,15 @@ internal static class BossRendering
         MobRendering.Add(TwilightBosses.AlphaYeti.Mob,
             dispatcher => new ForestHumanoidRenderer(dispatcher, new AlphaYetiModel(), YetiShadow, "yetialpha"));
         MobRendering.Add(TwilightBosses.Hydra.Mob, dispatcher => new HydraRenderer(dispatcher));
+        MobRendering.Add(TwilightBosses.KnightPhantom.Mob, dispatcher => new KnightPhantomRenderer(dispatcher));
         EntityRendererRegistry renderers = EntityRendererRegistry.Instance;
         renderers.Register(TwilightLich.BoltType,
             (dispatcher, context) => new OrbRenderer(dispatcher, OrbRenderer.Twilight, false));
         renderers.Register(TwilightLich.BombType,
             (dispatcher, context) => new OrbRenderer(dispatcher, new ResourceLocation("minecraft", "item/magma_cream"),
                 true));
+        renderers.Register(TwilightKnights.WeaponType,
+            (dispatcher, context) => new ThrownWeaponRenderer(dispatcher, context.GetItemRenderer()));
         renderers.Register(TwilightHydra.MortarType, (dispatcher, context) => new HydraMortarRenderer(dispatcher));
         renderers.Register(TwilightYeti.IceType, (dispatcher, context) => new FallingBlockRenderer(dispatcher));
     }

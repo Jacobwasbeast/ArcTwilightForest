@@ -8,12 +8,12 @@ namespace ArcTwilightForest.Mobs.Bosses;
 
 internal sealed class BossKind
 {
-    internal BossKind(MobKind mob, Landmark lair, uint tint)
+    internal BossKind(MobKind mob, string title, Landmark lair, uint tint)
     {
         Mob = mob;
         Lair = lair;
         Tint = BossTints.Add(tint);
-        NameKey = L10N.LocationKey("entity", EntityIO.GetKey(mob.GameType));
+        NameKey = L10N.LocationKey("entity", TwilightRegistry.Id(title));
     }
 
     internal MobKind Mob { get; }
