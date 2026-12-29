@@ -3,6 +3,8 @@ using ArcTwilightForest.Notices;
 using ArcTwilightForest.Rendering;
 using ArcTwilightForest.Rendering.Armour;
 using ArcTwilightForest.Rendering.Aurora;
+using ArcTwilightForest.Rendering.Caskets;
+using ArcTwilightForest.Rendering.Charms;
 using ArcTwilightForest.Rendering.Critters;
 using ArcTwilightForest.Rendering.Jars;
 using ArcTwilightForest.Rendering.Particles;
@@ -29,6 +31,8 @@ public sealed class TwilightForestClient : IClientModInitializer
         CritterRendering.Register();
         JarRendering.Register();
         ArmourRendering.Register();
+        CasketRendering.Register();
+        CharmOrbits.Register();
         TwilightParticles.Register();
         CloudWeatherRenderer.Register();
     }

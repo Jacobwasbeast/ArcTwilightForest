@@ -45,7 +45,8 @@ internal static class TwilightMaterials
         AddItem("tannin", new ArcItemSettings().RecipeRemainder(Items.GlassBottle).Build());
         AddPlain("treated_leather", "tanned_leather");
         BorerEssence = AddItem("borer_essence", new Item());
-        AddPlain("carminite");
+        AddItem("crown_splinter", new UncommonItem());
+        AddPlain("carminite", "four_leaf_clover");
         ArcticFur = AddItem("arctic_fur", new Item());
         AlphaYetiFur = AddItem("alpha_yeti_fur", new UncommonItem());
         AddItem("fiery_blood", new UncommonItem());

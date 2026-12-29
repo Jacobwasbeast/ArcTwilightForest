@@ -1,4 +1,6 @@
 using Arc.Api.Entity.Event;
+using Arc.Api.Event.Player;
+using Arc.Api.Loot;
 using Arc.Api.ObjectBuilder;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
@@ -36,6 +38,10 @@ internal static class TwilightGear
         AddPhantom();
         AddNaga();
         ServerLivingEntityEvents.AfterDamage.Register(WornSets.Answer);
+        PlayerBlockBreakEvents.Before.Register(MazeWear.Apply);
+        PlayerBlockBreakEvents.Before.Register(GiantDig.Start);
+        LootTableEvents.ModifyBlockDrops.Register(FierySmelting.Apply);
+        LootTableEvents.ModifyBlockDrops.Register(GiantDig.Merge);
     }
 
     private static void AddIronwood()

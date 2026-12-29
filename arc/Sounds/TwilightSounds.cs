@@ -35,6 +35,13 @@ internal static class TwilightSounds
     internal static SoundEvent DoorVanish { get; private set; }
     internal static SoundEvent BeanstalkGrow { get; private set; }
     internal static SoundEvent PortalWhoosh { get; private set; }
+    internal static SoundEvent CharmKeep { get; private set; }
+    internal static SoundEvent CharmLife { get; private set; }
+    internal static SoundEvent CasketOpen { get; private set; }
+    internal static SoundEvent CasketClose { get; private set; }
+    internal static SoundEvent CasketRepair { get; private set; }
+    internal static SoundEvent SkullChestOpen { get; private set; }
+    internal static SoundEvent SkullChestClose { get; private set; }
     internal static SoundEvent GlassSwordBreak { get; private set; }
     internal static SoundEvent KnightmetalEquip { get; private set; }
     internal static SoundType Jar { get; private set; }
@@ -49,6 +56,13 @@ internal static class TwilightSounds
         JarWiggle = Add("block.twilightforest.jar.wiggle");
         TimeCore = Add("block.twilightforest.core.time");
         MagnetGrab = Add("item.twilightforest.magnet.grab");
+        CharmKeep = Add("item.twilightforest.charm.keep");
+        CharmLife = Add("item.twilightforest.charm.life");
+        CasketOpen = Add("block.twilightforest.casket.open");
+        CasketClose = Add("block.twilightforest.casket.close");
+        CasketRepair = Add("block.twilightforest.casket.repair");
+        SkullChestOpen = Add("block.twilightforest.skull_chest.open");
+        SkullChestClose = Add("block.twilightforest.skull_chest.close");
         GlassSwordBreak = Add("item.twilightforest.glass_sword.break");
         KnightmetalEquip = Add("item.twilightforest.knightmetal_armor.equip");
         FenceCap = Add("block.twilightforest.wrought_iron_fence.extend");

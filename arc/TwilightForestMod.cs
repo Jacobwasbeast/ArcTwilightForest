@@ -3,7 +3,9 @@ using ArcTwilightForest.Banisters;
 using ArcTwilightForest.Beanstalk;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
+using ArcTwilightForest.Caskets;
 using ArcTwilightForest.Castle;
+using ArcTwilightForest.Charms;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.Enchanting;
@@ -72,6 +74,8 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightEnchantments.Register();
         TwilightGear.Register();
         TwilightFood.Register();
+        TwilightCharms.Register();
+        TwilightCaskets.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
         TwilightPortals.Register();

@@ -11,7 +11,7 @@ namespace ArcTwilightForest.Giants;
 public class GiantBlock : Block
 {
     internal const int Size = 4;
-    private const int Volume = Size * Size * Size;
+    internal const int Volume = Size * Size * Size;
     [ThreadStatic] private static bool t_isCollapsing;
 
     internal GiantBlock(Material material) : base(material) => DerivedInit();

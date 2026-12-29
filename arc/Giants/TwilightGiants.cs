@@ -38,4 +38,15 @@ internal static class TwilightGiants
                 .Strength(ObsidianHardness, ObsidianResistance).Sounds(SoundType.Stone)
                 .BreakByTool(ArcToolTags.Pickaxes, DiamondLevel).BreakByHand(false));
     }
+
+    internal static Block FindGiant(Block small)
+    {
+        if (small == Blocks.Cobblestone)
+            return Cobblestone;
+        if (small == Blocks.OakLog)
+            return Log;
+        if (small == Blocks.OakLeaves)
+            return Leaves;
+        return small == Blocks.Obsidian ? Obsidian : null;
+    }
 }

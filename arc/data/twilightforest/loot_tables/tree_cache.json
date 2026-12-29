@@ -220,6 +220,16 @@
         },
         {
           "type": "minecraft:item",
+          "name": "twilightforest:charm_of_keeping_1",
+          "weight": 75
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:charm_of_life_1",
+          "weight": 75
+        },
+        {
+          "type": "minecraft:item",
           "name": "twilightforest:hollow_oak_sapling",
           "weight": 25
         },
