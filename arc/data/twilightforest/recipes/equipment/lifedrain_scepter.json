@@ -1,0 +1,10 @@
+{
+  "type": "twilightforest:scepter_repair",
+  "scepter": "twilightforest:lifedrain_scepter",
+  "durability": 9,
+  "repair_ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ]
+}

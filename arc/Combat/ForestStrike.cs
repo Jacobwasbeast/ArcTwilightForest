@@ -23,6 +23,12 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
     internal static ForestStrike Spike(Entity direct, Entity attacker) =>
         new("{0} was skewered by {1}", direct, attacker);
 
+    internal static DamageSource Twilight(Entity direct, Entity attacker) =>
+        new ForestStrike("{0} was fried by {1}'s magic", direct, attacker).SetProjectile();
+
+    internal static DamageSource Drain(Entity attacker) =>
+        new ForestStrike("{0}'s life was drained by {1}", attacker, attacker).BypassArmor();
+
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity victim)
     {
         string attacker = (GetEntity() ?? GetDirectEntity()).GetNetworkName();

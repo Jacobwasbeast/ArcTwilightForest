@@ -1,0 +1,10 @@
+{
+  "type": "twilightforest:scepter_repair",
+  "scepter": "twilightforest:fortification_scepter",
+  "durability": 9,
+  "repair_ingredients": [
+    {
+      "item": "minecraft:golden_apple"
+    }
+  ]
+}

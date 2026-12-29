@@ -10,8 +10,12 @@ internal static class DrawnItems
 {
     internal static void Register(Block block, BuiltinItemRendererRegistry.Renderer renderer)
     {
-        Item item = Item.ByBlock(block);
-        var model = new Identifier(TwilightForestMod.Id, "item/" + Block.BlockRegistry.GetKey(block).Path);
+        Register(Item.ByBlock(block), Block.BlockRegistry.GetKey(block).Path, renderer);
+    }
+
+    internal static void Register(Item item, string name, BuiltinItemRendererRegistry.Renderer renderer)
+    {
+        var model = new Identifier(TwilightForestMod.Id, "item/" + name);
         ItemModelRegistry.RegisterModel(item, model);
         BuiltinItemRendererRegistry.Register(item, renderer);
     }

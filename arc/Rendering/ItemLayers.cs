@@ -18,6 +18,7 @@ internal static class ItemLayers
         LayeredItemIcons.Register(Item.ByBlock(TwilightMushrooms.Mushgloom),
             TwilightForestMod.Id + ":block/mushgloom", TwilightForestMod.Id + ":block/mushgloom_head");
         Register("borer_essence", Textures + "borer_essence", "borer_essence_particles");
+        Register("exanimate_essence", Textures + "exanimate_powder", "exanimate_flames");
         Register("ice_sword", Textures + "ice_sword_solid", "ice_sword_clear");
         Register("glass_sword", Textures + "glass_sword_solid", "glass_sword_clear");
         PulledLayerIcons.Register(TwilightBows.Ice, Textures + "ice_bow_solid", Textures + "ice_bow_clear");

@@ -13,6 +13,17 @@ internal static class TwilightSounds
     internal static SoundEvent ChainFired { get; private set; }
     internal static SoundEvent ChainHit { get; private set; }
     internal static SoundEvent ChainCollide { get; private set; }
+    internal static SoundEvent TwilightCast { get; private set; }
+    internal static SoundEvent TwilightHit { get; private set; }
+    internal static SoundEvent LifeDrain { get; private set; }
+    internal static SoundEvent ZombieCast { get; private set; }
+    internal static SoundEvent ShieldRaise { get; private set; }
+    internal static SoundEvent ShieldBreak { get; private set; }
+    internal static SoundEvent ShieldExpire { get; private set; }
+    internal static SoundEvent LoyalZombieAmbient { get; private set; }
+    internal static SoundEvent LoyalZombieHurt { get; private set; }
+    internal static SoundEvent LoyalZombieDeath { get; private set; }
+    internal static SoundEvent LoyalZombieStep { get; private set; }
     internal static SoundEvent CicadaSong { get; private set; }
     internal static SoundEvent JarInsert { get; private set; }
     internal static SoundEvent JarRemove { get; private set; }
@@ -94,6 +105,17 @@ internal static class TwilightSounds
         DoorReappear = Add("block.twilightforest.door.reappear");
         DoorVanish = Add("block.twilightforest.door.vanish");
         BeanstalkGrow = Add("block.twilightforest.beanstalk.grow");
+        TwilightCast = Add("item.twilightforest.twilight_scepter.use");
+        TwilightHit = Add("item.twilightforest.twilight_scepter.pearl_hit");
+        LifeDrain = Add("item.twilightforest.life_scepter.drain");
+        ZombieCast = Add("item.twilightforest.zombie_scepter.use");
+        ShieldRaise = Add("entity.twilightforest.fortification_shield.add");
+        ShieldBreak = Add("entity.twilightforest.fortification_shield.break");
+        ShieldExpire = Add("entity.twilightforest.fortification_shield.expire");
+        LoyalZombieAmbient = Add("entity.twilightforest.loyal_zombie.ambient");
+        LoyalZombieHurt = Add("entity.twilightforest.loyal_zombie.hurt");
+        LoyalZombieDeath = Add("entity.twilightforest.loyal_zombie.death");
+        LoyalZombieStep = Add("entity.twilightforest.loyal_zombie.step");
         PortalWhoosh = Add("block.twilightforest.portal.whoosh");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),

@@ -30,6 +30,7 @@ using ArcTwilightForest.Portals;
 using ArcTwilightForest.Projectiles;
 using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Ropes;
+using ArcTwilightForest.Scepters;
 using ArcTwilightForest.Sounds;
 using ArcTwilightForest.Terrain;
 using ArcTwilightForest.Thorns;
@@ -77,6 +78,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightGear.Register();
         TwilightProjectiles.Register();
         TwilightBows.Register();
+        TwilightScepters.Register();
         TwilightFood.Register();
         TwilightCharms.Register();
         TwilightCaskets.Register();

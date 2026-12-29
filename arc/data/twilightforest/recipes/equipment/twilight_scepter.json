@@ -1,0 +1,10 @@
+{
+  "type": "twilightforest:scepter_repair",
+  "scepter": "twilightforest:twilight_scepter",
+  "durability": 9,
+  "repair_ingredients": [
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ]
+}

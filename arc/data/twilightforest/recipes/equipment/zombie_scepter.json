@@ -1,0 +1,18 @@
+{
+  "type": "twilightforest:scepter_repair",
+  "scepter": "twilightforest:zombie_scepter",
+  "durability": 9,
+  "repair_ingredients": [
+    {
+      "item": "minecraft:potion",
+      "potions": [
+        "minecraft:strength",
+        "minecraft:long_strength",
+        "minecraft:strong_strength"
+      ]
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ]
+}
