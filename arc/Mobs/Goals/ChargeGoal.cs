@@ -1,4 +1,7 @@
 using System;
+using ConsolesForever.Util.Math;
+using ConsolesForever.Core;
+using ArcTwilightForest.Geometry;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Ai.Goals;
 using ConsolesForever.Entities.Mobs;
@@ -7,14 +10,16 @@ namespace ArcTwilightForest.Mobs.Goals;
 
 internal sealed class ChargeGoal : Goal
 {
-    private const double Nearest = 16.0;
-    private const double Farthest = 64.0;
+    private const double NearestSqr = 16.0;
+    private const double FarthestSqr = 64.0;
     private const int Chance = 10;
     private const int ShortestWindup = 15;
     private const int WindupSpread = 30;
     private const float WindupStride = 0.8f;
     private const double Overshoot = 2.1;
     private const float HeadTurn = 10.0f;
+    private const double BreakMargin = 0.75;
+    private const double BreakHeadroom = 0.15;
 
     private readonly PathfinderMob _mob;
     private readonly double _speed;
@@ -32,12 +37,16 @@ internal sealed class ChargeGoal : Goal
         SetRequiredControlFlags(1 | 2);
     }
 
+    internal double ExtraRangeSqr { get; init; }
+    internal double ReachSqr { get; init; }
+    internal bool BreaksBlocks { get; init; }
+
     public override string GetName() => "Charge";
 
     public override bool CanUse()
     {
         _target = _mob.GetTarget();
-        if (_target == null || !_mob.OnGround || _mob.DistanceToSqr(_target) is < Nearest or > Farthest ||
+        if (_target == null || !_mob.OnGround || !IsWithinRange(_mob.DistanceToSqr(_target)) ||
             !_mob.GetSensing().CanSee(_target) || _mob.GetRandom().NextInt(Chance) != 0)
             return false;
         double x = _target.X - _mob.X;
@@ -63,6 +72,8 @@ internal sealed class ChargeGoal : Goal
         _mob.GetLookControl().SetLookAt(_x, _y - 1.0, _z, HeadTurn, _mob.GetMaxHeadXRot());
         if (_windup > 0)
             WindUp();
+        else if (BreaksBlocks && Griefing.IsAllowed(_mob.Level))
+            BreakThrough();
         if (_hasAttacked || !IsInReach())
             return;
         _hasAttacked = true;
@@ -96,9 +107,27 @@ internal sealed class ChargeGoal : Goal
             charger.IsCharging = isCharging;
     }
 
+    private bool IsWithinRange(double distanceSqr) =>
+        distanceSqr >= NearestSqr + ExtraRangeSqr && distanceSqr <= FarthestSqr + ExtraRangeSqr;
+
+    private void BreakThrough()
+    {
+        AABB box = _mob.BoundingBox;
+        var low = new BlockPos(box.MinX - BreakMargin, box.MinY, box.MinZ - BreakMargin);
+        var high = new BlockPos(box.MaxX + BreakMargin, box.MaxY + BreakHeadroom, box.MaxZ + BreakMargin);
+        if (!_mob.Level.HasChunksAt(low, high))
+            return;
+        foreach (BlockPos pos in BlockBox.Each(low, high))
+            if (Griefing.CanBreak(_mob.Level, pos, _mob.Level.GetBlockState(pos)))
+                _mob.Level.DestroyBlock(pos, true);
+    }
+
     private bool IsInReach()
     {
+        double distanceSqr = _mob.DistanceToSqr(_target.X, _target.BoundingBox.MinY, _target.Z);
+        if (ReachSqr > 0.0)
+            return distanceSqr <= ReachSqr;
         float width = _mob.BbWidth * 2.0f;
-        return _mob.DistanceToSqr(_target.X, _target.BoundingBox.MinY, _target.Z) <= width * width + _target.BbWidth;
+        return distanceSqr <= width * width + _target.BbWidth;
     }
 }

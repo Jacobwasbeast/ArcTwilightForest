@@ -71,6 +71,9 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
             ? "{0} succumbed to the Lich's explosive magic"
             : "{0} succumbed to the Lich's explosive magic while escaping {1}", direct, attacker).SetExplosion();
 
+    internal static DamageSource Slam(Entity attacker) =>
+        new ForestStrike("{0} was chopped up by {1}", attacker, attacker).BypassArmor();
+
     internal static DamageSource Remains(Entity remains, bool isOwn) =>
         new ForestStrike(isOwn
             ? "{0} was killed by the zombified remains of themselves"

@@ -14,21 +14,14 @@ internal sealed class ThrowRiderGoal : MeleeAttackGoal
     private const int ShortestChase = 80;
     private const int ChaseSpread = 40;
     private const int Pause = 3;
-    private const float LowPitch = 1.25f;
-    private const float PitchSpread = 0.5f;
 
-    private readonly SoundEvent _grab;
-    private readonly SoundEvent _throw;
+    private readonly GripSounds _sounds;
     private int _hold;
     private int _chase;
     private int _pause;
 
-    internal ThrowRiderGoal(PathfinderMob mob, double speed, SoundEvent grab, SoundEvent @throw) :
-        base(mob, speed, false)
-    {
-        _grab = grab;
-        _throw = @throw;
-    }
+    internal ThrowRiderGoal(PathfinderMob mob, double speed, GripSounds sounds) : base(mob, speed, false) =>
+        _sounds = sounds;
 
     private bool IsHolding => Mob.GetPassengers().Count > 0;
 
@@ -67,20 +60,17 @@ internal sealed class ThrowRiderGoal : MeleeAttackGoal
         TicksUntilNextAttack = AttackInterval;
         Mob.Swing(InteractionHand.MainHand);
         if (HostileGrip.Snatch(Mob, target))
-            Play(_grab);
+            _sounds.PlayGrab(Mob);
     }
 
     public override void Stop()
     {
         if (HostileGrip.GetVictim(Mob) is { } victim)
         {
-            Play(_throw);
+            _sounds.PlayThrow(Mob);
             Flinging.Launch(Mob, victim);
         }
 
         base.Stop();
     }
-
-    private void Play(SoundEvent sound) =>
-        Mob.PlaySound(sound, 1.0f, LowPitch + Mob.GetRandom().NextFloat() * PitchSpread);
 }

@@ -81,6 +81,8 @@ public sealed class IceBomb : ForestProjectile
         _hasLanded = tag.GetBoolean(LandedTag);
     }
 
+    protected override bool CanHit(Entity target) => target != GetOwner() && base.CanHit(target);
+
     protected override void HitEntity(Entity target)
     {
         if (target is LivingEntity living)

@@ -3,8 +3,10 @@ using Arc.Api.BlockEntities;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Mobs.Bosses.Labyrinth;
 using ArcTwilightForest.Mobs.Bosses.Necromancy;
 using ArcTwilightForest.Mobs.Bosses.Snake;
+using ArcTwilightForest.Mobs.Bosses.YetiLair;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
 using ConsolesForever.Core;
@@ -21,6 +23,8 @@ internal static class TwilightBosses
 
     internal static BossKind Naga { get; private set; }
     internal static BossKind Lich { get; private set; }
+    internal static BossKind Minoshroom { get; private set; }
+    internal static BossKind AlphaYeti { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -40,7 +44,29 @@ internal static class TwilightBosses
                 Death = MobVoice.Sound("lich", "death")
             }, 0xACA489, 0x360472, Landmark.LichTower, 0xFF0000, new LichSummons());
         TwilightLich.Register();
+        AddLairBosses();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
+    }
+
+    private static void AddLairBosses()
+    {
+        Minoshroom = Add("minoshroom", Build<Minoshroom>((type, level) => new Minoshroom(level), 1.49f, 2.5f),
+            new MobVoice
+            {
+                Ambient = BossSounds.MinoshroomAmbient, Hurt = MobVoice.Sound("minoshroom", "hurt"),
+                Death = MobVoice.Sound("minoshroom", "death"), Step = MobVoice.Sound("minoshroom", "step"),
+                PitchShift = -0.3f
+            }, 0xA81012, 0xAA7D66, Landmark.Labyrinth, 0xFF0000,
+            new BossSummons(level => new Minoshroom(level), ParticleType.ParticleCrimsonSpore) { Highest = 4 });
+        Labyrinth.Minoshroom.Register(Minoshroom.Mob.GameType);
+        AlphaYeti = Add("alpha_yeti", Build<AlphaYeti>((type, level) => new AlphaYeti(level), 3.8f, 5.0f),
+            new MobVoice
+            {
+                Ambient = BossSounds.YetiGrowl, Hurt = MobVoice.Sound("alpha_yeti", "hurt"),
+                Death = MobVoice.Sound("alpha_yeti", "death")
+            }, 0xCDCDCD, 0x29486E, Landmark.YetiLair, 0xB4F0F0,
+            new BossSummons(level => new AlphaYeti(level), ParticleType.ParticleDripWater) { Lowest = -4 });
+        TwilightYeti.Register();
     }
 
     private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)

@@ -45,7 +45,7 @@ public sealed class Yeti : ForestMonster, IHostileMount
     public override void RegisterGoals()
     {
         GoalSelector.AddGoal(0, new FloatGoal(this), true);
-        GoalSelector.AddGoal(1, new ThrowRiderGoal(this, 1.0, LairMonsters.YetiGrab, LairMonsters.YetiThrow), true);
+        GoalSelector.AddGoal(1, new ThrowRiderGoal(this, 1.0, LairMonsters.YetiGrip), true);
         CommonGoals.AddIdling(this, 2, 3);
         CommonGoals.AddHunting(this);
     }

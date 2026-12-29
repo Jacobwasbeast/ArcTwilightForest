@@ -24,8 +24,7 @@ internal static class LairMonsters
     internal static SoundEvent SlimeBeetleSquish { get; private set; }
     internal static SoundEvent TrollGrab { get; private set; }
     internal static SoundEvent TrollThrow { get; private set; }
-    internal static SoundEvent YetiGrab { get; private set; }
-    internal static SoundEvent YetiThrow { get; private set; }
+    internal static GripSounds YetiGrip { get; private set; }
     internal static Block Berry { get; private set; }
     internal static Block UnripeBerry { get; private set; }
 
@@ -37,8 +36,11 @@ internal static class LairMonsters
         SlimeBeetleSquish = MobVoice.Sound("slime_beetle", "squish");
         TrollGrab = MobVoice.Sound("troll", "grab_rock");
         TrollThrow = MobVoice.Sound("troll", "throw_rock");
-        YetiGrab = MobVoice.Sound("yeti", "grab");
-        YetiThrow = MobVoice.Sound("yeti", "throw");
+        YetiGrip = new GripSounds
+        {
+            Grab = MobVoice.Sound("yeti", "grab"), Throw = MobVoice.Sound("yeti", "throw"), LowPitch = 1.25f,
+            PitchSpread = 0.5f
+        };
         Berry = TwilightRegistry.FindBlock("trollber");
         UnripeBerry = TwilightRegistry.FindBlock("unripe_trollber");
         AddCrawlers();

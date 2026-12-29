@@ -27,6 +27,7 @@ internal static class TwilightGear
     internal static Item GiantSword { get; private set; }
     internal static Item GiantPickaxe { get; private set; }
     internal static Item GoldMinotaurAxe { get; private set; }
+    internal static Item DiamondMinotaurAxe { get; private set; }
     internal static Item IronwoodBoots { get; private set; }
     internal static Item IronwoodPickaxe { get; private set; }
 
@@ -109,7 +110,7 @@ internal static class TwilightGear
             ("unbreaking", 3), ("fortune", 2));
         GoldMinotaurAxe = Add("gold_minotaur_axe",
             new MinotaurAxeItem(ItemTier.Gold, new GearTraits(Rarity.Common, "minotaur_axe")));
-        Add("diamond_minotaur_axe",
+        DiamondMinotaurAxe = Add("diamond_minotaur_axe",
             new MinotaurAxeItem(ItemTier.Diamond, new GearTraits(Rarity.Uncommon, "minotaur_axe")));
     }
 

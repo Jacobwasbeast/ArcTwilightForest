@@ -17,6 +17,7 @@ namespace ArcTwilightForest.Mobs.Bosses;
 
 public abstract class ForestBoss : ForestMonster, IHomebound
 {
+    protected const double HomePace = 1.25;
     private const int VanishTicks = 20;
     private const byte VanishEvent = 60;
     private const int Clouds = 20;

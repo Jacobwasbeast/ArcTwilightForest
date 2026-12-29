@@ -30,6 +30,8 @@
     "twilightforest:blue_force_field",
     "twilightforest:violet_force_field",
     "twilightforest:naga_boss_spawner",
-    "twilightforest:lich_boss_spawner"
+    "twilightforest:lich_boss_spawner",
+    "twilightforest:minoshroom_boss_spawner",
+    "twilightforest:alpha_yeti_boss_spawner"
   ]
 }
