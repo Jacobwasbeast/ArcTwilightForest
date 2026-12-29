@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "l l",
+    "plp",
+    "g g"
+  ],
+  "key": {
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "l": {
+      "item": "twilightforest:tanned_leather"
+    },
+    "p": {
+      "tag": "c:glass_panes/colorless"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_goggles"
+  }
+}

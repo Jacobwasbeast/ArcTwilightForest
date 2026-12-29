@@ -1,0 +1,26 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "side_step",
+  "pattern": [
+    "SBS",
+    "PWP",
+    "SBS"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:bones"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "W": {
+      "item": "twilightforest:travellers_wings"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_wings"
+  }
+}

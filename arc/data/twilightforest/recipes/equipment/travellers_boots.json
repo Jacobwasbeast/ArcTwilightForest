@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "s s",
+    "l l",
+    "l l"
+  ],
+  "key": {
+    "l": {
+      "item": "twilightforest:tanned_leather"
+    },
+    "s": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_boots"
+  }
+}

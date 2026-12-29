@@ -1,0 +1,30 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "agile_ranger",
+  "potions": [
+    "minecraft:swiftness",
+    "minecraft:long_swiftness",
+    "minecraft:strong_swiftness"
+  ],
+  "pattern": [
+    "FPF",
+    "HWH"
+  ],
+  "key": {
+    "F": {
+      "item": "twilightforest:raven_feather"
+    },
+    "H": {
+      "item": "minecraft:rabbit_hide"
+    },
+    "P": {
+      "item": "minecraft:potion"
+    },
+    "W": {
+      "item": "twilightforest:travellers_wings"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_wings"
+  }
+}

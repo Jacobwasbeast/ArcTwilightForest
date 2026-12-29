@@ -1,0 +1,26 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "unrestrained",
+  "pattern": [
+    "n n",
+    "kbk",
+    "i i"
+  ],
+  "key": {
+    "b": {
+      "item": "twilightforest:travellers_boots"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "k": {
+      "tag": "c:ingots/knightmetal"
+    },
+    "n": {
+      "tag": "c:nuggets/iron"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_boots"
+  }
+}

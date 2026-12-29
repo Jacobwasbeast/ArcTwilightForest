@@ -1,0 +1,26 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "gradual_glide",
+  "pattern": [
+    "FCF",
+    "FWF",
+    "FEF"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobweb"
+    },
+    "E": {
+      "item": "twilightforest:borer_essence"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "W": {
+      "item": "twilightforest:travellers_wings"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_wings"
+  }
+}

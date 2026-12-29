@@ -1,0 +1,24 @@
+{
+  "type": "twilightforest:shapeless_upgrade",
+  "upgrade": "arrow_magnetism",
+  "ingredients": [
+    {
+      "item": "twilightforest:exanimate_essence"
+    },
+    {
+      "item": "twilightforest:ore_magnet"
+    },
+    {
+      "item": "twilightforest:liveroot"
+    },
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "twilightforest:travellers_vest"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:travellers_vest"
+  }
+}

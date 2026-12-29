@@ -9,13 +9,14 @@ using ArcTwilightForest.Rendering.Cloth;
 using ArcTwilightForest.Rendering.Critters;
 using ArcTwilightForest.Rendering.Flasks;
 using ArcTwilightForest.Rendering.Jars;
+using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
-using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Prospecting;
 using ArcTwilightForest.Rendering.Racks;
-using ArcTwilightForest.Rendering.Shields;
 using ArcTwilightForest.Rendering.Scepters;
+using ArcTwilightForest.Rendering.Shields;
+using ArcTwilightForest.Rendering.Travellers;
 using ArcTwilightForest.Rendering.Trinkets;
 using ArcTwilightForest.Rendering.Weather;
 
@@ -47,6 +48,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         MagicPaintingRenderer.Register();
         DryingRackRenderer.Register();
         ShieldRendering.Register();
+        TravellersRendering.Register();
         FlaskRendering.Register();
         OreMeterView.Register();
         FanGustView.Register();

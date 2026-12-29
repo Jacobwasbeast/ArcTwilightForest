@@ -1,0 +1,22 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "slimy_soles",
+  "pattern": [
+    "WBW",
+    "S S"
+  ],
+  "key": {
+    "B": {
+      "item": "twilightforest:travellers_boots"
+    },
+    "S": {
+      "item": "minecraft:slime_block"
+    },
+    "W": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_boots"
+  }
+}

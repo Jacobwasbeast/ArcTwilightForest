@@ -44,6 +44,7 @@ using ArcTwilightForest.Sounds;
 using ArcTwilightForest.Terrain;
 using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Tower;
+using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Trinkets;
 using ArcTwilightForest.Woods;
@@ -87,6 +88,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightFrost.Register();
         TwilightEnchantments.Register();
         TwilightGear.Register();
+        TravellersGear.Register();
         TwilightProjectiles.Register();
         TwilightBows.Register();
         TwilightScepters.Register();

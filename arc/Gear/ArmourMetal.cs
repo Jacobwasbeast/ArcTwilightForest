@@ -25,6 +25,7 @@ internal sealed class ArmourMetal
     internal static ArmourMetal Phantom { get; private set; }
     internal static ArmourMetal Yeti { get; private set; }
     internal static ArmourMetal Arctic { get; private set; }
+    internal static ArmourMetal Travellers { get; private set; }
 
     internal ArmorMaterial Material { get; }
     internal Item Repair { get; }
@@ -44,5 +45,6 @@ internal sealed class ArmourMetal
             plain);
         Yeti = new ArmourMetal("yeti", 20, new[] { 3, 6, 7, 4 }, 15, 3.0f, TwilightMaterials.AlphaYetiFur, plain);
         Arctic = new ArmourMetal("arctic", 10, new[] { 2, 5, 7, 2 }, 8, 2.0f, TwilightMaterials.ArcticFur, plain);
+        Travellers = new ArmourMetal("travellers", 12, new[] { 2, 3, 4, 2 }, 0, 0.0f, null, plain);
     }
 }

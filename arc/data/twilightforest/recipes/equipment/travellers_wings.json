@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "g g",
+    "ili",
+    "ici"
+  ],
+  "key": {
+    "c": {
+      "tag": "c:gems/carminite"
+    },
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "l": {
+      "item": "twilightforest:tanned_leather"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_wings"
+  }
+}

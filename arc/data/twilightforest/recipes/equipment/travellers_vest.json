@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "l l",
+    "lwl",
+    "lwl"
+  ],
+  "key": {
+    "l": {
+      "item": "twilightforest:tanned_leather"
+    },
+    "w": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_vest"
+  }
+}

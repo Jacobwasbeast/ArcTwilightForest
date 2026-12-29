@@ -1,0 +1,24 @@
+{
+  "type": "twilightforest:shapeless_upgrade",
+  "upgrade": "efficient_eater",
+  "ingredients": [
+    {
+      "item": "twilightforest:hydra_chop"
+    },
+    {
+      "item": "twilightforest:hydra_chop"
+    },
+    {
+      "item": "twilightforest:hydra_chop"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "twilightforest:travellers_vest"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:travellers_vest"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "auto_repair",
+  "pattern": [
+    " M ",
+    "ETE",
+    " M "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:experience_bottle"
+    },
+    "M": {
+      "item": "twilightforest:moss_patch"
+    },
+    "T": {
+      "item": "twilightforest:travellers_boots"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_boots"
+  }
+}

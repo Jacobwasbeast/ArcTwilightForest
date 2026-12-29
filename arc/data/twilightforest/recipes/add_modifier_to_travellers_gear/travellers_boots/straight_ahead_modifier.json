@@ -1,0 +1,30 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "straight_ahead",
+  "potions": [
+    "minecraft:swiftness",
+    "minecraft:long_swiftness",
+    "minecraft:strong_swiftness"
+  ],
+  "pattern": [
+    "MPM",
+    "HBH"
+  ],
+  "key": {
+    "B": {
+      "item": "twilightforest:travellers_boots"
+    },
+    "H": {
+      "item": "minecraft:rabbit_hide"
+    },
+    "M": {
+      "item": "twilightforest:raw_meef"
+    },
+    "P": {
+      "item": "minecraft:potion"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_boots"
+  }
+}

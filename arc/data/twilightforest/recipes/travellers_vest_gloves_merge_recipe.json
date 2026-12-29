@@ -1,0 +1,14 @@
+{
+  "type": "twilightforest:vest_gloves",
+  "ingredients": [
+    {
+      "item": "twilightforest:travellers_vest"
+    },
+    {
+      "item": "twilightforest:travellers_gloves"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:travellers_vest"
+  }
+}

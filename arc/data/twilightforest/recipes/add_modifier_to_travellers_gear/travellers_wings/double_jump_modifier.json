@@ -1,0 +1,31 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "double_jump",
+  "potions": [
+    "minecraft:leaping",
+    "minecraft:long_leaping",
+    "minecraft:strong_leaping"
+  ],
+  "pattern": [
+    " L ",
+    "SWS",
+    "P P"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:potion"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "W": {
+      "item": "twilightforest:travellers_wings"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_wings"
+  }
+}

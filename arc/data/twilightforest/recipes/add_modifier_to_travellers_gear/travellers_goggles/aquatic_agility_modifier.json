@@ -1,0 +1,30 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "aquatic_agility",
+  "potions": [
+    "minecraft:water_breathing",
+    "minecraft:long_water_breathing"
+  ],
+  "pattern": [
+    " b",
+    "gb",
+    "sw"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:bamboo"
+    },
+    "g": {
+      "item": "twilightforest:travellers_goggles"
+    },
+    "s": {
+      "tag": "c:slime_balls"
+    },
+    "w": {
+      "item": "minecraft:potion"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_goggles"
+  }
+}

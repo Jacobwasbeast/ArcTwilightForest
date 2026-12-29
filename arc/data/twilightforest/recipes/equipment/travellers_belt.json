@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lll",
+    "ixi",
+    "lll"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:nuggets/iron"
+    },
+    "l": {
+      "item": "twilightforest:tanned_leather"
+    },
+    "x": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_belt"
+  }
+}

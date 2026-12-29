@@ -1,0 +1,22 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "water_walk",
+  "pattern": [
+    "SBS",
+    "L L"
+  ],
+  "key": {
+    "B": {
+      "item": "twilightforest:travellers_boots"
+    },
+    "L": {
+      "item": "minecraft:lily_pad"
+    },
+    "S": {
+      "item": "twilightforest:maze_slime_ball"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_boots"
+  }
+}

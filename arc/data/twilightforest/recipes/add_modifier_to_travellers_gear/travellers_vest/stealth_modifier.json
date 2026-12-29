@@ -1,0 +1,28 @@
+{
+  "type": "twilightforest:shapeless_upgrade",
+  "upgrade": "stealth",
+  "potions": [
+    "minecraft:invisibility",
+    "minecraft:long_invisibility"
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:potion"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "twilightforest:travellers_vest"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:travellers_vest"
+  }
+}

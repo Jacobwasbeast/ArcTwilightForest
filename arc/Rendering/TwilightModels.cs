@@ -25,6 +25,7 @@ internal static class TwilightModels
     private const string ForceField = "twilightforest:force_field";
     private const string Giant = "twilightforest:giant_block";
     private const string PerView = "neoforge:separate_transforms";
+    private const string Travellers = "twilightforest:travellers_gear";
     private const string MossPatch = "block/moss_patch";
     private const string CloverPatch = "block/clover_patch";
 
@@ -39,6 +40,7 @@ internal static class TwilightModels
         UseOneModel(context, TwilightTrees.SortingLeaves, "sorting_leaves");
         context.ModifyAfterBake((variant, atlas, model) => Light(context, variant.Id, model));
         context.ModifyAfterBake((variant, atlas, model) => Shape(variant.Id, atlas, model));
+        context.ModifyAfterBake((variant, atlas, model) => Stack(context, variant.Id, atlas, model));
         context.ModifyAfterBake((variant, atlas, model) => ForceFieldModel.Link(context, variant.Id, model));
     }
 
@@ -70,6 +72,13 @@ internal static class TwilightModels
         };
     }
 
+    private static JavaBakedModel Stack(ModelLoadingContext context, Identifier id, IIconRegister atlas,
+        JavaBakedModel model) =>
+        id.GetNamespace() == TwilightForestMod.Id &&
+        id.GetPath().StartsWith(TravellersIcon.Prefix, StringComparison.Ordinal)
+            ? TravellersIcon.Wrap(context, atlas, model, id.GetPath())
+            : model;
+
     private static JsonValue Read(ModelLoadingContext context, Identifier id)
     {
         if (id.GetNamespace() != TwilightForestMod.Id)
@@ -100,6 +109,10 @@ internal static class TwilightModels
                     : ZoomedIcons.Describe(id, model);
             case Noise:
                 return Read(context, new Identifier(model.Members["variants"].Items[0].Text));
+            case Travellers:
+                return ModelLoadingContext.Parse(
+                    "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"" +
+                    model.Members["textures"].Members["base"].Text + "\"}}");
             case Patch:
                 return ModelLoadingContext.Parse(
                     "{\"parent\":\"minecraft:block/carpet\",\"textures\":{\"wool\":\"" +

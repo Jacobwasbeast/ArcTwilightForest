@@ -1,6 +1,8 @@
 {
   "type": "twilightforest:potion_shapeless",
-  "potion": "minecraft:water",
+  "potions": [
+    "minecraft:water"
+  ],
   "ingredients": [
     {
       "item": "minecraft:potion"
