@@ -17,9 +17,10 @@ internal static class UpgradeRemoval
             ItemInstance gear = inputs.GetItem(i);
             if (gear.GetItem() is not TravellersItem)
                 continue;
-            foreach (ItemInstance stored in BeltPocket.Read(gear).Items)
-                if (!stored.IsEmpty())
-                    player.Inventory.PlaceItemBackInInventory(player.Level, stored);
+            foreach (GearStore store in GearStore.All)
+                foreach (ItemInstance stored in store.Read(gear).Items)
+                    if (!stored.IsEmpty())
+                        player.Inventory.PlaceItemBackInInventory(player.Level, stored);
         }
     }
 
@@ -33,7 +34,8 @@ internal static class UpgradeRemoval
         if (Upgrades.Count(gear) == 0)
             return ItemInstance.Empty;
         ItemInstance bare = gear.Copy();
-        BeltPocket.Empty(bare);
+        foreach (GearStore store in GearStore.All)
+            store.Empty(bare);
         Upgrade.RemoveAll(bare);
         return bare;
     }

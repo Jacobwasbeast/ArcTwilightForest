@@ -26,6 +26,9 @@ internal static class GearButtons
             case GearButton.ZoomOut:
                 Zoom(player, button);
                 break;
+            case GearButton.CycleMap:
+                DisplayCase.CycleMap(player);
+                break;
         }
     }
 

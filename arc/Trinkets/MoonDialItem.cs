@@ -22,8 +22,10 @@ public sealed class MoonDialItem : UncommonItem
     public override void AppendHoverText(ItemInstance itemInstance, Player player, List<HtmlString> lines,
         bool advanced)
     {
-        HoverLines.AddGray(lines, PhaseKey + Describe(player?.Level));
+        HoverLines.AddGray(lines, FindPhaseKey(player?.Level));
     }
+
+    internal static string FindPhaseKey(Level level) => PhaseKey + Describe(level);
 
     private static string Describe(Level level)
     {

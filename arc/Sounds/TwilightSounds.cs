@@ -29,6 +29,8 @@ internal static class TwilightSounds
     internal static SoundEvent SideStep { get; private set; }
     internal static SoundEvent SideStepReady { get; private set; }
     internal static SoundEvent SwapHotbar { get; private set; }
+    internal static SoundEvent CycleMaps { get; private set; }
+    internal static SoundEvent CycleMapsEmpty { get; private set; }
     internal static SoundEvent ZoomIn { get; private set; }
     internal static SoundEvent ZoomOut { get; private set; }
     internal static SoundEvent PerfectDodge { get; private set; }
@@ -149,6 +151,8 @@ internal static class TwilightSounds
         SideStep = Add("item.twilightforest.travellers_gear.side_step");
         SideStepReady = Add("item.twilightforest.travellers_gear.side_step_ready");
         SwapHotbar = Add("item.twilightforest.travellers_gear.swap_hotbar");
+        CycleMaps = Add("item.twilightforest.travellers_gear.cycle_maps");
+        CycleMapsEmpty = Add("item.twilightforest.travellers_gear.cycle_maps_empty");
         ZoomIn = Add("item.twilightforest.travellers_goggles.zoom_in");
         ZoomOut = Add("item.twilightforest.travellers_goggles.zoom_out");
         PerfectDodge = Add("item.twilightforest.travellers_gear.perfect_dodge");

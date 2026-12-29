@@ -1,6 +1,7 @@
 using System;
-using Arc.Api.Client.Rendering;
 using Arc.Api.Client.Event.Lifecycle;
+using Arc.Api.Client.Rendering;
+using ArcTwilightForest.Rendering.Travellers.Displays;
 using ArcTwilightForest.Rendering.Travellers.Moves;
 using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Travellers.Moves;
@@ -41,6 +42,7 @@ internal static class TravellersRendering
         MoveView.Register();
         GearBindings.Register();
         GoggleZoom.Register();
+        ItemDisplayView.Register();
         ArmorRenderingRegistry.RegisterTexture((ArmorItem)TravellersGear.Goggles,
             (wearer, stack, slot, isInner, isOverlay, original) =>
                 GoggleZoom.IsActive(wearer) ? s_goggleEyes : original);

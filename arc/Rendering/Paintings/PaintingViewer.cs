@@ -13,7 +13,6 @@ namespace ArcTwilightForest.Rendering.Paintings;
 internal sealed class PaintingViewer
 {
     private const float DayLength = 24000.0f;
-    private const float ForestTime = 13000.0f;
     private const float HalfTurn = 180.0f;
     private const long LongAgo = -1000L;
 
@@ -97,7 +96,7 @@ internal sealed class PaintingViewer
     {
         Level level = _painting.Level;
         float time = level.Dimension is TwilightDimension
-            ? ForestTime
+            ? TwilightWorld.ConstantTime
             : level.GetDayTime() % (long)DayLength + _tickDelta;
         float end = fade.To < fade.From ? fade.To + DayLength : fade.To;
         if (time < fade.From && end > DayLength)

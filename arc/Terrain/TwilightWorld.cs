@@ -6,6 +6,8 @@ namespace ArcTwilightForest.Terrain;
 
 internal static class TwilightWorld
 {
+    internal const long ConstantTime = 13000;
+
     internal static DimensionType Forest { get; private set; }
 
     internal static void Register()

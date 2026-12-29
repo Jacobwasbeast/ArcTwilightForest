@@ -9,6 +9,7 @@ internal static class Upgrades
     internal static Upgrade AutoRepair { get; } = new("auto_repair", null) { WorksWhenBroken = true };
     internal static Upgrade AquaticAgility { get; } = new("aquatic_agility", EquipmentSlot.Head);
     internal static Upgrade AllNightGoggles { get; } = new("all_night_goggles", EquipmentSlot.Head);
+    internal static Upgrade ItemDisplay { get; } = new("item_display", EquipmentSlot.Head);
     internal static Upgrade Stealth { get; } = new("stealth", EquipmentSlot.Chest);
     internal static Upgrade ArrowMagnetism { get; } = new("arrow_magnetism", EquipmentSlot.Chest);
     internal static Upgrade EfficientEater { get; } = new("efficient_eater", EquipmentSlot.Chest);
@@ -26,9 +27,9 @@ internal static class Upgrades
 
     internal static Upgrade[] All { get; } =
     {
-        AutoRepair, AquaticAgility, AllNightGoggles, Stealth, ArrowMagnetism, EfficientEater, PerfectDodge, Haste,
-        GradualGlide, AgileRanger, DoubleJump, SideStep, SwapHotbar, StraightAhead, SlimySoles, Unrestrained,
-        WaterWalk
+        AutoRepair, AquaticAgility, AllNightGoggles, ItemDisplay, Stealth, ArrowMagnetism, EfficientEater,
+        PerfectDodge, Haste, GradualGlide, AgileRanger, DoubleJump, SideStep, SwapHotbar, StraightAhead, SlimySoles,
+        Unrestrained, WaterWalk
     };
 
     internal static Upgrade Find(string name)

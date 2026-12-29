@@ -33,6 +33,9 @@ internal static class OreMeterView
             (stack, level, holder) => IsLit(stack) ? 1.0f : 0.0f);
     }
 
+    internal static bool IsShown(LocalPlayer player) =>
+        FindMeter(player) is { } meter && (OreMeterData.IsScanning(meter) || OreMeterData.GetResult(meter) != null);
+
     private static bool IsLit(ItemInstance meter)
     {
         if (!OreMeterData.IsScanning(meter))
@@ -71,7 +74,7 @@ internal static class OreMeterView
         context.DrawText(s_dots[time / TicksPerDot % s_dots.Length], Edge + Pad + width, Edge + Pad, White, false);
     }
 
-    private static ItemInstance FindMeter(MultiplayerLocalPlayer player)
+    private static ItemInstance FindMeter(LocalPlayer player)
     {
         if (player.GetMainHandItem().GetItem() is OreMeterItem)
             return player.GetMainHandItem();

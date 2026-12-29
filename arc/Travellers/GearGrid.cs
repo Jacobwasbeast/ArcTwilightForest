@@ -18,7 +18,8 @@ internal static class GearGrid
         ItemInstance gear = Find(grid).Copy();
         gear.SetCount(1);
         for (uint i = 0; i < grid.GetContainerSize(); ++i)
-            BeltPocket.Move(grid.GetItem(i), gear);
+            foreach (GearStore store in GearStore.All)
+                store.Move(grid.GetItem(i), gear);
         upgrade.Fit(gear);
         return gear;
     }

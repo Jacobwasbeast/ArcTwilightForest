@@ -1,0 +1,23 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "item_display",
+  "pattern": [
+    "sss",
+    "igi",
+    "sss"
+  ],
+  "key": {
+    "g": {
+      "item": "twilightforest:travellers_goggles"
+    },
+    "i": {
+      "item": "minecraft:item_frame"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_goggles"
+  }
+}

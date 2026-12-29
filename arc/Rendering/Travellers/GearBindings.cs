@@ -20,11 +20,14 @@ internal static class GearBindings
     private const string ArtFolder = "twilightforest_arc:textures/gui/";
     private const int ScancodeV = 25;
     private const int ScancodeZ = 29;
+    private const int ScancodeX = 27;
     private const int DPadRight = 6;
     private const int DPadUp = 7;
+    private const int DPadDown = 8;
 
     private static KeyBinding s_swapHotbar;
     private static KeyBinding s_zoom;
+    private static KeyBinding s_cycleMap;
 
     internal static void Register()
     {
@@ -32,6 +35,8 @@ internal static class GearBindings
         AddTouch("swap_hotbar", player => Send(player, GearButton.SwapHotbar), HasPocket);
         s_zoom = Add("zoom", ScancodeZ, DPadUp);
         AddTouch("zoom", GoggleZoom.Latch, GoggleZoom.IsPossible);
+        s_cycleMap = Add("item_display_map_cycle", ScancodeX, DPadDown);
+        AddTouch("cycle_map", player => Send(player, GearButton.CycleMap), HasMaps);
         ClientTickEvents.EndClientTick.Register(Tick);
     }
 
@@ -54,11 +59,14 @@ internal static class GearBindings
         {
             LocalPlayer player = game.LocalPlayers[pad];
             bool isSwapping = WasPressed(s_swapHotbar, pad);
+            bool isCycling = WasPressed(s_cycleMap, pad);
             if (player == null || player.UserIndex != pad)
                 continue;
             bool canAct = CanAct(game, player);
             if (isSwapping && canAct && HasPocket(player))
                 Send(player, GearButton.SwapHotbar);
+            if (isCycling && canAct && HasMaps(player))
+                Send(player, GearButton.CycleMap);
             GoggleZoom.Tick(player, canAct && s_zoom.IsPressed(pad));
         }
     }
@@ -76,6 +84,8 @@ internal static class GearBindings
         !ConsoleUIController.Instance.GetMenuDisplayed(player.UserIndex) &&
         (!player.Abilities.Flying || C4JInput.Instance.UsesKeyboard(player.UserIndex) ||
             C4JInput.Instance.UsesTouch(player.UserIndex));
+
+    private static bool HasMaps(LocalPlayer player) => DisplayContents.Find(player) is { HasMaps: true };
 
     private static bool HasPocket(LocalPlayer player) => BeltPocket.IsOn(player.GetItemSlot(EquipmentSlot.Legs));
 }

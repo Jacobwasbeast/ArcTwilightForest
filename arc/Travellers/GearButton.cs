@@ -4,5 +4,6 @@ internal enum GearButton : byte
 {
     SwapHotbar,
     ZoomIn,
-    ZoomOut
+    ZoomOut,
+    CycleMap
 }

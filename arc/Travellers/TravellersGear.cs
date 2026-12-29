@@ -5,9 +5,11 @@ using Arc.Api.ObjectBuilder;
 using Arc.Api.Recipes;
 using Arc.Api.Util;
 using ArcTwilightForest.Travellers.Moves;
+using ArcTwilightForest.Travellers.Storage;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
+using ConsolesForever.Server.Players;
 
 namespace ArcTwilightForest.Travellers;
 
@@ -35,6 +37,7 @@ internal static class TravellersGear
         PerfectDodge.Register();
         GearMoves.Register();
         GearButtons.Register();
+        DisplayContents.Register();
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("shaped_upgrade"), ShapedUpgradeRecipe.Read);
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("shapeless_upgrade"), ShapelessUpgradeRecipe.Read);
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("vest_gloves"), VestGlovesRecipe.Read);
@@ -42,16 +45,17 @@ internal static class TravellersGear
             stack.GetItem() is TravellersItem ? TriState.False : TriState.Default);
         ServerTickEvents.EndWorldTick.Register(level =>
         {
-            foreach (Player player in level.Players)
+            foreach (ServerPlayer player in level.Players)
                 Tick(player);
         });
     }
 
-    private static void Tick(Player player)
+    private static void Tick(ServerPlayer player)
     {
         AutoRepair.Tick(player);
         StepUp.Tick(player);
         GearMoves.Tick(player);
+        DisplayContents.Tick(player);
     }
 
     private static Item Add(string piece, EquipmentSlot slot, int upgradeRoom, string ability)
