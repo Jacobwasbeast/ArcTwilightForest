@@ -22,7 +22,7 @@ internal sealed class MoonwormModel : CritterModel
     {
         for (int i = 0; i < _segments.Length; ++i)
         {
-            _segments[i].Y = Ground + crawl.GetLift(i, partialTicks);
+            _segments[i].Y = Ground + (crawl?.GetLift(i, partialTicks) ?? 0.0f);
             _segments[i].Render(Scale, useDisplayList, false);
         }
     }

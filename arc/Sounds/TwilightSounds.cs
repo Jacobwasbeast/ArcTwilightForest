@@ -8,6 +8,11 @@ internal static class TwilightSounds
     internal const float Range = 16.0f;
 
     internal static SoundEvent BugSquish { get; private set; }
+    internal static SoundEvent MoonwormSquish { get; private set; }
+    internal static SoundEvent IceBombFired { get; private set; }
+    internal static SoundEvent ChainFired { get; private set; }
+    internal static SoundEvent ChainHit { get; private set; }
+    internal static SoundEvent ChainCollide { get; private set; }
     internal static SoundEvent CicadaSong { get; private set; }
     internal static SoundEvent JarInsert { get; private set; }
     internal static SoundEvent JarRemove { get; private set; }
@@ -49,6 +54,11 @@ internal static class TwilightSounds
     internal static void Register()
     {
         BugSquish = Add("block.twilightforest.bug.squish");
+        MoonwormSquish = Add("item.twilightforest.moonworm.squish");
+        IceBombFired = Add("item.twilightforest.ice_bomb.fired");
+        ChainFired = Add("item.twilightforest.block_and_chain.fire");
+        ChainHit = Add("item.twilightforest.block_and_chain.hit");
+        ChainCollide = Add("item.twilightforest.block_and_chain.collide");
         CicadaSong = Add("block.twilightforest.cicada");
         JarInsert = Add("block.twilightforest.jar.insert");
         JarRemove = Add("block.twilightforest.jar.remove");

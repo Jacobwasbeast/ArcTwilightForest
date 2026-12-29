@@ -1,5 +1,6 @@
 using Arc.Api.Client.Rendering;
 using Arc.Api.Registries;
+using ArcTwilightForest.Bows;
 using ArcTwilightForest.Gear;
 using ArcTwilightForest.Mushrooms;
 using ConsolesForever.Items;
@@ -19,6 +20,7 @@ internal static class ItemLayers
         Register("borer_essence", Textures + "borer_essence", "borer_essence_particles");
         Register("ice_sword", Textures + "ice_sword_solid", "ice_sword_clear");
         Register("glass_sword", Textures + "glass_sword_solid", "glass_sword_clear");
+        PulledLayerIcons.Register(TwilightBows.Ice, Textures + "ice_bow_solid", Textures + "ice_bow_clear");
         Register("berry_medley", Bowl, "berry_medley");
         Register("moss_soup", Bowl, "moss_soup");
         foreach (string piece in new[] { "helmet", "chestplate", "leggings", "boots" })

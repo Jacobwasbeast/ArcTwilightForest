@@ -1,6 +1,8 @@
 using Arc.Api.Client.Models;
 using Arc.Api.Util;
+using ArcTwilightForest.Bows;
 using ArcTwilightForest.Magnets;
+using ArcTwilightForest.Projectiles;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
 
@@ -13,6 +15,15 @@ internal static class PulledItems
     internal static void Register()
     {
         Register(TwilightMagnets.OreMagnet);
+        Register(TwilightBows.Triple);
+        Register(TwilightBows.Seeker);
+        Register(TwilightBows.Ender);
+        ItemModelRegistry.RegisterPredicate(TwilightProjectiles.MoonwormQueen,
+            new Identifier(TwilightForestMod.Id, "alt"),
+            (stack, level, holder) => IsPulling(stack, holder) && IsPulsing(holder.GetTicksUsingItem()) ? 1.0f : 0.0f);
+        ItemModelRegistry.RegisterPredicate(TwilightProjectiles.BlockAndChain,
+            new Identifier(TwilightForestMod.Id, "thrown"),
+            (stack, level, holder) => ChainBlockItem.IsThrown(stack) ? 1.0f : 0.0f);
     }
 
     private static void Register(Item item)
@@ -22,6 +33,8 @@ internal static class PulledItems
         ItemModelRegistry.RegisterPredicate(item, new Identifier("minecraft:pulling"),
             (stack, level, holder) => IsPulling(stack, holder) ? 1.0f : 0.0f);
     }
+
+    private static bool IsPulsing(int ticks) => ticks >= MoonwormQueenItem.FiringTime && ticks / 2 % 2 == 0;
 
     private static bool IsPulling(ItemInstance stack, LivingEntity holder)
     {

@@ -1,6 +1,7 @@
 using Arc;
 using ArcTwilightForest.Banisters;
 using ArcTwilightForest.Beanstalk;
+using ArcTwilightForest.Bows;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
 using ArcTwilightForest.Caskets;
@@ -26,6 +27,7 @@ using ArcTwilightForest.Miniatures;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Portals;
+using ArcTwilightForest.Projectiles;
 using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Sounds;
@@ -73,6 +75,8 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightFrost.Register();
         TwilightEnchantments.Register();
         TwilightGear.Register();
+        TwilightProjectiles.Register();
+        TwilightBows.Register();
         TwilightFood.Register();
         TwilightCharms.Register();
         TwilightCaskets.Register();

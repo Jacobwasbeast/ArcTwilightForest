@@ -1,0 +1,61 @@
+using System;
+using ConsolesForever.Core;
+using ConsolesForever.Entities;
+using ConsolesForever.Entities.Projectiles;
+using ConsolesForever.Levels;
+
+namespace ArcTwilightForest.Projectiles;
+
+public abstract class ForestProjectile : ThrowableProjectile
+{
+    protected ForestProjectile(Level level) : base(level) => FjDerivedCtorCalls();
+
+    protected ForestProjectile(Level level, LivingEntity owner) : base(level, owner) => FjDerivedCtorCalls();
+
+    public sealed override bool OnHit(HitResult result)
+    {
+        IProjectile.OnHit(this, result);
+        if (result.Entity != null)
+            HitEntity(result.Entity);
+        else
+            HitBlock(result);
+        return true;
+    }
+
+    public override void HandleEntityEvent(byte @event, int data)
+    {
+        if (@event == (byte)EntityEvent.Death)
+            ShowBurst();
+        else
+            base.HandleEntityEvent(@event, data);
+    }
+
+    protected virtual void HitEntity(Entity target)
+    {
+    }
+
+    protected virtual void HitBlock(HitResult wall)
+    {
+    }
+
+    protected virtual void ShowBurst()
+    {
+    }
+
+    protected void Burst()
+    {
+        if (Level.IsClientSide)
+            return;
+        Level.BroadcastEntityEvent(this, (byte)EntityEvent.Death, 0);
+        Remove();
+    }
+
+    protected void Trail(ParticleType particle, double spread, double lift, int count)
+    {
+        for (int i = 0; i < count; ++i)
+            Level.AddParticle(particle, X + Scatter(spread), Y + lift + Scatter(spread), Z + Scatter(spread), 0.0, 0.0,
+                0.0, Array.Empty<int>());
+    }
+
+    protected double Scatter(double spread) => spread * (Random.NextDouble() - Random.NextDouble());
+}

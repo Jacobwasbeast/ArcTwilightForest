@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/knightmetal"
+    },
+    {
+      "tag": "c:ingots/knightmetal"
+    },
+    {
+      "tag": "c:ingots/knightmetal"
+    },
+    {
+      "tag": "c:ingots/knightmetal"
+    },
+    {
+      "item": "twilightforest:knightmetal_ring"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:block_and_chain"
+  }
+}
