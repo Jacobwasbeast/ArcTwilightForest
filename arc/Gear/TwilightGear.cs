@@ -124,7 +124,8 @@ internal static class TwilightGear
         GiantSword = Add("giant_sword", new GiantSwordItem(GearTraits.Plain));
         GiantPickaxe = Add("giant_pickaxe",
             new GiantPickaxeItem(new GearTraits(Rarity.Common, "giant_pickaxe")));
-        Add("glass_sword", new GlassSwordItem());
+        Item glass = Add("glass_sword", new GlassSwordItem());
+        TwilightShelves.Equipment.Add(() => GlassSwordItem.MakeEndless(glass));
     }
 
     private static void AddPhantom()

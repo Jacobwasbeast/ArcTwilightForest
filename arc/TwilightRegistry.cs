@@ -43,7 +43,7 @@ internal static class TwilightRegistry
 
     internal static Item AddItem(string name, Item item, TwilightShelf shelf)
     {
-        shelf.Items.Add(item);
+        shelf.Add(item);
         return Registry.Register(Registry.Items, TwilightForestMod.Id + ":" + name, item);
     }
 }
