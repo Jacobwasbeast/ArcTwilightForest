@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:kelp"
+  },
+  "result": {
+    "item": "minecraft:dried_kelp",
+    "count": 1
+  },
+  "dryingtime": 3600
+}

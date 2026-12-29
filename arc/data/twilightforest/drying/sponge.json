@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:wet_sponge"
+  },
+  "result": {
+    "item": "minecraft:sponge",
+    "count": 1
+  },
+  "dryingtime": 2400
+}

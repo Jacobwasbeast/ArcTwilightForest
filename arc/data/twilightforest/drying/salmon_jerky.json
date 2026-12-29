@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:salmon"
+  },
+  "result": {
+    "item": "twilightforest:salmon_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

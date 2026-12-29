@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:pufferfish"
+  },
+  "result": {
+    "item": "twilightforest:fugu_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

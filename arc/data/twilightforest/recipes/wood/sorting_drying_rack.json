@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "drying_rack",
+  "pattern": [
+    "---"
+  ],
+  "key": {
+    "-": {
+      "item": "twilightforest:sorting_slab"
+    }
+  },
+  "result": {
+    "item": "twilightforest:sorting_drying_rack"
+  }
+}

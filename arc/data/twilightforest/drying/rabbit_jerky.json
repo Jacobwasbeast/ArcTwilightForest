@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:rabbit"
+  },
+  "result": {
+    "item": "twilightforest:rabbit_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "drying_rack",
+  "pattern": [
+    "---"
+  ],
+  "key": {
+    "-": {
+      "item": "minecraft:warped_slab"
+    }
+  },
+  "result": {
+    "item": "twilightforest:warped_drying_rack"
+  }
+}

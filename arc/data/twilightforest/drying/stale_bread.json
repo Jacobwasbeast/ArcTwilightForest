@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:bread"
+  },
+  "result": {
+    "item": "twilightforest:stale_bread",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

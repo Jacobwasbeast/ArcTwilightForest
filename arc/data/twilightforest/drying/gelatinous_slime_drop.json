@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:slime_ball"
+  },
+  "result": {
+    "item": "twilightforest:gelatinous_slime_drop",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

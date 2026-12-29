@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "twilightforest:raw_meef"
+  },
+  "result": {
+    "item": "twilightforest:meef_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

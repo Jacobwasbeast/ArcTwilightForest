@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:fire_coral"
+  },
+  "result": {
+    "item": "minecraft:dead_fire_coral",
+    "count": 1
+  },
+  "dryingtime": 40
+}

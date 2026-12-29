@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:bubble_coral"
+  },
+  "result": {
+    "item": "minecraft:dead_bubble_coral",
+    "count": 1
+  },
+  "dryingtime": 40
+}

@@ -5,6 +5,7 @@ using ArcTwilightForest.Critters;
 using ArcTwilightForest.Frost;
 using ArcTwilightForest.Jets;
 using ArcTwilightForest.MagicWood;
+using ArcTwilightForest.Racks;
 using ArcTwilightForest.Scepters;
 
 namespace ArcTwilightForest.Rendering.Particles;
@@ -26,6 +27,7 @@ internal static class TwilightParticles
         factories.Register(TwilightScepters.Dust, new MagicDustProvider());
         factories.Register(TwilightScepters.Orb, sprites => new ScrapProvider(sprites, false));
         factories.Register(TwilightScepters.ShieldShard, sprites => new ScrapProvider(sprites, true));
+        factories.Register(TwilightRacks.Haze, new HazeProvider());
         factories.Register(TwilightCastle.Annihilate, sprites => new AnnihilateProvider(sprites));
     }
 }

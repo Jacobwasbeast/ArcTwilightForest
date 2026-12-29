@@ -1,8 +1,6 @@
 using System;
 using System.Globalization;
-using System.Text;
 using Arc.Api.Resource;
-using Arc.Api.Util;
 using ConsolesForever.Util.Io;
 
 namespace ArcTwilightForest.Paintings;
@@ -34,12 +32,8 @@ internal static class PaintingArts
         var arts = new PaintingArt[s_names.Length];
         for (int i = 0; i < arts.Length; ++i)
         {
-            Resource file =
-                files.GetResource(new Identifier(TwilightForestMod.Id, Folder + s_names[i] + Extension));
-            var json = new JsonValue();
-            if (!Json.JsonParse(Encoding.UTF8.GetString(file.GetBytes()), json))
-                throw new FormatException("Unreadable painting " + s_names[i]);
-            arts[i] = new PaintingArt(s_names[i], json);
+            arts[i] = new PaintingArt(s_names[i],
+                TwilightData.Read(files, TwilightRegistry.Id(Folder + s_names[i] + Extension)));
         }
 
         return arts;

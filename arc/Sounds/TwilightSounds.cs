@@ -25,6 +25,8 @@ internal static class TwilightSounds
     internal static SoundEvent LoyalZombieDeath { get; private set; }
     internal static SoundEvent LoyalZombieStep { get; private set; }
     internal static SoundEvent CicadaSong { get; private set; }
+    internal static SoundEvent RackFill { get; private set; }
+    internal static SoundEvent RackEmpty { get; private set; }
     internal static SoundEvent JarInsert { get; private set; }
     internal static SoundEvent JarRemove { get; private set; }
     internal static SoundEvent JarLidSwap { get; private set; }
@@ -136,6 +138,8 @@ internal static class TwilightSounds
         OreMeterCrackle = Add("item.twilightforest.ore_meter.crackle");
         OreMeterTarget = Add("item.twilightforest.ore_meter.target_block");
         OreMeterClear = Add("item.twilightforest.ore_meter.clear");
+        RackFill = Add("block.twilightforest.drying_rack.add_item");
+        RackEmpty = Add("block.twilightforest.drying_rack.remove_item");
         PortalWhoosh = Add("block.twilightforest.portal.whoosh");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),

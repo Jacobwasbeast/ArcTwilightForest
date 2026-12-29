@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:brain_coral_block"
+  },
+  "result": {
+    "item": "minecraft:dead_brain_coral_block",
+    "count": 1
+  },
+  "dryingtime": 40
+}

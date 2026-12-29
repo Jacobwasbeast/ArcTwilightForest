@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:cod"
+  },
+  "result": {
+    "item": "twilightforest:cod_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

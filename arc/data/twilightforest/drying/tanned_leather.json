@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "twilightforest:treated_leather"
+  },
+  "result": {
+    "item": "twilightforest:tanned_leather",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

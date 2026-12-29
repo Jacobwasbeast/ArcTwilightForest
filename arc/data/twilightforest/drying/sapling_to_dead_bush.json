@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "tag": "minecraft:saplings"
+  },
+  "result": {
+    "item": "minecraft:dead_bush",
+    "count": 1
+  },
+  "dryingtime": 7200
+}

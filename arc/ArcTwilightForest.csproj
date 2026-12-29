@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <TwilightArt Include="$(Art)models/**/*;$(Art)textures/**/*;$(Art)lang/*;$(Art)sounds/**/*" Base="$(Art)" />
-    <TwilightArt Include="$(Generated)blockstates/**/*;$(Generated)models/**/*;$(Generated)lang/en_us.json;$(Generated)sounds.json;$(Generated)particles/*firefly.json;$(Generated)particles/annihilate.json;$(Generated)particles/log_core_particle.json;$(Generated)particles/sorting_particle.json;$(Generated)particles/snow.json;$(Generated)particles/twilight_orb.json;$(Generated)particles/shield_break.json" Exclude="$(Generated)models/item/*_trim.json" Base="$(Generated)" />
+    <TwilightArt Include="$(Generated)blockstates/**/*;$(Generated)models/**/*;$(Generated)lang/en_us.json;$(Generated)sounds.json;$(Generated)particles/*firefly.json;$(Generated)particles/annihilate.json;$(Generated)particles/drying_rack.json;$(Generated)particles/log_core_particle.json;$(Generated)particles/sorting_particle.json;$(Generated)particles/snow.json;$(Generated)particles/twilight_orb.json;$(Generated)particles/shield_break.json" Exclude="$(Generated)models/item/*_trim.json" Base="$(Generated)" />
     <ClothArt Include="$(Art)textures/entity/banner/*;$(Art)textures/entity/shield/*" />
     <None Include="../LICENSE;../ASSET_LICENSE" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

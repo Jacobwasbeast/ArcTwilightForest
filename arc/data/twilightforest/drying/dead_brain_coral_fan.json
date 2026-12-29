@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:brain_coral_fan"
+  },
+  "result": {
+    "item": "minecraft:dead_brain_coral_fan",
+    "count": 1
+  },
+  "dryingtime": 40
+}

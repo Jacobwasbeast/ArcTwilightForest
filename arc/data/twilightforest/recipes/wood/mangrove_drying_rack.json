@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "drying_rack",
+  "pattern": [
+    "---"
+  ],
+  "key": {
+    "-": {
+      "item": "twilightforest:mangrove_slab"
+    }
+  },
+  "result": {
+    "item": "twilightforest:mangrove_drying_rack"
+  }
+}

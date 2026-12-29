@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "result": {
+    "item": "twilightforest:monster_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:mutton"
+  },
+  "result": {
+    "item": "twilightforest:mutton_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}

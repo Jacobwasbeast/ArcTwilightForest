@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:porkchop"
+  },
+  "result": {
+    "item": "twilightforest:pork_jerky",
+    "count": 1
+  },
+  "dryingtime": 6000
+}
