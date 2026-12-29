@@ -10,7 +10,7 @@ using ConsolesForever.Levels;
 
 namespace ArcTwilightForest.Mobs.Monsters;
 
-public sealed class SlimeBeetle : ForestMonster, IRangedAttackMob
+public sealed class SlimeBeetle : ForestArthropod, IRangedAttackMob
 {
     private const double Health = 25.0;
     private const double Pace = 0.23;
@@ -21,7 +21,6 @@ public sealed class SlimeBeetle : ForestMonster, IRangedAttackMob
     private const int ShotInterval = 30;
     private const float ShotRange = 10.0f;
     private const double ShotDrop = 1.1;
-    private const double ShotArc = 0.2;
     private const float ShotSpeed = 0.6f;
     private const float ShotSpread = 6.0f;
 
@@ -50,10 +49,7 @@ public sealed class SlimeBeetle : ForestMonster, IRangedAttackMob
     {
         var blob = new SlimeBlob(Level, this);
         PlaySound(LairMonsters.SlimeBeetleSquish, 1.0f, 1.0f / (Random.NextFloat() * 0.4f + 0.8f));
-        double x = target.X - X;
-        double z = target.Z - Z;
-        double arc = Math.Sqrt(x * x + z * z) * ShotArc;
-        blob.Shoot(x, target.Y + target.GetEyeHeight() - ShotDrop - blob.Y + arc, z, ShotSpeed, ShotSpread);
+        blob.LobAt(target, ShotDrop, ShotSpeed, ShotSpread);
         Level.AddEntity(blob);
     }
 }

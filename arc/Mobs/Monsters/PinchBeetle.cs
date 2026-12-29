@@ -18,7 +18,7 @@ using GameItems = ConsolesForever.Items.Items;
 
 namespace ArcTwilightForest.Mobs.Monsters;
 
-public sealed class PinchBeetle : ForestMonster, IHostileMount
+public sealed class PinchBeetle : ForestArthropod, IHostileMount
 {
     private const double Health = 40.0;
     private const double Pace = 0.23;

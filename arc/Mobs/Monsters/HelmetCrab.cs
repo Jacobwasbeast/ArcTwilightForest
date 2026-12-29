@@ -8,7 +8,7 @@ using ConsolesForever.Nbt;
 
 namespace ArcTwilightForest.Mobs.Monsters;
 
-public sealed class HelmetCrab : ForestMonster
+public sealed class HelmetCrab : ForestArthropod
 {
     private const string BlueTag = "blue";
     private const double Health = 13.0;

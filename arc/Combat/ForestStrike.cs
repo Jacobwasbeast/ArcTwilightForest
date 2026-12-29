@@ -42,11 +42,20 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
 
     internal static ForestStrike Haunt(Entity attacker) => new("{0} joined the {1}'s haunt", attacker, attacker);
 
-    internal static DamageSource LeafBrain(Entity direct, Entity attacker)
-    {
-        return new ForestStrike("{0}'s brain was turned into leaves by {1}", direct, attacker).BypassArmor()
-            .SetProjectile().SetMagic();
-    }
+    internal static DamageSource LeafBrain(Entity direct, Entity attacker) =>
+        Cast("{0}'s brain was turned into leaves by {1}", direct, attacker);
+
+    internal static DamageSource LoseWords(Entity direct, Entity attacker) =>
+        Cast("{0} was at a loss for words after being killed by {1}", direct, attacker);
+
+    internal static DamageSource School(Entity direct, Entity attacker) =>
+        Cast("{0} was schooled by {1}", direct, attacker);
+
+    internal static DamageSource Snowball(Entity direct, Entity attacker) =>
+        new ForestStrike("{0} lost a snowball fight to {1}", direct, attacker).SetProjectile();
+
+    internal static ForestStrike Squash(Entity attacker) =>
+        new("{0} was squashed like an ant by {1}", attacker, attacker);
 
     internal static ForestStrike StaleSandwich(Entity attacker) =>
         new("{0} was turned into a stale sandwich by {1}", attacker, attacker);
@@ -64,4 +73,7 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
     }
 
     public override DamageSource Copy() => this;
+
+    private static DamageSource Cast(string death, Entity direct, Entity attacker) =>
+        new ForestStrike(death, direct, attacker).BypassArmor().SetProjectile().SetMagic();
 }

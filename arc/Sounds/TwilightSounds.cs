@@ -59,6 +59,11 @@ internal static class TwilightSounds
     internal static SoundEvent ReactorAmbient { get; private set; }
     internal static SoundEvent JetActive { get; private set; }
     internal static SoundEvent JetPop { get; private set; }
+    internal static SoundEvent BookshelfConvert { get; private set; }
+    internal static SoundEvent GhastTrapAmbient { get; private set; }
+    internal static SoundEvent GhastTrapOn { get; private set; }
+    internal static SoundEvent GhastTrapSpindown { get; private set; }
+    internal static SoundEvent GhastTrapWarmup { get; private set; }
     internal static SoundEvent JetStart { get; private set; }
     internal static SoundEvent SmokerStart { get; private set; }
     internal static SoundEvent DoorActivate { get; private set; }
@@ -128,6 +133,11 @@ internal static class TwilightSounds
         ReactorAmbient = Add("block.twilightforest.reactor.ambient");
         JetActive = Add("block.twilightforest.jet.active");
         JetPop = Add("block.twilightforest.jet.pop");
+        BookshelfConvert = Add("block.twilightforest.chiseled_bookshelf.convert");
+        GhastTrapAmbient = Add("block.twilightforest.ghast_trap.ambient");
+        GhastTrapOn = Add("block.twilightforest.ghast_trap.on");
+        GhastTrapSpindown = Add("block.twilightforest.ghast_trap.spindown");
+        GhastTrapWarmup = Add("block.twilightforest.ghast_trap.warmup");
         JetStart = Add("block.twilightforest.jet.start");
         SmokerStart = Add("block.twilightforest.smoker.start");
         DoorActivate = Add("block.twilightforest.door.activate");

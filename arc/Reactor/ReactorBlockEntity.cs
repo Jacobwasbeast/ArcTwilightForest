@@ -1,4 +1,5 @@
 using Arc.Api.Util;
+using ArcTwilightForest.Mobs.Monsters.Tower;
 using ArcTwilightForest.Sounds;
 using ArcTwilightForest.Tower;
 using ConsolesForever.Blocks.BlockEntities;
@@ -26,6 +27,9 @@ public sealed class ReactorBlockEntity : BlockEntity, ITickable
     private const int TicksPerRing = 40;
     private const int ScorchDistance = 3;
     private const float BlastRadius = 4.0f;
+    private const int GhastlingPairs = 3;
+    private const double GhastlingSpread = 3.0;
+    private const float FullTurn = 360.0f;
 
     private int _ticks;
     private BlockPos _first;
@@ -76,6 +80,12 @@ public sealed class ReactorBlockEntity : BlockEntity, ITickable
         Scorch(_second, _ticks - SecondScorch);
         if (_ticks < LastTick)
             return;
+        for (int i = 0; i < GhastlingPairs; ++i)
+        {
+            Release(_first);
+            Release(_second);
+        }
+
         Level.DestroyBlock(Pos, false);
         Level.Explode(null, Pos.X, Pos.Y, Pos.Z, BlastRadius, true, true, false, false, false, BlastRadius);
     }
@@ -92,6 +102,16 @@ public sealed class ReactorBlockEntity : BlockEntity, ITickable
     {
         ReactorBlast.Fill(Level, center, (ticks - HollowDelay) / TicksPerRing, GameBlocks.Air, ticks - HollowDelay);
     }
+
+    private void Release(BlockPos center)
+    {
+        var ghastling = new CarminiteGhastling(Level);
+        ghastling.MoveTo(center.X + ScatterGhastling(), center.Y + ScatterGhastling(), center.Z + ScatterGhastling(),
+            Level.Random.NextFloat() * FullTurn, 0.0f);
+        Level.AddEntity(ghastling);
+    }
+
+    private double ScatterGhastling() => (Level.Random.NextFloat() - 0.5) * GhastlingSpread;
 
     private void PickSides()
     {

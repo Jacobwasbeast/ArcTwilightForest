@@ -16,11 +16,8 @@ internal sealed class WraithRenderer : ForestHumanoidRenderer
     public override void RenderModel(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks,
         float netHeadYaw, float headPitch, float scale)
     {
-        GlStateManager.EnableBlend();
-        GlStateManager.BlendFunc(4, 5);
-        GlStateManager.Color4f(1.0f, 1.0f, 1.0f, Opacity);
+        Translucency.Begin(1.0f, Opacity);
         base.RenderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-        GlStateManager.Color4f(1.0f, 1.0f, 1.0f, 1.0f);
-        GlStateManager.DisableBlend();
+        Translucency.End();
     }
 }

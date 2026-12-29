@@ -9,11 +9,21 @@ namespace ArcTwilightForest.Projectiles;
 
 public abstract class ForestProjectile : ThrowableProjectile
 {
+    private const double LobArc = 0.2;
+
     protected ForestProjectile(Level level) : base(level) => FjDerivedCtorCalls();
 
     protected ForestProjectile(Level level, LivingEntity owner) : base(level, owner) => FjDerivedCtorCalls();
 
     protected virtual bool CanBeParried => true;
+
+    internal void LobAt(LivingEntity target, double drop, float speed, float spread)
+    {
+        double x = target.X - X;
+        double z = target.Z - Z;
+        double arc = Math.Sqrt(x * x + z * z) * LobArc;
+        Shoot(x, target.Y + target.GetEyeHeight() - drop - Y + arc, z, speed, spread);
+    }
 
     public sealed override bool OnHit(HitResult result)
     {

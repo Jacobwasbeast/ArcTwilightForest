@@ -26,11 +26,13 @@ internal static class TwilightProjectiles
     private const int BerryUses = 64;
 
     internal static EntityType<IceBomb> IceBombType { get; private set; }
+    internal static EntityType<IceSnowball> IceSnowballType { get; private set; }
     internal static EntityType<MoonwormShot> MoonwormType { get; private set; }
     internal static EntityType<NatureBolt> NatureBoltType { get; private set; }
     internal static EntityType<SlimeBlob> SlimeBlobType { get; private set; }
     internal static EntityType<SpikedBall> SpikedBallType { get; private set; }
     internal static EntityType<ThrownBlock> ThrownBlockType { get; private set; }
+    internal static EntityType<TomeBolt> TomeBoltType { get; private set; }
     internal static Item MoonwormQueen { get; private set; }
     internal static Item BlockAndChain { get; private set; }
 
@@ -47,6 +49,10 @@ internal static class TwilightProjectiles
         SpikedBall.DefineData();
         SlimeBlobType = Add<SlimeBlob>("slime_blob", (type, level) => new SlimeBlob(level), SmallWidth, LongRange,
             BlobUpdates);
+        IceSnowballType = Add<IceSnowball>("ice_snowball", (type, level) => new IceSnowball(level), SmallWidth,
+            LongRange, BlobUpdates);
+        TomeBoltType = Add<TomeBolt>("tome_bolt", (type, level) => new TomeBolt(level), SmallWidth, LongRange,
+            BoltUpdates);
         ThrownBlockType = Add<ThrownBlock>("thrown_block", (type, level) => new ThrownBlock(level), ThrownBlock.Width,
             ShortRange, BlockUpdates);
         ThrownBlock.DefineData();

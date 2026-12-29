@@ -1,3 +1,4 @@
+using Arc.Api.Util;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.States;
@@ -10,7 +11,7 @@ using ConsolesForever.Util;
 
 namespace ArcTwilightForest.Shelves;
 
-public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer
+public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer, ITickable
 {
     private const string LastSlotTag = "last_interacted_slot";
     private const string NameKey = "block.twilightforest.chiseled_canopy_bookshelf";
@@ -21,6 +22,15 @@ public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer
         NonNullList<ItemInstance>.WithSize(ChiseledShelfBlock.SlotCount, ItemInstance.Empty);
 
     internal int LastSlot { get; private set; } = Untouched;
+    internal ShelfSpawner Spawner { get; } = new();
+
+    private bool IsHaunted => ChiseledShelfBlock.IsHaunted(Level, Pos);
+
+    public override void Tick()
+    {
+        if (!Level.IsClientSide && IsHaunted)
+            Spawner.Tick(this);
+    }
 
     public override ulong GetType() => TwilightShelving.Type.GetGameType();
 
@@ -38,12 +48,14 @@ public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer
         base.Load(tag);
         ClearContent();
         ContainerHelper.LoadAllItems(tag, _books);
+        Spawner.Load(tag);
         LastSlot = tag.Contains(LastSlotTag) ? tag.GetInt(LastSlotTag) : Untouched;
     }
 
     public override CompoundTag Save(CompoundTag tag)
     {
         ContainerHelper.SaveAllItems(tag, _books);
+        Spawner.Save(tag);
         tag.PutInt(LastSlotTag, LastSlot);
         return base.Save(tag);
     }
@@ -77,10 +89,9 @@ public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer
     public ItemInstance RemoveItem(uint slot, int count)
     {
         ItemInstance taken = _books.OpIndex(slot);
-        if (taken.IsEmpty() || count <= 0)
+        if (taken.IsEmpty() || count <= 0 || IsHaunted)
             return ItemInstance.Empty;
-        _books.Set(slot, ItemInstance.Empty);
-        ShowSlot((int)slot, false);
+        Empty((int)slot);
         return taken;
     }
 
@@ -120,7 +131,7 @@ public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer
     }
 
     public bool CanPlaceItem(int slot, ItemInstance itemInstance) =>
-        _books.OpIndex((uint)slot).IsEmpty() && ChiseledShelfBlock.IsBook(itemInstance);
+        !IsHaunted && _books.OpIndex((uint)slot).IsEmpty() && ChiseledShelfBlock.IsBook(itemInstance);
 
     public int GetContainerData(int id) => 0;
 
@@ -143,6 +154,12 @@ public sealed class ChiseledShelfBlockEntity : BlockEntity, IContainer
     public bool HasCustomName() => false;
 
     public override string GetDisplayName() => NameKey;
+
+    internal void Empty(int slot)
+    {
+        _books.Set((uint)slot, ItemInstance.Empty);
+        ShowSlot(slot, false);
+    }
 
     private void ShowSlot(int slot, bool isFilled)
     {

@@ -4,6 +4,14 @@
     "minecraft:stray",
     "minecraft:polar_bear",
     "minecraft:snow_golem",
-    "minecraft:wither"
+    "minecraft:wither",
+    "twilightforest:ice_crystal",
+    "twilightforest:penguin",
+    "twilightforest:snow_guardian",
+    "twilightforest:stable_ice_core",
+    "twilightforest:unstable_ice_core",
+    "twilightforest:winter_wolf",
+    "twilightforest:wraith",
+    "twilightforest:yeti"
   ]
 }

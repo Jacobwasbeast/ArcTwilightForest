@@ -18,6 +18,8 @@ public class SwarmSpider : DaySpider
 
     internal override MobKind Kind => TwilightMonsters.SwarmSpider;
 
+    protected virtual bool BringsRider => Random.NextInt(RiderChance) == 0;
+
     public override void RegisterAttributes()
     {
         base.RegisterAttributes();
@@ -32,7 +34,7 @@ public class SwarmSpider : DaySpider
     public override MobGroupData FinalizeMobSpawn(DifficultyInstance difficulty, MobGroupData data, string name)
     {
         data = base.FinalizeMobSpawn(difficulty, data, name);
-        if (GetPassengers().Count > 0 || Random.NextInt(RiderChance) == 0)
+        if (GetPassengers().Count > 0 || BringsRider)
         {
             EjectPassengers();
             SkeletonDruid.Mount(this, difficulty, true);

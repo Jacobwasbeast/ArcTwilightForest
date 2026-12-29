@@ -5,7 +5,7 @@ using ConsolesForever.Levels;
 
 namespace ArcTwilightForest.Rendering.Particles;
 
-internal sealed class SnowParticle : Particle
+internal class SnowParticle : Particle
 {
     private const int ItemAtlas = 2;
     private const int FullBright = 240 | 240 << 16;

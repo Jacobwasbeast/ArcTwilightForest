@@ -11,9 +11,20 @@ internal sealed class HomeArea
     private const string DimensionTag = "Dimension";
 
     private readonly int _radius;
+    private readonly int _lowest;
+    private readonly int _highest;
     private int _dimension;
 
-    internal HomeArea(int radius) => _radius = radius;
+    internal HomeArea(int radius) : this(radius, int.MinValue, int.MaxValue)
+    {
+    }
+
+    internal HomeArea(int radius, int lowest, int highest)
+    {
+        _radius = radius;
+        _lowest = lowest;
+        _highest = highest;
+    }
 
     internal BlockPos? Center { get; private set; }
 
@@ -26,7 +37,8 @@ internal sealed class HomeArea
     internal bool Contains(Entity entity)
     {
         return Center is not { } center || entity.Level.Dimension.GetDimensionType().Id != _dimension ||
-               center.DistSqr(entity.X, entity.Y, entity.Z) < _radius * _radius;
+               (entity.Y > _lowest && entity.Y < _highest &&
+                center.DistSqr(entity.X, entity.Y, entity.Z) < _radius * _radius);
     }
 
     internal void Save(CompoundTag tag)

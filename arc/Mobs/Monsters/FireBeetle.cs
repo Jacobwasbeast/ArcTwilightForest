@@ -9,7 +9,7 @@ using ConsolesForever.Levels;
 
 namespace ArcTwilightForest.Mobs.Monsters;
 
-public sealed class FireBeetle : ForestMonster, IBreather
+public sealed class FireBeetle : ForestArthropod, IBreather
 {
     private const double Health = 25.0;
     private const double Pace = 0.23;

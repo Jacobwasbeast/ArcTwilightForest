@@ -13,6 +13,8 @@ using ArcTwilightForest.Rendering.Flasks;
 using ArcTwilightForest.Rendering.Jars;
 using ArcTwilightForest.Rendering.MagicWood;
 using ArcTwilightForest.Rendering.Mobs;
+using ArcTwilightForest.Rendering.Mobs.Ice;
+using ArcTwilightForest.Rendering.Mobs.Tower;
 using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
@@ -60,6 +62,9 @@ public sealed class TwilightForestClient : IClientModInitializer
         MobRendering.Register();
         MonsterRendering.Register();
         LairRendering.Register();
+        IceRendering.Register();
+        TowerRendering.Register();
+        WandererRendering.Register();
         MagicPaintingRenderer.Register();
         DryingRackRenderer.Register();
         ScreenRegistry.Register(TwilightUncrafting.MenuType,

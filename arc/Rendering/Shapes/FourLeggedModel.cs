@@ -12,7 +12,7 @@ internal class FourLeggedModel : ShapeModel
     private readonly ModelPart _rightFrontLeg;
     private readonly ModelPart _leftFrontLeg;
 
-    internal FourLeggedModel(string shape, YoungPose youngPose) : base(shape, youngPose)
+    internal FourLeggedModel(string shape, YoungPose? youngPose) : base(shape, youngPose)
     {
         Head = Part("head");
         _rightHindLeg = Part("right_hind_leg");

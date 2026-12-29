@@ -21,11 +21,8 @@ internal sealed class MistWolfRenderer : HostileWolfRenderer
         float light = entity.Level.GetRawBrightness(new BlockPos(entity)) / BrightestLight;
         float mist = Math.Min(1.0f, light * 3.0f + 0.25f);
         float smoke = Math.Min(1.0f, light * 2.0f + 0.3f);
-        GlStateManager.EnableBlend();
-        GlStateManager.BlendFunc(4, 5);
-        GlStateManager.Color4f(mist, mist, mist, smoke);
+        Translucency.Begin(mist, smoke);
         base.RenderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-        GlStateManager.Color4f(1.0f, 1.0f, 1.0f, 1.0f);
-        GlStateManager.DisableBlend();
+        Translucency.End();
     }
 }

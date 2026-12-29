@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "conditions": [],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "minecraft:entities/ghast"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

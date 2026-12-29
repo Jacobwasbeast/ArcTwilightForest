@@ -1,5 +1,6 @@
 using Arc.Api.Tags;
 using Arc.Api.Util;
+using ArcTwilightForest.Mobs.Monsters.Tome;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
@@ -10,6 +11,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Menus.Containers;
+using ConsolesForever.Server.Levels;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Text;
 
@@ -25,6 +27,12 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
 
     private static readonly BooleanProperty[] s_filled = MakeSlots();
 
+    private const float ConvertVolume = 0.35f;
+    private const int GhostCount = 20;
+    private const double GhostSpread = 0.02;
+
+    private static readonly BooleanProperty s_haunted = (BooleanProperty)BooleanProperty.Create("spawner");
+
     private static readonly Tag<Item> s_books =
         TagRegistry.Item(new Identifier("minecraft:bookshelf_books"));
 
@@ -33,7 +41,7 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
         BlockEntity = true;
         StoresAllStates = true;
         DerivedInit();
-        BlockState state = StateDefinition.Any().SetValue(Facing, Direction.North);
+        BlockState state = StateDefinition.Any().SetValue(Facing, Direction.North).SetValue(s_haunted, false);
         foreach (BooleanProperty slot in s_filled)
             state = state.SetValue(slot, false);
         RegisterDefaultState(state);
@@ -46,6 +54,24 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
     internal static BlockState Fill(BlockState state, int slot, bool isFilled) =>
         state.SetValue(s_filled[slot], isFilled);
 
+    internal static Direction GetFront(BlockState state) => state.GetValue(Facing);
+
+    internal static bool IsHaunted(Level level, BlockPos pos)
+    {
+        BlockState state = level.GetBlockState(pos);
+        return state.GetBlock() is ChiseledShelfBlock && state.GetValue(s_haunted);
+    }
+
+    internal static void StopHaunting(Level level, BlockPos pos) =>
+        level.SetBlockAndUpdate(pos, level.GetBlockState(pos).SetValue(s_haunted, false));
+
+    internal static void Burn(Level level, BlockPos pos)
+    {
+        if (!level.IsClientSide && IsHaunted(level, pos) &&
+            level.GetBlockEntity(pos) is ChiseledShelfBlockEntity shelf)
+            shelf.Spawner.ReleaseBurning(shelf);
+    }
+
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightShelving.Type.Instantiate();
 
     public override bool TestUse() => true;
@@ -57,10 +83,14 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
     public override bool Use(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool clientSide)
     {
-        if (direction != state.GetValue(Facing) || level.GetBlockEntity(pos) is not ChiseledShelfBlockEntity shelf)
+        if (level.GetBlockEntity(pos) is not ChiseledShelfBlockEntity shelf)
+            return false;
+        ItemInstance held = player.GetItemInHand(hand);
+        if (SpawnEggItem.IsSpawnEgg(held.GetItem()))
+            return Haunt(level, pos, state, shelf, player, held);
+        if (direction != state.GetValue(Facing) || state.GetValue(s_haunted))
             return false;
         int slot = FindSlot(direction, hitX, hitY, hitZ);
-        ItemInstance held = player.GetItemInHand(hand);
         bool isTaking = state.GetValue(s_filled[slot]);
         if (!isTaking && !IsBook(held))
             return false;
@@ -82,6 +112,8 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
 
     public override void OnRemove(Level level, BlockPos pos, BlockState state)
     {
+        if (state.GetValue(s_haunted))
+            ShowGhosts(level, pos);
         if (level.GetBlockEntity(pos) is ChiseledShelfBlockEntity shelf)
             Containers.DropContents(level, pos, shelf);
         base.OnRemove(level, pos, state);
@@ -105,9 +137,10 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
 
     public override BlockStateDefinition CreateBlockStateDefinition()
     {
-        var properties = new Property[SlotCount + 1];
+        var properties = new Property[SlotCount + 2];
         properties[0] = Facing;
-        s_filled.CopyTo(properties, 1);
+        properties[1] = s_haunted;
+        s_filled.CopyTo(properties, 2);
         return new BlockStateDefinition(this, properties, (uint)properties.Length);
     }
 
@@ -125,6 +158,31 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
         float fromLeft = front == Direction.North || front == Direction.East ? 1.0f - along : along;
         int column = fromLeft < FirstColumnEdge ? 0 : fromLeft < SecondColumnEdge ? 1 : 2;
         return hitY >= RowEdge ? column : column + Columns;
+    }
+
+    private static bool Haunt(Level level, BlockPos pos, BlockState state, ChiseledShelfBlockEntity shelf,
+        Player player, ItemInstance egg)
+    {
+        if (level.IsClientSide || shelf.IsEmpty())
+            return true;
+        shelf.Spawner.SetEntity(SpawnEggItem.FjGetType(egg));
+        level.SetBlockAndUpdate(pos, state.SetValue(s_haunted, true));
+        shelf.SetChanged();
+        level.PlaySound(null, pos, TwilightSounds.BookshelfConvert, SoundSource.Blocks, ConvertVolume,
+            0.6f + level.Random.NextFloat() * 0.4f, TwilightSounds.Range);
+        if (!player.Abilities.Instabuild)
+            egg.Shrink(1);
+        return true;
+    }
+
+    private static void ShowGhosts(Level level, BlockPos pos)
+    {
+        if (level is not ServerLevel server)
+            return;
+        level.PlaySound(null, pos, TomeMonsters.DeathTome.Voice.Death, SoundSource.Blocks, 1.0f, 1.0f,
+            TwilightSounds.Range);
+        server.SendParticles(ParticleType.ParticleExplode, false, pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, GhostCount,
+            0.5, 0.5, 0.5, GhostSpread, null);
     }
 
     private static void Take(ChiseledShelfBlockEntity shelf, int slot, Player player)

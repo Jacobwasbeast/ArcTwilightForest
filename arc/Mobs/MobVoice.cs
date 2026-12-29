@@ -18,5 +18,10 @@ internal sealed class MobVoice
         Step = hasStep ? Sound(mob, "step") : null, PitchShift = pitchShift
     };
 
+    internal static MobVoice OfPlayer() => new()
+    {
+        Hurt = SoundEvents.HostileHurt, Death = SoundEvents.HostileDeath
+    };
+
     internal static SoundEvent Sound(string mob, string name) => TwilightRegistry.AddSound(Root + mob + "." + name);
 }
