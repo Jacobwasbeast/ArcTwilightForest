@@ -1,11 +1,26 @@
 {
   "replace": false,
   "values": [
+    "twilightforest:stronghold_shield",
     "twilightforest:time_log_core",
     "twilightforest:mining_log_core",
     "twilightforest:sorting_log_core",
+    "twilightforest:antibuilder",
+    "twilightforest:built_block",
+    "twilightforest:fake_diamond",
+    "twilightforest:fake_gold",
+    "twilightforest:reactor_debris",
+    "twilightforest:locked_vanishing_block",
+    "twilightforest:vanishing_block",
+    "twilightforest:unbreakable_vanishing_block",
+    "twilightforest:reappearing_block",
     "twilightforest:brown_thorns",
     "twilightforest:green_thorns",
-    "twilightforest:burnt_thorns"
+    "twilightforest:burnt_thorns",
+    "twilightforest:pink_force_field",
+    "twilightforest:orange_force_field",
+    "twilightforest:green_force_field",
+    "twilightforest:blue_force_field",
+    "twilightforest:violet_force_field"
   ]
 }

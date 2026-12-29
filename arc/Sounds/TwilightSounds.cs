@@ -16,6 +16,23 @@ internal static class TwilightSounds
     internal static SoundEvent TimeCore { get; private set; }
     internal static SoundEvent MagnetGrab { get; private set; }
     internal static SoundEvent FenceCap { get; private set; }
+    internal static SoundEvent VanishLocked { get; private set; }
+    internal static SoundEvent VanishUnlock { get; private set; }
+    internal static SoundEvent Vanish { get; private set; }
+    internal static SoundEvent Reappear { get; private set; }
+    internal static SoundEvent ReappearPoof { get; private set; }
+    internal static SoundEvent BuilderOn { get; private set; }
+    internal static SoundEvent BuilderOff { get; private set; }
+    internal static SoundEvent BuilderCreate { get; private set; }
+    internal static SoundEvent BuilderReplace { get; private set; }
+    internal static SoundEvent ReactorAmbient { get; private set; }
+    internal static SoundEvent JetActive { get; private set; }
+    internal static SoundEvent JetPop { get; private set; }
+    internal static SoundEvent JetStart { get; private set; }
+    internal static SoundEvent SmokerStart { get; private set; }
+    internal static SoundEvent DoorActivate { get; private set; }
+    internal static SoundEvent DoorReappear { get; private set; }
+    internal static SoundEvent DoorVanish { get; private set; }
     internal static SoundType Jar { get; private set; }
 
     internal static void Register()
@@ -29,6 +46,23 @@ internal static class TwilightSounds
         TimeCore = Add("block.twilightforest.core.time");
         MagnetGrab = Add("item.twilightforest.magnet.grab");
         FenceCap = Add("block.twilightforest.wrought_iron_fence.extend");
+        VanishLocked = Add("block.twilightforest.vanish.locked");
+        VanishUnlock = Add("block.twilightforest.vanish.unlock");
+        Vanish = Add("block.twilightforest.vanish.vanish");
+        Reappear = Add("block.twilightforest.reappearing_block.reappear");
+        ReappearPoof = Add("block.twilightforest.reappearing_block.vanish");
+        BuilderOn = Add("block.twilightforest.builder.on");
+        BuilderOff = Add("block.twilightforest.builder.off");
+        BuilderCreate = Add("block.twilightforest.builder.create");
+        BuilderReplace = Add("block.twilightforest.builder.replace");
+        ReactorAmbient = Add("block.twilightforest.reactor.ambient");
+        JetActive = Add("block.twilightforest.jet.active");
+        JetPop = Add("block.twilightforest.jet.pop");
+        JetStart = Add("block.twilightforest.jet.start");
+        SmokerStart = Add("block.twilightforest.smoker.start");
+        DoorActivate = Add("block.twilightforest.door.activate");
+        DoorReappear = Add("block.twilightforest.door.reappear");
+        DoorVanish = Add("block.twilightforest.door.vanish");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),
             Add("block.twilightforest.jar.fall"));

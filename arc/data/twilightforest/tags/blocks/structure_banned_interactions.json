@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "minecraft:lever",
+    "twilightforest:antibuilder",
     "#minecraft:buttons",
     "#c:chests"
   ]

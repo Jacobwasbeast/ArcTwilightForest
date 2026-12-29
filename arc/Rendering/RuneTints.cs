@@ -1,4 +1,5 @@
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Castle;
 
 namespace ArcTwilightForest.Rendering;
 
@@ -11,9 +12,9 @@ internal static class RuneTints
 
     internal static void Register()
     {
-        BlockTints.Register(Pink, TwilightMasonry.PinkRunes);
-        BlockTints.Register(Yellow, TwilightMasonry.YellowRunes);
-        BlockTints.Register(Blue, TwilightMasonry.BlueRunes);
-        BlockTints.Register(Violet, TwilightMasonry.VioletRunes);
+        BlockTints.Register(Pink, TwilightMasonry.PinkRunes, TwilightCastle.PinkDoor);
+        BlockTints.Register(Yellow, TwilightMasonry.YellowRunes, TwilightCastle.YellowDoor);
+        BlockTints.Register(Blue, TwilightMasonry.BlueRunes, TwilightCastle.BlueDoor);
+        BlockTints.Register(Violet, TwilightMasonry.VioletRunes, TwilightCastle.VioletDoor);
     }
 }

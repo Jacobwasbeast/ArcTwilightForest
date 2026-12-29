@@ -1,6 +1,8 @@
 using Arc.Api.Client.Particles;
+using ArcTwilightForest.Castle;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Critters;
+using ArcTwilightForest.Jets;
 using ArcTwilightForest.MagicWood;
 
 namespace ArcTwilightForest.Rendering.Particles;
@@ -16,5 +18,8 @@ internal static class TwilightParticles
         factories.Register(CoreSparks.Log, sprites => new CoreProvider(sprites));
         factories.Register(CoreSparks.Sorted, sprites => new SortingProvider(sprites));
         factories.Register(CloudPuffs.Puff, new CloudPuffProvider());
+        factories.Register(JetSparks.HugeSmoke, new HugeSmokeProvider());
+        factories.Register(JetSparks.LargeFlame, new LargeFlameProvider());
+        factories.Register(TwilightCastle.Annihilate, sprites => new AnnihilateProvider(sprites));
     }
 }

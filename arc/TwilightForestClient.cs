@@ -19,6 +19,8 @@ public sealed class TwilightForestClient : IClientModInitializer
         LeafTints.Register();
         LayerTints.Register();
         AuroraTints.Register();
+        JetTints.Register();
+        FieldTints.Register();
         ItemLayers.Register();
         PulledItems.Register();
         ClientNotices.Register();

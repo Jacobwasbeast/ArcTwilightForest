@@ -1,14 +1,18 @@
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
+using ArcTwilightForest.Castle;
 using ArcTwilightForest.Clouds;
+using ArcTwilightForest.Fields;
 using ArcTwilightForest.HollowLogs;
 using ArcTwilightForest.Ironwork;
 using ArcTwilightForest.Jars;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
+using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Thorns;
+using ArcTwilightForest.Tower;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Woods;
 
@@ -37,6 +41,13 @@ internal static class BlockLayers
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightMasonry.CanopyWindow, TwilightMasonry.CanopyPane,
             TwilightIronwork.Ladder, TwilightIronwork.Fence, TwilightRopes.Rope);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightHollowLogs.All);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightDevices.All);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightReactor.Reactor);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightCastle.YellowDoor, TwilightCastle.VioletDoor,
+            TwilightCastle.PinkDoor, TwilightCastle.BlueDoor);
+        layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightReactor.Debris);
+        layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightFields.Violet, TwilightFields.Pink,
+            TwilightFields.Orange, TwilightFields.Green, TwilightFields.Blue);
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightMasonry.AuroraGlass, TwilightMasonry.MazeSlime,
             TwilightClouds.Wispy);
     }

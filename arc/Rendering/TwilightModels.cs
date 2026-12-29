@@ -20,6 +20,7 @@ internal static class TwilightModels
     private const string Patch = "twilightforest:patch";
     private const string Joined = "twilightforest:connected_texture_block";
     private const string Noise = "twilightforest:noise_varying";
+    private const string ForceField = "twilightforest:force_field";
     private const string MossPatch = "block/moss_patch";
     private const string CloverPatch = "block/clover_patch";
 
@@ -34,6 +35,7 @@ internal static class TwilightModels
         UseOneModel(context, TwilightTrees.SortingLeaves, "sorting_leaves");
         context.ModifyAfterBake((variant, atlas, model) => Light(context, variant.Id, model));
         context.ModifyAfterBake((variant, atlas, model) => Shape(variant.Id, atlas, model));
+        context.ModifyAfterBake((variant, atlas, model) => ForceFieldModel.Link(context, variant.Id, model));
     }
 
     private static void UseOneModel(ModelLoadingContext context, Block block, string name)
@@ -57,6 +59,7 @@ internal static class TwilightModels
         {
             MossPatch => new PatchModel(model, true),
             CloverPatch => new PatchModel(model, false),
+            DebrisModel.Id => new DebrisModel(model, atlas),
             NoiseModel.Id => new NoiseModel(model, atlas),
             _ => JoinedTextures.Join(id.GetPath(), atlas, model)
         };
@@ -79,6 +82,7 @@ internal static class TwilightModels
             case Composite:
                 return CompositeModel.Flatten(context, model);
             case ItemLayers:
+            case ForceField:
                 model.Members.Remove(Loader);
                 return model;
             case Joined:
