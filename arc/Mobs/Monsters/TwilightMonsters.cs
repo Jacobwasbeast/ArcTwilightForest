@@ -53,7 +53,7 @@ internal static class TwilightMonsters
         AddHumanoids();
         MosquitoSwarm = Add("mosquito_swarm",
             Build<MosquitoSwarm>((type, level) => new MosquitoSwarm(level), 0.7f, 1.9f),
-            new MobVoice { Ambient = MobVoice.Sound("mosquito", "ambient") }, 0x080904, 0x2D2F21);
+            new MobVoice { Ambient = MobVoice.Sound("mosquito", "ambient") }, 0x080904, 0x2D2F21).MakeFallProof();
         MazeSlime = Add("maze_slime",
             Build<MazeSlime>((type, level) => new MazeSlime(level), 0.52f, 0.52f).ParentType(GameEntityType.Slime),
             MakeSlimeVoice("maze_slime"), 0xA3A3A3, 0x2A3B17);

@@ -102,6 +102,20 @@ internal class ShapeHumanoidModel : HumanoidModel
         LeftLeg.XRot = Mth.Cos(limbSwing * Stride + Mth.PI) * Swing * limbSwingAmount;
     }
 
+    protected void SwingArms(float limbSwing, float limbSwingAmount, float ageInTicks)
+    {
+        PoseArm(RightArm, Mth.Cos(limbSwing * Stride + Mth.PI) * limbSwingAmount);
+        PoseArm(LeftArm, Mth.Cos(limbSwing * Stride) * limbSwingAmount);
+        SwayArms(ageInTicks);
+    }
+
+    protected static void PoseArm(ModelPart arm, float lift)
+    {
+        arm.XRot = lift;
+        arm.YRot = 0.0f;
+        arm.ZRot = 0.0f;
+    }
+
     protected void RaiseArms(float ageInTicks)
     {
         float swing = Mth.Sin(AttackTime * Mth.PI);

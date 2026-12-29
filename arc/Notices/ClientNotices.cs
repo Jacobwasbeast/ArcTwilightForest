@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Arc.Api.Client.Networking;
+using ArcTwilightForest.Combat;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Network;
 using ConsolesForever.Client.Players;
@@ -17,6 +18,8 @@ internal static class ClientNotices
             Show(client, handler, HoverLines.Fill(buffer.ReadString(), buffer.ReadString())));
         ClientPlayNetworking.RegisterGlobalReceiver(PlayerNotice.Stack, (client, handler, buffer, sender) =>
             Show(client, handler, Describe(buffer.ReadItemStack())));
+        ClientPlayNetworking.RegisterGlobalReceiver(DeathNotice.Channel, (client, handler, buffer, sender) =>
+            client.Gui.NowPlaying[handler.PlayerId] = buffer.ReadString());
     }
 
     internal static string Describe(ItemInstance stack)

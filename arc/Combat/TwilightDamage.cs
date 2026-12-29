@@ -19,6 +19,7 @@ internal sealed class TwilightDamage : DamageSource
         new TwilightDamage("'s life expired").BypassArmor().BypassInvul();
     internal static DamageSource FailedChallenge { get; } =
         new TwilightDamage(" failed to show their mettle and drank themselves to death").BypassArmor();
+    internal static TwilightDamage ThrownBlock { get; } = new(" was squashed by a thrown block");
     internal static DamageSource FireJet { get; } = new TwilightDamage(" was burnt to a crisp").SetIsFire();
 
     internal static DamageSource OminousFire { get; } =
@@ -27,8 +28,8 @@ internal sealed class TwilightDamage : DamageSource
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity entity)
     {
         LivingEntity killer = entity.GetKillCredit();
-        string escape = killer == null ? "" : " while escaping " + killer.GetNetworkName();
-        return new ClientboundChatPacket(entity.GetNetworkName() + _death + escape, ChatPacketMessage.Text, -1);
+        string escape = killer == null ? "" : " while escaping " + FighterNames.Of(killer);
+        return new ClientboundChatPacket(FighterNames.Of(entity) + _death + escape, ChatPacketMessage.Text, -1);
     }
 
     public override DamageSource Copy() => this;

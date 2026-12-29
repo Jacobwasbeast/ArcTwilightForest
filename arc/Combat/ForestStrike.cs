@@ -31,6 +31,15 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
 
     internal static ForestStrike Axing(Entity attacker) => new("{0} was chopped up by {1}", attacker, attacker);
 
+    internal static ForestStrike Clamp(Entity attacker) =>
+        new("{0} was squeezed to death by {1}", attacker, attacker);
+
+    internal static DamageSource Scorch(Entity attacker) =>
+        new ForestStrike("{0} was scorched by {1}", attacker, attacker).SetIsFire();
+
+    internal static DamageSource Yeet(Entity attacker) =>
+        new ForestStrike("{0} was yeeted for the last time", attacker, attacker).BypassArmor();
+
     internal static ForestStrike Haunt(Entity attacker) => new("{0} joined the {1}'s haunt", attacker, attacker);
 
     internal static DamageSource LeafBrain(Entity direct, Entity attacker)
@@ -49,8 +58,8 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
 
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity victim)
     {
-        string attacker = (GetEntity() ?? GetDirectEntity()).GetNetworkName();
-        return new ClientboundChatPacket(string.Format(_death, victim.GetNetworkName(), attacker),
+        string attacker = FighterNames.Of(GetEntity() ?? GetDirectEntity());
+        return new ClientboundChatPacket(string.Format(_death, FighterNames.Of(victim), attacker),
             ChatPacketMessage.Text, -1);
     }
 

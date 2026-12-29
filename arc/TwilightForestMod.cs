@@ -12,6 +12,7 @@ using ArcTwilightForest.Castle;
 using ArcTwilightForest.Charms;
 using ArcTwilightForest.Cloth;
 using ArcTwilightForest.Clouds;
+using ArcTwilightForest.Combat;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.Enchanting;
 using ArcTwilightForest.Experiments;
@@ -113,8 +114,10 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightFood.Register();
         TwilightCharms.Register();
         TwilightCaskets.Register();
+        DeathNotice.Register();
         TwilightAnimals.Register();
         TwilightMonsters.Register();
+        LairMonsters.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
         TwilightPortals.Register();

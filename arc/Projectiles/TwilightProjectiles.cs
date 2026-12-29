@@ -21,13 +21,16 @@ internal static class TwilightProjectiles
     private const int IceUpdates = 2;
     private const int WormUpdates = 3;
     private const int BoltUpdates = 5;
-
+    private const int BlobUpdates = 3;
+    private const int BlockUpdates = 2;
     private const int BerryUses = 64;
 
     internal static EntityType<IceBomb> IceBombType { get; private set; }
     internal static EntityType<MoonwormShot> MoonwormType { get; private set; }
     internal static EntityType<NatureBolt> NatureBoltType { get; private set; }
+    internal static EntityType<SlimeBlob> SlimeBlobType { get; private set; }
     internal static EntityType<SpikedBall> SpikedBallType { get; private set; }
+    internal static EntityType<ThrownBlock> ThrownBlockType { get; private set; }
     internal static Item MoonwormQueen { get; private set; }
     internal static Item BlockAndChain { get; private set; }
 
@@ -42,6 +45,11 @@ internal static class TwilightProjectiles
         SpikedBallType = Add<SpikedBall>("chain_block", (type, level) => new SpikedBall(level), SpikedBall.Width,
             ShortRange, 1);
         SpikedBall.DefineData();
+        SlimeBlobType = Add<SlimeBlob>("slime_blob", (type, level) => new SlimeBlob(level), SmallWidth, LongRange,
+            BlobUpdates);
+        ThrownBlockType = Add<ThrownBlock>("thrown_block", (type, level) => new ThrownBlock(level), ThrownBlock.Width,
+            ShortRange, BlockUpdates);
+        ThrownBlock.DefineData();
         BlockAndChain = AddItem("block_and_chain", new ChainBlockItem());
         Item iceBomb = AddItem("ice_bomb", new IceBombItem());
         MoonwormQueen = AddItem("moonworm_queen", new MoonwormQueenItem());

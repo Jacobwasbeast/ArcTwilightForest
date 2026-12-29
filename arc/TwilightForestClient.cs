@@ -59,6 +59,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         ScepterRendering.Register();
         MobRendering.Register();
         MonsterRendering.Register();
+        LairRendering.Register();
         MagicPaintingRenderer.Register();
         DryingRackRenderer.Register();
         ScreenRegistry.Register(TwilightUncrafting.MenuType,
