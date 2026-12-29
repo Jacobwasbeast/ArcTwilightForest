@@ -18,6 +18,12 @@ public sealed class DebrisBlock : Block, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightReactor.DebrisType.Instantiate();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override bool IsSolidRender(BlockState state) => false;
 
     public override PistonPushReaction GetPistonPushReaction(BlockState state) => PistonPushReaction.Block;

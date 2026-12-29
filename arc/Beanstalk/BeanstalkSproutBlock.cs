@@ -18,6 +18,12 @@ public sealed class BeanstalkSproutBlock : Block, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightBeanstalk.SproutType.Instantiate();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override bool IsSolidRender(BlockState state) => false;
 
     public override bool IsCubeShaped(BlockState state) => false;

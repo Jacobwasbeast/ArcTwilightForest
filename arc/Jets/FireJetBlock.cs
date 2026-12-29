@@ -28,6 +28,12 @@ public class FireJetBlock : Block, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightJets.JetType.Instantiate();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override int GetLightEmission(BlockState state) => state.GetValue(Phase) == JetPhase.Flame ? Glow : 0;
 
     public override bool IsPathfindable(BlockState state, LevelSource levelSource, BlockPos pos,

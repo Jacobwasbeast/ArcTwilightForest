@@ -27,6 +27,12 @@ public sealed class OminousCandleBlock : CandleStackBlock, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightCandles.OminousType.Instantiate();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override BlockRenderShape GetRenderShape(BlockState state) => BlockRenderShape.Invisible;
 
     public override int GetLightEmission(BlockState state) => LightPerCandle * state.GetValue(Candles);

@@ -27,6 +27,12 @@ public sealed class GhastTrapBlock : Block, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightTraps.GhastTrapType.Instantiate();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override int GetLightEmission(BlockState state) => state.GetValue(VanishingBlock.Active) ? Glow : 0;
 
     public override PistonPushReaction GetPistonPushReaction(BlockState state) => PistonPushReaction.Block;

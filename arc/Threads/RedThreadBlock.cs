@@ -26,6 +26,12 @@ public sealed class RedThreadBlock : BoxedBlock, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => TwilightThreads.ThreadType.Instantiate();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override PistonPushReaction GetPistonPushReaction(BlockState state) => PistonPushReaction.Destroy;
 
     public override AABB GetClipAABB(BlockState state, LevelSource levelSource, BlockPos pos) => NullAABB;

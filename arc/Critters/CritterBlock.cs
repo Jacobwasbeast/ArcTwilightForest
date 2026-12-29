@@ -38,6 +38,12 @@ public sealed class CritterBlock : Block, IEntityBlock
 
     public BlockEntity NewBlockEntity(Level level, int data) => _create();
 
+    public override void OnRemove(Level level, BlockPos pos, BlockState state)
+    {
+        base.OnRemove(level, pos, state);
+        level.RemoveBlockEntity(pos);
+    }
+
     public override BlockRenderShape GetRenderShape(BlockState state) => BlockRenderShape.Invisible;
 
     public override bool IsSolidRender(BlockState state) => false;
