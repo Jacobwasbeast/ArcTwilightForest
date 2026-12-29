@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "twilightforest:carminite_block"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:carminite",
+    "count": 9
+  }
+}

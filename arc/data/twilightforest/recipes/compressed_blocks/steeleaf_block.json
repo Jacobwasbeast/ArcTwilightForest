@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#m#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/steeleaf"
+    },
+    "m": {
+      "item": "twilightforest:steeleaf_ingot"
+    }
+  },
+  "result": {
+    "item": "twilightforest:steeleaf_block"
+  }
+}

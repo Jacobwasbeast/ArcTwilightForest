@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_trapdoor",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:dark_planks"
+    }
+  },
+  "result": {
+    "item": "twilightforest:dark_trapdoor",
+    "count": 2
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:netherracks",
+    "minecraft:blackstone",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil"
+  ]
+}

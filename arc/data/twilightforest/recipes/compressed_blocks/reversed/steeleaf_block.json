@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "twilightforest:steeleaf_block"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:steeleaf_ingot",
+    "count": 9
+  }
+}

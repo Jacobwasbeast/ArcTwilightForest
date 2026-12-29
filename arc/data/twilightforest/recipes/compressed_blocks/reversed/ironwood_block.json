@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "twilightforest:ironwood_block"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:ironwood_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:redstone_lamp",
+    "minecraft:tnt",
+    "minecraft:water",
+    "#twilightforest:common_protections"
+  ]
+}

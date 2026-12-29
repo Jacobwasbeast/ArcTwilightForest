@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:dark_log"
+    }
+  },
+  "result": {
+    "item": "twilightforest:dark_wood",
+    "count": 3
+  }
+}

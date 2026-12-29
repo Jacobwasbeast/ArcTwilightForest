@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "twilightforest:sorting_planks"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:sorting_button"
+  }
+}

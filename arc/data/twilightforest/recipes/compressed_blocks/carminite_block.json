@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#m#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:gems/carminite"
+    },
+    "m": {
+      "item": "twilightforest:carminite"
+    }
+  },
+  "result": {
+    "item": "twilightforest:carminite_block"
+  }
+}

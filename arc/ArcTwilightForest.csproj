@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ArcLoaderDir Condition="'$(ArcLoaderDir)' == ''">$(MSBuildThisFileDirectory)../../../ArcLoader</ArcLoaderDir>
+    <ArcApiDir Condition="'$(ArcApiDir)' == ''">$(MSBuildThisFileDirectory)../../../ArcLoaderAPI</ArcApiDir>
+    <ArcGameDir Condition="'$(ArcGameDir)' == ''">$(MSBuildThisFileDirectory)../../../ConsolesForever/src/ConsolesForever.Client/bin/Release/net10.0</ArcGameDir>
+    <Art>$(MSBuildThisFileDirectory)../src/main/resources/assets/twilightforest/</Art>
+    <Generated>$(MSBuildThisFileDirectory)../src/generated/resources/assets/twilightforest/</Generated>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(ArcLoaderDir)/src/Arc.Runtime/Arc.Runtime.csproj" Private="false" />
+    <ProjectReference Include="$(ArcApiDir)/src/Arc.Api/Arc.Api.csproj" Private="false" />
+    <Reference Include="ConsolesForever.Common" HintPath="$(ArcGameDir)/ConsolesForever.Common.dll" Private="false" />
+    <Reference Include="ConsolesForever.Server" HintPath="$(ArcGameDir)/ConsolesForever.Server.dll" Private="false" />
+    <Reference Include="ConsolesForever" HintPath="$(ArcGameDir)/ConsolesForever.dll" Private="false" />
+    <None Update="arc.mod.json;assets/**/*;data/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TwilightArt Include="$(Art)models/**/*;$(Art)textures/**/*;$(Art)lang/*" Base="$(Art)" />
+    <TwilightArt Include="$(Generated)blockstates/**/*;$(Generated)models/**/*;$(Generated)lang/en_us.json" Exclude="$(Generated)models/item/*_trim.json" Base="$(Generated)" />
+    <None Include="../LICENSE;../ASSET_LICENSE" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="LinkTwilightArt" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <None Include="@(TwilightArt)" CopyToOutputDirectory="PreserveNewest" Link="assets/twilightforest/$([MSBuild]::MakeRelative('%(TwilightArt.Base)', '%(TwilightArt.FullPath)'))" />
+    </ItemGroup>
+  </Target>
+</Project>

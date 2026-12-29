@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "twilightforest:mining_logs"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:mining_planks",
+    "count": 4
+  }
+}
