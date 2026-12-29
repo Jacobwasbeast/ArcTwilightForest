@@ -1,0 +1,13 @@
+{
+  "input": "twilightforest:keepsake_casket",
+  "count": 1,
+  "cost": 0,
+  "pattern": [
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "twilightforest:skull_chest"
+    }
+  }
+}

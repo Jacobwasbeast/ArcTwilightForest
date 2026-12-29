@@ -20,6 +20,7 @@ using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Threads;
 using ArcTwilightForest.Tower;
 using ArcTwilightForest.Trees;
+using ArcTwilightForest.Uncrafting;
 using ArcTwilightForest.Woods;
 
 namespace ArcTwilightForest.Rendering;
@@ -48,7 +49,7 @@ internal static class BlockLayers
             TwilightIronwork.Ladder, TwilightIronwork.Fence, TwilightRopes.Rope);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightHollowLogs.All);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightDevices.All);
-        layers.PutBlocks(RenderLayer.GetCutout(), TwilightReactor.Reactor);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightReactor.Reactor, TwilightUncrafting.Table);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightCastle.YellowDoor, TwilightCastle.VioletDoor,
             TwilightCastle.PinkDoor, TwilightCastle.BlueDoor);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightMiniatures.Portal, TwilightMiniatures.NagaCourtyard,

@@ -50,6 +50,7 @@ using ArcTwilightForest.Tower;
 using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Trinkets;
+using ArcTwilightForest.Uncrafting;
 using ArcTwilightForest.Woods;
 
 namespace ArcTwilightForest;
@@ -72,6 +73,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightRacks.Register();
         TwilightMasonry.Register();
         TwilightShelving.Register();
+        TwilightUncrafting.Register();
         TwilightBanisters.Register();
         TwilightHollowLogs.Register();
         TwilightIronwork.Register();

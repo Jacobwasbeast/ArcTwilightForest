@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:written_book",
+  "count": 1,
+  "cost": 0,
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    }
+  }
+}

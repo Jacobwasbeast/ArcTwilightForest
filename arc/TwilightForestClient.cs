@@ -1,4 +1,5 @@
 using Arc;
+using Arc.Api.Client.Screen;
 using ArcTwilightForest.Notices;
 using ArcTwilightForest.Rendering;
 using ArcTwilightForest.Rendering.Armour;
@@ -23,6 +24,8 @@ using ArcTwilightForest.Rendering.Travellers;
 using ArcTwilightForest.Rendering.Trinkets;
 using ArcTwilightForest.Rendering.Weather;
 using ArcTwilightForest.Rendering.Woods;
+using ArcTwilightForest.Screens;
+using ArcTwilightForest.Uncrafting;
 
 namespace ArcTwilightForest;
 
@@ -55,6 +58,8 @@ public sealed class TwilightForestClient : IClientModInitializer
         ScepterRendering.Register();
         MagicPaintingRenderer.Register();
         DryingRackRenderer.Register();
+        ScreenRegistry.Register(TwilightUncrafting.MenuType,
+            (menu, inventory, title) => new UncraftingScreen(menu, inventory, title));
         ShieldRendering.Register();
         TravellersRendering.Register();
         FlaskRendering.Register();
