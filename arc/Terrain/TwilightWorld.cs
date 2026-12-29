@@ -1,0 +1,19 @@
+using Arc.Api.Dimension;
+using ConsolesForever.Levels.Dimensions;
+
+namespace ArcTwilightForest.Terrain;
+
+internal static class TwilightWorld
+{
+    internal static DimensionType Forest { get; private set; }
+
+    internal static void Register()
+    {
+        TwilightBiomes.Register();
+        Forest = ArcDimensions.Register(TwilightRegistry.Id("twilight_forest"),
+            new DimensionType(() => new TwilightDimension())
+            {
+                EnteringText = "dimension.twilightforest.entering", LeavingText = "dimension.twilightforest.leaving"
+            });
+    }
+}
