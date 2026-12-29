@@ -17,6 +17,8 @@ internal sealed class TwilightDamage : DamageSource
     internal static DamageSource Freeze { get; } = new TwilightDamage(" froze to death").BypassArmor();
     internal static DamageSource Expired { get; } =
         new TwilightDamage("'s life expired").BypassArmor().BypassInvul();
+    internal static DamageSource FailedChallenge { get; } =
+        new TwilightDamage(" failed to show their mettle and drank themselves to death").BypassArmor();
     internal static DamageSource FireJet { get; } = new TwilightDamage(" was burnt to a crisp").SetIsFire();
 
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity entity)

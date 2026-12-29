@@ -11,13 +11,10 @@ namespace ArcTwilightForest.Notices;
 
 internal static class ClientNotices
 {
-    private const string Blank = "%s";
-
     internal static void Register()
     {
         ClientPlayNetworking.RegisterGlobalReceiver(PlayerNotice.Phrase, (client, handler, buffer, sender) =>
-            Show(client, handler, L10N.GetString(buffer.ReadString())
-                .Replace(Blank, buffer.ReadString(), StringComparison.Ordinal)));
+            Show(client, handler, HoverLines.Fill(buffer.ReadString(), buffer.ReadString())));
         ClientPlayNetworking.RegisterGlobalReceiver(PlayerNotice.Stack, (client, handler, buffer, sender) =>
             Show(client, handler, Describe(buffer.ReadItemStack())));
     }

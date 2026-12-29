@@ -54,6 +54,12 @@ internal static class TwilightSounds
     internal static SoundEvent LampBurn { get; private set; }
     internal static SoundEvent PowderUse { get; private set; }
     internal static SoundEvent QuestRamAmbient { get; private set; }
+    internal static SoundEvent FlaskFill { get; private set; }
+    internal static SoundEvent FlaskCrack { get; private set; }
+    internal static SoundEvent FlaskBreak { get; private set; }
+    internal static SoundEvent OreMeterCrackle { get; private set; }
+    internal static SoundEvent OreMeterTarget { get; private set; }
+    internal static SoundEvent OreMeterClear { get; private set; }
     internal static SoundEvent PortalWhoosh { get; private set; }
     internal static SoundEvent CharmKeep { get; private set; }
     internal static SoundEvent CharmLife { get; private set; }
@@ -124,6 +130,12 @@ internal static class TwilightSounds
         LampBurn = Add("item.twilightforest.lamp.burn");
         PowderUse = Add("item.twilightforest.transformation_powder.use");
         QuestRamAmbient = Add("entity.twilightforest.quest_ram.ambient");
+        FlaskFill = Add("item.twilightforest.flask.fill");
+        FlaskCrack = Add("item.twilightforest.flask.crack");
+        FlaskBreak = Add("item.twilightforest.flask.break");
+        OreMeterCrackle = Add("item.twilightforest.ore_meter.crackle");
+        OreMeterTarget = Add("item.twilightforest.ore_meter.target_block");
+        OreMeterClear = Add("item.twilightforest.ore_meter.clear");
         PortalWhoosh = Add("block.twilightforest.portal.whoosh");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),

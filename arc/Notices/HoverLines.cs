@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using ConsolesForever.Blocks;
+using ConsolesForever.Items;
 using ConsolesForever.Packs;
 using ConsolesForever.Util.Text;
 
@@ -12,16 +14,30 @@ internal static class HoverLines
 
     internal static void AddGray(List<HtmlString> lines, string key)
     {
-        Add(lines, L10N.GetString(key));
+        AddPlain(lines, L10N.GetString(key));
     }
 
     internal static void AddCount(List<HtmlString> lines, string key, int count)
     {
-        Add(lines, L10N.GetString(key).Replace(Blank, count.ToString(CultureInfo.InvariantCulture),
-            StringComparison.Ordinal));
+        AddPlain(lines, Fill(key, count.ToString(CultureInfo.InvariantCulture)));
     }
 
-    private static void Add(List<HtmlString> lines, string text)
+    internal static string NameOf(Block block) => new ItemInstance(block).GetHoverName();
+
+    internal static string Fill(string key, params string[] words)
+    {
+        string text = L10N.GetString(key);
+        foreach (string word in words)
+        {
+            int blank = text.IndexOf(Blank, StringComparison.Ordinal);
+            if (blank >= 0)
+                text = text.Remove(blank, Blank.Length).Insert(blank, word);
+        }
+
+        return text;
+    }
+
+    internal static void AddPlain(List<HtmlString> lines, string text)
     {
         lines.Add(new HtmlString(text, MinecraftColour.HTMLColor7, false, false, 0));
     }
