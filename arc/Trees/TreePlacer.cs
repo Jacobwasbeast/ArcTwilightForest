@@ -58,6 +58,8 @@ internal sealed class TreePlacer
         _trunk.Add(pos);
     }
 
+    internal void PlaceCore(BlockPos pos, Block core) => Place(pos, core.DefaultBlockState);
+
     internal void DrawWood(BlockPos from, BlockPos to)
     {
         var line = new VoxelLine(from, to);

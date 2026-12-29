@@ -3,6 +3,8 @@ using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.Jars;
+using ArcTwilightForest.MagicWood;
+using ArcTwilightForest.Magnets;
 using ArcTwilightForest.Materials;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
@@ -23,6 +25,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightWoods.Register();
         TwilightTrees.Register();
         TwilightPlants.Register();
+        TwilightMagicWood.Register();
         TwilightMushrooms.Register();
         TwilightBushes.Register();
         TwilightCritters.Register();
@@ -30,6 +33,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightMasonry.Register();
         TwilightThorns.Register();
         TwilightMaterials.Register();
+        TwilightMagnets.Register();
         TwilightShelves.Register();
     }
 }

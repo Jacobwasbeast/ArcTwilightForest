@@ -107,6 +107,18 @@ internal static class TwilightTrees
             Single = new OakFeature(rainbow, new TreeClearance(1, 1, 1), true),
             RareSingle = new LargeOakFeature(rainbow, true)
         }));
+        AddSapling("time", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
+        {
+            Single = new TimeTreeFeature(MakePalette(TwilightWoods.Time, TimeLeaves), true)
+        }));
+        AddSapling("mining", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
+        {
+            Single = new MiningTreeFeature(MakePalette(TwilightWoods.Mining, MiningLeaves), true)
+        }));
+        AddSapling("sorting", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
+        {
+            Single = new SortingTreeFeature(MakePalette(TwilightWoods.Sorting, SortingLeaves), true)
+        }));
     }
 
     private static BranchingTreeFeature MakeCanopyTree(TreePalette palette, bool notifies)

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "twilightforest:hollow_oak_sapling"
+    "twilightforest:hollow_oak_sapling",
+    "twilightforest:time_sapling",
+    "twilightforest:mining_sapling",
+    "twilightforest:sorting_sapling"
   ]
 }

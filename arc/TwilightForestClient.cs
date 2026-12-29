@@ -16,9 +16,10 @@ public sealed class TwilightForestClient : IClientModInitializer
         RuneTints.Register();
         LeafTints.Register();
         ItemLayers.Register();
+        PulledItems.Register();
         ClientNotices.Register();
         CritterRendering.Register();
         JarRendering.Register();
-        GlowParticles.Register();
+        TwilightParticles.Register();
     }
 }

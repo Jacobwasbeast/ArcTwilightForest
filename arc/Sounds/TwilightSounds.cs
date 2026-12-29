@@ -13,6 +13,8 @@ internal static class TwilightSounds
     internal static SoundEvent JarRemove { get; private set; }
     internal static SoundEvent JarLidSwap { get; private set; }
     internal static SoundEvent JarWiggle { get; private set; }
+    internal static SoundEvent TimeCore { get; private set; }
+    internal static SoundEvent MagnetGrab { get; private set; }
     internal static SoundType Jar { get; private set; }
 
     internal static void Register()
@@ -23,6 +25,8 @@ internal static class TwilightSounds
         JarRemove = Add("block.twilightforest.jar.remove");
         JarLidSwap = Add("block.twilightforest.jar.lid_swap");
         JarWiggle = Add("block.twilightforest.jar.wiggle");
+        TimeCore = Add("block.twilightforest.core.time");
+        MagnetGrab = Add("item.twilightforest.magnet.grab");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),
             Add("block.twilightforest.jar.fall"));

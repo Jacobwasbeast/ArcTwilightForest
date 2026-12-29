@@ -9,7 +9,6 @@ namespace ArcTwilightForest.Trees.Shapes;
 internal sealed class HollowTree
 {
     private const int DungeonOdds = 8;
-    private const int LongestRoots = 8;
     private const double SmallestBranch = 2.0;
 
     private readonly TreePlacer _tree;
@@ -33,8 +32,19 @@ internal sealed class HollowTree
         TrunkBugs.PlaceAround(_tree, _origin, _height, _radius);
         PlaceLowBranches();
         PlaceCrown();
-        PlaceRootRing(4, 6, 0.75);
-        PlaceRootRing(2, LongestRoots, 0.9);
+        PlaceRootRing(3, 2, 6, 0.75);
+        PlaceRootRing(1, 2, 8, 0.9);
+    }
+
+    internal void BuildSmall()
+    {
+        PlaceRootRing(1, 0, 12, 0.75);
+        PlaceRootRing(1, 2, 18, 0.9);
+        PlaceTrunk();
+        PlaceRing(_height - 4, 4, 0.35, 1, PlaceBranch);
+        PlaceRing(_height - 2, 4, 0.28, 1, PlaceBranch);
+        PlaceRing(_height, 4, 0.15, 2, PlaceTwig);
+        PlaceRing(_height, 2, 0.05, 1, PlaceTwig);
     }
 
     private void PlaceTrunk()
@@ -84,7 +94,7 @@ internal sealed class HollowTree
         {
             int height = (int)(_height * Random.NextDouble() * 0.9) + _height / 10;
             double turn = Random.NextDouble();
-            PlaceSmallBranch(new TreeLimb(FindStart(height, turn), 4.0, turn, 0.35), 1 + Random.NextInt(2));
+            PlaceTwig(new TreeLimb(FindStart(height, turn), 4.0, turn, 0.35));
         }
     }
 
@@ -100,23 +110,24 @@ internal sealed class HollowTree
 
     private void PlaceRing(int height, int length, double tilt, int fewest, Action<TreeLimb> place)
     {
-        int branches = fewest + Random.NextInt(3);
+        int branches = fewest + Random.NextInt(2);
         double turn = Random.NextDouble();
         for (int i = 0; i <= branches; ++i)
         {
-            double limbTurn = turn + (double)i / branches;
+            double limbTurn = turn + (double)i / (branches + 1);
             place(new TreeLimb(FindStart(height, limbTurn), length, limbTurn, tilt));
         }
     }
 
-    private void PlaceRootRing(int height, int length, double tilt)
+    private void PlaceRootRing(int height, int spread, int length, double tilt)
     {
-        int roots = 3 + Random.NextInt(3);
+        int roots = 3 + Random.NextInt(2);
         double turn = Random.NextDouble();
         for (int i = 0; i <= roots; ++i)
         {
-            double rootTurn = turn + (double)i / roots;
-            var root = new TreeLimb(FindStart(height - 2 + Random.NextInt(4), rootTurn), length, rootTurn, tilt);
+            double rootTurn = turn + (double)i / (roots + 1);
+            int start = spread == 0 ? height : height - spread + Random.NextInt(2 * spread);
+            var root = new TreeLimb(FindStart(start, rootTurn), length, rootTurn, tilt);
             PlaceRootLine(root.Start, root.End);
             PlaceRootLine(root.Start.Below(), root.End.Below());
         }
@@ -195,6 +206,8 @@ internal sealed class HollowTree
         double length = Math.Max(limb.Length * 0.3, SmallestBranch);
         PlaceSmallBranch(new TreeLimb(limb.At(part), length, limb.Turn + turn, limb.Tilt), 2);
     }
+
+    private void PlaceTwig(TreeLimb limb) => PlaceSmallBranch(limb, 1 + Random.NextInt(2));
 
     private void PlaceSmallBranch(TreeLimb limb, int leafRadius)
     {

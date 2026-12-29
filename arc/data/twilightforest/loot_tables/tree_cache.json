@@ -222,6 +222,21 @@
           "type": "minecraft:item",
           "name": "twilightforest:hollow_oak_sapling",
           "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:time_sapling",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:mining_sapling",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:sorting_sapling",
+          "weight": 25
         }
       ],
       "rolls": 1.0
