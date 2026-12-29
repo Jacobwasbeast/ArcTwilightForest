@@ -53,7 +53,7 @@ public sealed class Bighorn : Sheep
     public override float GetWalkTargetValue(BlockPos pos)
     {
         Block below = Level.GetBlockState(pos.Below()).GetBlock();
-        return below == Blocks.Grass || below == Blocks.Podzol ? GrazingValue : base.GetWalkTargetValue(pos);
+        return below == Blocks.GrassBlock || below == Blocks.Podzol ? GrazingValue : base.GetWalkTargetValue(pos);
     }
 
     public override SoundEvent GetAmbientSound() => TwilightAnimals.Bighorn.Voice.Ambient;
