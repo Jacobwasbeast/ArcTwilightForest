@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
 using ArcTwilightForest.Terrain;
 
@@ -13,6 +14,7 @@ internal static class LandmarkStyles
         s_styles.Add(Landmark.SmallHollowHill, new HollowHillStyle(HillSizes.MakeSmall()));
         s_styles.Add(Landmark.MediumHollowHill, new HollowHillStyle(HillSizes.MakeMedium()));
         s_styles.Add(Landmark.LargeHollowHill, new HollowHillStyle(HillSizes.MakeLarge()));
+        s_styles.Add(Landmark.HedgeMaze, new HedgeMazeStyle());
     }
 
     internal static LandmarkStyle Get(Landmark kind) => s_styles.GetValueOrDefault(kind);

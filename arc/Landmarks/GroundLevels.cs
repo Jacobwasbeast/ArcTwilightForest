@@ -49,7 +49,7 @@ internal sealed class GroundLevels
             weights += weight;
         }
 
-        return (int)Math.Round(sum / weights);
+        return (int)Math.Floor(sum / weights + 0.5);
     }
 
     private static int Step(int from, int to, int step, int steps) =>
