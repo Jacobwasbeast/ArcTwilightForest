@@ -13,6 +13,8 @@ internal static class TwilightFood
     private const int FireproofTicks = 3600;
     private const int StrengthTicks = 2400;
 
+    internal static Item DeerCracker { get; private set; }
+
     internal static void Register()
     {
         AddBowl("berry_medley");
@@ -26,7 +28,7 @@ internal static class TwilightFood
         Add("gelatinous_maze_slime_drop",
             new MealItem(2, 0.3f, new MealEffect(MobEffects.DamageResistance, BoostTicks)));
         Add("maze_wafer", new MealItem(4, PlainSaturation));
-        Add("shika_senbei", new MealItem(4, 1.0f));
+        DeerCracker = Add("shika_senbei", new MealItem(4, 1.0f));
         AddFeasts();
     }
 
@@ -67,5 +69,5 @@ internal static class TwilightFood
     private static void AddMeat(string name, int nutrition, float saturation) =>
         Add(name, new MealItem(nutrition, saturation) { CountsAsMeat = true });
 
-    private static void Add(string name, Item food) => TwilightRegistry.AddItem(name, food, TwilightShelves.Food);
+    private static Item Add(string name, Item food) => TwilightRegistry.AddItem(name, food, TwilightShelves.Food);
 }

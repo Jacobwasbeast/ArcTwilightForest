@@ -1,0 +1,21 @@
+using ConsolesForever.Sounds;
+
+namespace ArcTwilightForest.Mobs;
+
+internal sealed class MobVoice
+{
+    private const string Root = "entity.twilightforest.";
+
+    internal SoundEvent Ambient { get; init; }
+    internal SoundEvent Hurt { get; init; }
+    internal SoundEvent Death { get; init; }
+    internal SoundEvent Step { get; init; }
+
+    internal static MobVoice Of(string mob, bool hasStep = false) => new()
+    {
+        Ambient = Sound(mob, "ambient"), Hurt = Sound(mob, "hurt"), Death = Sound(mob, "death"),
+        Step = hasStep ? Sound(mob, "step") : null
+    };
+
+    internal static SoundEvent Sound(string mob, string name) => TwilightRegistry.AddSound(Root + mob + "." + name);
+}

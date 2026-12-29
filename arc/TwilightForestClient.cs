@@ -12,6 +12,7 @@ using ArcTwilightForest.Rendering.Critters;
 using ArcTwilightForest.Rendering.Flasks;
 using ArcTwilightForest.Rendering.Jars;
 using ArcTwilightForest.Rendering.MagicWood;
+using ArcTwilightForest.Rendering.Mobs;
 using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
@@ -56,6 +57,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         CharmOrbits.Register();
         ProjectileRendering.Register();
         ScepterRendering.Register();
+        MobRendering.Register();
         MagicPaintingRenderer.Register();
         DryingRackRenderer.Register();
         ScreenRegistry.Register(TwilightUncrafting.MenuType,

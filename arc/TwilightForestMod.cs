@@ -30,6 +30,7 @@ using ArcTwilightForest.Magnets;
 using ArcTwilightForest.Maps;
 using ArcTwilightForest.Materials;
 using ArcTwilightForest.Miniatures;
+using ArcTwilightForest.Mobs.Animals;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Paintings;
 using ArcTwilightForest.Plants;
@@ -111,6 +112,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightFood.Register();
         TwilightCharms.Register();
         TwilightCaskets.Register();
+        TwilightAnimals.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
         TwilightPortals.Register();
