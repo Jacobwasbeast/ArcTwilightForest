@@ -11,6 +11,7 @@ using ArcTwilightForest.Jars;
 using ArcTwilightForest.Miniatures;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
+using ArcTwilightForest.Portals;
 using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Thorns;
@@ -53,6 +54,6 @@ internal static class BlockLayers
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightFields.Violet, TwilightFields.Pink,
             TwilightFields.Orange, TwilightFields.Green, TwilightFields.Blue);
         layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightMasonry.AuroraGlass, TwilightMasonry.MazeSlime,
-            TwilightClouds.Wispy);
+            TwilightClouds.Wispy, TwilightPortals.Portal);
     }
 }

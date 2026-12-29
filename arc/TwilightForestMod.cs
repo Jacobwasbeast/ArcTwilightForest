@@ -19,6 +19,7 @@ using ArcTwilightForest.Materials;
 using ArcTwilightForest.Miniatures;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
+using ArcTwilightForest.Portals;
 using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Sounds;
@@ -65,5 +66,6 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightMagnets.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
+        TwilightPortals.Register();
     }
 }
