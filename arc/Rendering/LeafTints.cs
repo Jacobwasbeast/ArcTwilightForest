@@ -1,4 +1,5 @@
 using ArcTwilightForest.Plants;
+using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Trees;
 using ConsolesForever.Core;
 using ConsolesForever.Levels;
@@ -10,6 +11,8 @@ internal static class LeafTints
 {
     private const int CanopyShade = 0x469A66;
     private const int MangroveShade = 0xC0E694;
+    private const int WaterPad = 0x208030;
+    private const int HeldPad = 0x71C35C;
     private const int EvenChannels = 0xFEFEFE;
     private const int Opaque = 0xFFFFFF;
     private const double HalfClimate = 0.5;
@@ -25,6 +28,10 @@ internal static class LeafTints
             () => (int)FoliageColor.GetEvergreenColor() & Opaque, TwilightTrees.CanopyLeaves);
         BlockTints.Register((view, pos) => Blend(GetFoliage(view, pos), MangroveShade),
             () => (int)FoliageColor.GetBirchColor() & Opaque, TwilightTrees.MangroveLeaves);
+        BlockTints.Register((view, pos) => (int)FoliageColor.GetEvergreenColor() & Opaque,
+            () => (int)FoliageColor.GetEvergreenColor() & Opaque, TwilightTrees.BeanstalkLeaves,
+            TwilightThorns.Leaves);
+        BlockTints.Register((view, pos) => WaterPad, () => HeldPad, TwilightPlants.HugeLilyPad);
         BlockTints.Register((view, pos) => GetRainbow(pos), GetPlainFoliage, TwilightTrees.RainbowOakLeaves);
         Register(new FadingTint(new BlockPos(16, 16, 16), 0x6A9C17, 0xFB6C1B), TwilightTrees.TimeLeaves);
         Register(new FadingTint(new BlockPos(27, 63, 39), 0x6CCCEA, 0x606B79), TwilightTrees.TransformationLeaves);

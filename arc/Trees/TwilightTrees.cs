@@ -34,6 +34,7 @@ internal static class TwilightTrees
     internal static TwilightLeafBlock TransformationLeaves { get; private set; }
     internal static TwilightLeafBlock MiningLeaves { get; private set; }
     internal static TwilightLeafBlock SortingLeaves { get; private set; }
+    internal static TwilightLeafBlock BeanstalkLeaves { get; private set; }
     internal static List<Block> Saplings { get; } = new();
 
     internal static void Register()
@@ -42,11 +43,19 @@ internal static class TwilightTrees
         RegisterSaplings();
     }
 
+    internal static TwilightLeafBlock AddLeaves(string name, TwilightLeafBlock block)
+    {
+        BuildingBlocks.Add(name, block, MakeLeafSettings().Strength(LeafHardness));
+        CompostingChanceRegistry.Instance.Add(block, CommonCompost);
+        FlammableBlockRegistry.GetDefaultInstance().Add(block, LeafIgnition, LeafBurning);
+        return block;
+    }
+
     private static void RegisterLeaves()
     {
-        OakLeaves = AddLeaves("twilight_oak_leaves");
-        CanopyLeaves = AddLeaves("canopy_leaves");
-        MangroveLeaves = AddLeaves("mangrove_leaves");
+        OakLeaves = AddLeaves("twilight_oak_leaves", new TwilightLeafBlock());
+        CanopyLeaves = AddLeaves("canopy_leaves", new TwilightLeafBlock());
+        MangroveLeaves = AddLeaves("mangrove_leaves", new TwilightLeafBlock());
         DarkLeaves = new DarkLeafBlock();
         BuildingBlocks.Add("dark_leaves", DarkLeaves, MakeLeafSettings().Strength(DarkHardness, DarkResistance));
         CompostingChanceRegistry.Instance.Add(DarkLeaves, CommonCompost);
@@ -55,11 +64,13 @@ internal static class TwilightTrees
         FlammableBlockRegistry fire = FlammableBlockRegistry.GetDefaultInstance();
         fire.Add(DarkLeaves, 0, DarkBurning);
         fire.Add(HardenedDarkLeaves, 0, DarkBurning);
-        RainbowOakLeaves = AddLeaves("rainbow_oak_leaves");
-        TimeLeaves = AddLeaves("time_leaves");
-        TransformationLeaves = AddLeaves("transformation_leaves");
-        MiningLeaves = AddLeaves("mining_leaves");
-        SortingLeaves = AddLeaves("sorting_leaves");
+        RainbowOakLeaves = AddLeaves("rainbow_oak_leaves", new TwilightLeafBlock());
+        TimeLeaves = AddLeaves("time_leaves", new TwilightLeafBlock());
+        TransformationLeaves = AddLeaves("transformation_leaves", new TwilightLeafBlock());
+        MiningLeaves = AddLeaves("mining_leaves", new TwilightLeafBlock());
+        SortingLeaves = AddLeaves("sorting_leaves", new TwilightLeafBlock());
+        BeanstalkLeaves = AddLeaves("beanstalk_leaves",
+            new TwilightLeafBlock(block => block == TwilightMasonry.HugeStalk));
     }
 
     private static void RegisterSaplings()
@@ -154,15 +165,6 @@ internal static class TwilightTrees
     private static TreePalette MakePalette(WoodSet woods, Block leaves)
     {
         return TreePalette.Of(woods.Log, woods.Wood, leaves);
-    }
-
-    private static TwilightLeafBlock AddLeaves(string name)
-    {
-        TwilightLeafBlock block = BuildingBlocks.Add(name, new TwilightLeafBlock(),
-            MakeLeafSettings().Strength(LeafHardness));
-        CompostingChanceRegistry.Instance.Add(block, CommonCompost);
-        FlammableBlockRegistry.GetDefaultInstance().Add(block, LeafIgnition, LeafBurning);
-        return block;
     }
 
     private static void AddSapling(string wood, float compost, TwilightSaplingBlock sapling)

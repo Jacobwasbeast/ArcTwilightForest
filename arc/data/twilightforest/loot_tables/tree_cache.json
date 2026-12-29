@@ -168,6 +168,20 @@
             }
           ],
           "name": "twilightforest:darkwood_sapling"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 12.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "twilightforest:firefly"
         }
       ],
       "rolls": 2.0

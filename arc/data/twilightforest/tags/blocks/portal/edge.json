@@ -7,6 +7,7 @@
     "minecraft:grass_block",
     "minecraft:podzol",
     "minecraft:coarse_dirt",
-    "minecraft:mycelium"
+    "minecraft:mycelium",
+    "twilightforest:uberous_soil"
   ]
 }

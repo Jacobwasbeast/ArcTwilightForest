@@ -21,6 +21,8 @@ internal static class TwilightMasonry
     private const float StalkResistance = 3.0f;
     private const float CinderHardness = 1.0f;
 
+    internal static Block HugeStalk { get; private set; }
+    internal static Block WeatheredDeadrock { get; private set; }
     internal static Block CastleBrick { get; private set; }
     internal static Block PinkRunes { get; private set; }
     internal static Block YellowRunes { get; private set; }
@@ -102,8 +104,9 @@ internal static class TwilightMasonry
     private static void RegisterDeadrock()
     {
         ArcBlockSettings rock = Ancient(MaterialColor.Stone, DeadrockResistance);
-        foreach (string name in new[] { "deadrock", "cracked_deadrock", "weathered_deadrock" })
-            BuildingBlocks.AddCube(name, rock);
+        BuildingBlocks.AddCube("deadrock", rock);
+        BuildingBlocks.AddCube("cracked_deadrock", rock);
+        WeatheredDeadrock = BuildingBlocks.AddCube("weathered_deadrock", rock);
     }
 
     private static void RegisterCastle()
@@ -134,7 +137,7 @@ internal static class TwilightMasonry
 
     private static void RegisterTrollCave()
     {
-        BuildingBlocks.AddPillar("huge_stalk", ArcBlockSettings.Of(Material.Wood, MaterialColor.Plant)
+        HugeStalk = BuildingBlocks.AddPillar("huge_stalk", ArcBlockSettings.Of(Material.Wood, MaterialColor.Plant)
             .Strength(StoneHardness, StalkResistance).Sounds(SoundType.Stem).BreakByTool(ArcToolTags.Axes));
         ArcBlockSettings cinder = ArcBlockSettings.Of(Material.Wood, MaterialColor.ColorGrey)
             .Strength(CinderHardness).BreakByTool(ArcToolTags.Axes);

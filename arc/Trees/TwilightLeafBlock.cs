@@ -1,3 +1,4 @@
+using System;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.Building;
 using ConsolesForever.Blocks.Plants;
@@ -15,8 +16,15 @@ public class TwilightLeafBlock : LeafBlock
     private const int PersistentBit = 4;
     private const int CheckBit = 8;
 
-    internal TwilightLeafBlock() : base(PlanksBlockVariant.Oak)
+    private readonly Predicate<Block> _isHeldBy;
+
+    internal TwilightLeafBlock() : this(LeafSupport.IsLog)
     {
+    }
+
+    internal TwilightLeafBlock(Predicate<Block> isHeldBy) : base(PlanksBlockVariant.Oak)
+    {
+        _isHeldBy = isHeldBy;
         ByWood[PlanksBlockVariant.Oak.Data] = GameBlocks.OakLeaves;
         RegisterDefaultState(DefaultBlockState.SetValue(CheckDecay, false));
     }
@@ -28,7 +36,7 @@ public class TwilightLeafBlock : LeafBlock
         if (level.IsClientSide || !ShouldBlockTick(level, pos, state) ||
             !level.HasChunksAt(pos, LeafSupport.Reach))
             return;
-        if (LeafSupport.IsHeld(level, pos))
+        if (LeafSupport.IsHeld(level, pos, _isHeldBy))
             level.SetBlock(pos, state.SetValue(CheckDecay, false), UpdateInvisible, false);
         else
             Die(level, pos);

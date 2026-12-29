@@ -24,10 +24,12 @@ internal sealed class LeafSupport
     private readonly BlockPos[] _queue = new BlockPos[CellCount];
     private int _visit;
 
-    internal static bool IsHeld(Level level, BlockPos leaf)
+    internal static bool IsLog(Block block) => s_logs.Contains(block);
+
+    internal static bool IsHeld(Level level, BlockPos leaf, Predicate<Block> holds)
     {
         t_search ??= new LeafSupport();
-        return t_search.FindsLog(level, leaf);
+        return t_search.FindsStem(level, leaf, holds);
     }
 
     internal static void CheckAround(Level level, BlockPos log)
@@ -53,7 +55,7 @@ internal sealed class LeafSupport
             level.SetBlock(pos, state.SetValue(LeafBlock.CheckDecay, true), Block.UpdateInvisible, false);
     }
 
-    private bool FindsLog(Level level, BlockPos leaf)
+    private bool FindsStem(Level level, BlockPos leaf, Predicate<Block> holds)
     {
         ++_visit;
         _visits[CellOf(BlockPos.Zero)] = _visit;
@@ -74,7 +76,7 @@ internal sealed class LeafSupport
                     BlockState state = level.GetBlockState(next);
                     if (state.GetMaterial() == Material.Leaves)
                         _queue[end++] = next;
-                    else if (state.GetMaterial() == Material.Wood && s_logs.Contains(state.GetBlock()))
+                    else if (state.GetMaterial() == Material.Wood && holds(state.GetBlock()))
                         return true;
                 }
             }

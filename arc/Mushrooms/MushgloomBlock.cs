@@ -1,10 +1,13 @@
+using ArcTwilightForest.Plants;
+using ArcTwilightForest.Soil;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.Plants;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Math;
 
-namespace ArcTwilightForest.Plants;
+namespace ArcTwilightForest.Mushrooms;
 
 public sealed class MushgloomBlock : MushroomBlock
 {
@@ -12,6 +15,14 @@ public sealed class MushgloomBlock : MushroomBlock
 
     internal MushgloomBlock()
     {
+    }
+
+    internal static void GrowGiant(Level level, BlockPos pos, Random random)
+    {
+        BlockState small = level.GetBlockState(pos);
+        level.RemoveBlock(pos);
+        if (!new GiantMushgloomFeature(true).Place(level, random, pos))
+            level.SetBlockAndUpdate(pos, small);
     }
 
     public override BlockRenderShape GetRenderShape(BlockState state) => BlockRenderShape.Model;
@@ -25,7 +36,7 @@ public sealed class MushgloomBlock : MushroomBlock
 
     public override bool MayPlaceOn(Level level, BlockPos pos, BlockState state)
     {
-        return ForestPlantBlock.HasSolidTop(level, pos);
+        return state.GetBlock() is UberousSoilBlock || ForestPlantBlock.HasSolidTop(level, pos);
     }
 
     public override bool CanSurvive(Level level, BlockPos pos, BlockState state)
