@@ -13,7 +13,13 @@
       "item": "twilightforest:tanned_leather"
     },
     "x": {
-      "tag": "c:chests/wooden"
+      "type": "arc:difference",
+      "base": {
+        "tag": "c:chests/wooden"
+      },
+      "subtracted": {
+        "tag": "c:chests/trapped"
+      }
     }
   },
   "result": {

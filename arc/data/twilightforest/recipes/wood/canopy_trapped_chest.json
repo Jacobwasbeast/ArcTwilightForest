@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "trapped_chest",
+  "pattern": [
+    "###",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:canopy_planks"
+    },
+    "C": {
+      "item": "minecraft:trapped_chest"
+    }
+  },
+  "result": {
+    "item": "twilightforest:canopy_trapped_chest",
+    "count": 2
+  }
+}

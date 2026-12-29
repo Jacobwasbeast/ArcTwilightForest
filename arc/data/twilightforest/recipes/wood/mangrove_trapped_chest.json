@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "trapped_chest",
+  "pattern": [
+    "###",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:mangrove_planks"
+    },
+    "C": {
+      "item": "minecraft:trapped_chest"
+    }
+  },
+  "result": {
+    "item": "twilightforest:mangrove_trapped_chest",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "boat",
+  "pattern": [
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "twilightforest:sorting_planks"
+    }
+  },
+  "result": {
+    "item": "twilightforest:sorting_boat"
+  }
+}

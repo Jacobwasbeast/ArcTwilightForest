@@ -21,6 +21,7 @@ using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Rendering.Travellers;
 using ArcTwilightForest.Rendering.Trinkets;
 using ArcTwilightForest.Rendering.Weather;
+using ArcTwilightForest.Rendering.Woods;
 
 namespace ArcTwilightForest;
 
@@ -43,6 +44,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         CritterRendering.Register();
         JarRendering.Register();
         CandleRendering.Register();
+        WoodRendering.Register();
         ThreadSight.Register();
         ArmourRendering.Register();
         CasketRendering.Register();

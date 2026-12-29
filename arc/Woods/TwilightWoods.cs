@@ -2,6 +2,9 @@ using Arc.Api.Content;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Tool;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Woods.Boats;
+using ArcTwilightForest.Woods.Chests;
+using ArcTwilightForest.Woods.Signs;
 using ConsolesForever.Blocks;
 
 namespace ArcTwilightForest.Woods;
@@ -16,7 +19,11 @@ internal static class TwilightWoods
     private const int RootBurning = 20;
 
     internal static WoodSet TwilightOak { get; } = new(new WoodSpecies("twilight_oak",
-        MaterialColor.Wood, MaterialColor.Podzol, MaterialColor.Wood));
+        MaterialColor.Wood, MaterialColor.Podzol, MaterialColor.Wood)
+    {
+        WallSignName = "twilight_wall_sign",
+        ChestArt = "twilight"
+    });
 
     internal static WoodSet Canopy { get; } = new(new WoodSpecies("canopy",
         MaterialColor.Podzol, MaterialColor.ColorBrown, MaterialColor.Podzol));
@@ -25,7 +32,10 @@ internal static class TwilightWoods
         MaterialColor.Dirt, MaterialColor.Podzol, MaterialColor.Dirt));
 
     internal static WoodSet Dark { get; } = new(new WoodSpecies("dark",
-        MaterialColor.ColorBrown, MaterialColor.Stone, MaterialColor.ColorOrange));
+        MaterialColor.ColorBrown, MaterialColor.Stone, MaterialColor.ColorOrange)
+    {
+        ChestArt = "darkwood"
+    });
 
     internal static WoodSet Time { get; } = new(new WoodSpecies("time",
         MaterialColor.Dirt, MaterialColor.Podzol, MaterialColor.Dirt));
@@ -51,12 +61,26 @@ internal static class TwilightWoods
     internal static void Register()
     {
         foreach (WoodSet set in All)
+        {
             set.Register();
+            WoodSigns.Register(set);
+            WoodChests.Register(set);
+        }
+
+        WoodBoats.Register();
         Root = AddRoot("root", new Block(Material.Wood), RootResistance);
         MangroveRoot = AddRoot("mangrove_root", new Block(Material.Wood), RootHardness);
         Liveroot = AddRoot("liveroot_block", new LiverootBlock(), RootResistance);
         CompostingChanceRegistry.Instance.Add(Root, RootCompost);
         CompostingChanceRegistry.Instance.Add(Liveroot, LiverootCompost);
+    }
+
+    internal static WoodSet Get(string name)
+    {
+        foreach (WoodSet set in All)
+            if (set.Species.Name == name)
+                return set;
+        return TwilightOak;
     }
 
     private static Block AddRoot(string name, Block block, float resistance)

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "hanging_sign",
+  "pattern": [
+    "| |",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:stripped_sorting_log"
+    },
+    "|": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "item": "twilightforest:sorting_hanging_sign",
+    "count": 6
+  }
+}
