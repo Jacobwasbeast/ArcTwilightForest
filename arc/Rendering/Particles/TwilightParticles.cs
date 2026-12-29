@@ -22,7 +22,9 @@ internal static class TwilightParticles
         factories.Register(TwilightCritters.WanderingSpark, sprites => new GlowProvider(sprites, true, true));
         factories.Register(TwilightCritters.RoamingSpark, sprites => new GlowProvider(sprites, true, false));
         factories.Register(CoreSparks.Log, sprites => new CoreProvider(sprites));
-        factories.Register(CoreSparks.Sorted, sprites => new SortingProvider(sprites));
+        factories.Register(CoreSparks.Sorted, sprites => new SortingProvider(sprites, SortingLook.Sorted));
+        factories.Register(CoreSparks.Transformed,
+            sprites => new SortingProvider(sprites, SortingLook.Transformed));
         factories.Register(CloudPuffs.Puff, new CloudPuffProvider());
         factories.Register(JetSparks.HugeSmoke, new HugeSmokeProvider());
         factories.Register(JetSparks.LargeFlame, new LargeFlameProvider());

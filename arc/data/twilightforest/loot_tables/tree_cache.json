@@ -240,6 +240,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "twilightforest:transformation_sapling",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
           "name": "twilightforest:mining_sapling",
           "weight": 25
         },

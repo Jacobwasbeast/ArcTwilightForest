@@ -107,6 +107,11 @@ internal static class TwilightTrees
         {
             Single = new TimeTreeFeature(TreePalette.Of(TwilightWoods.Time, TimeLeaves), true)
         }));
+        AddSapling("transformation", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
+        {
+            Single = TreeRecipes.MakeTransformation(
+                TreePalette.Of(TwilightWoods.Transformation, TransformationLeaves), true)
+        }));
         AddSapling("mining", RareCompost, new TwilightSaplingBlock(new SaplingGrowth
         {
             Single = new MiningTreeFeature(TreePalette.Of(TwilightWoods.Mining, MiningLeaves), true)

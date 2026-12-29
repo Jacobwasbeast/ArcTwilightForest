@@ -10,6 +10,7 @@ using ArcTwilightForest.Rendering.Cloth;
 using ArcTwilightForest.Rendering.Critters;
 using ArcTwilightForest.Rendering.Flasks;
 using ArcTwilightForest.Rendering.Jars;
+using ArcTwilightForest.Rendering.MagicWood;
 using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
@@ -45,6 +46,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         JarRendering.Register();
         CandleRendering.Register();
         WoodRendering.Register();
+        BiomeChangeView.Register();
         ThreadSight.Register();
         ArmourRendering.Register();
         CasketRendering.Register();

@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.MagicWood;
 using ArcTwilightForest.Trees.Features;
 using ArcTwilightForest.Trees.Shapes;
 using ArcTwilightForest.Woods;
@@ -68,6 +69,23 @@ internal static class TreeRecipes
             },
             Clearance = s_branchClearance,
             VineChance = 0.125f
+        };
+    }
+
+    internal static BranchingTreeFeature MakeTransformation(TreePalette palette, bool notifies)
+    {
+        return new BranchingTreeFeature(palette, notifies)
+        {
+            Trunk = new BranchingTrunk
+            {
+                BaseHeight = 6, ExtraHeight = 5, MoreHeight = 5, BranchDrop = 7, Branches = 3, ExtraBranches = 1,
+                BranchLength = 10.0, BranchTurn = 0.3, BranchTilt = 0.2
+            },
+            Foliage = new SpheroidFoliage { Width = 4.5f, Height = 1.5f, ExtraWidth = 1, Bias = -0.25f },
+            Roots = TreeRoots.Living,
+            Clearance = s_branchClearance,
+            Core = () => TwilightMagicWood.TransformationCore,
+            CoreHeight = 3
         };
     }
 

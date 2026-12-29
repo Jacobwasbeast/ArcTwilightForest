@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using ArcTwilightForest.Trees.Shapes;
+using ConsolesForever.Blocks;
 using ConsolesForever.Core;
 
 namespace ArcTwilightForest.Trees.Features;
@@ -18,6 +20,8 @@ internal class BranchingTreeFeature : TwilightTreeFeature
     internal int Fireflies { get; init; }
     internal int RareFireflies { get; init; }
     internal int JarRopes { get; init; }
+    internal Func<Block> Core { get; init; }
+    internal int CoreHeight { get; init; }
 
     protected override bool Grow(TreePlacer tree, BlockPos origin)
     {
@@ -32,6 +36,8 @@ internal class BranchingTreeFeature : TwilightTreeFeature
         }
 
         Roots.Place(tree, tree.Foot);
+        if (Core != null)
+            tree.PlaceCore(tree.Foot.Above(CoreHeight), Core());
         TrunkBugs.PlaceFireflies(tree, Fireflies);
         if (RareFireflies > 0 && tree.Random.NextBoolean())
             TrunkBugs.PlaceFireflies(tree, RareFireflies);

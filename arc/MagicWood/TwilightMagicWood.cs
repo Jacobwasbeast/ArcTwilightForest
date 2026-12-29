@@ -9,6 +9,7 @@ internal static class TwilightMagicWood
     private const float CoreStrength = 2.0f;
 
     internal static Block TimeCore { get; private set; }
+    internal static Block TransformationCore { get; private set; }
     internal static Block MiningCore { get; private set; }
     internal static Block SortingCore { get; private set; }
 
@@ -16,6 +17,8 @@ internal static class TwilightMagicWood
     {
         CoreSparks.Register();
         TimeCore = AddCore("time", new TimeCoreBlock(MaterialColor.Dirt, MaterialColor.Podzol));
+        TransformationCore = AddCore("transformation",
+            new TransformationCoreBlock(MaterialColor.Wood, MaterialColor.Podzol));
         MiningCore = AddCore("mining", new MiningCoreBlock(MaterialColor.Sand, MaterialColor.Quartz));
         SortingCore = AddCore("sorting", new SortingCoreBlock(MaterialColor.Podzol, MaterialColor.ColorBrown));
     }

@@ -5,8 +5,6 @@ namespace ArcTwilightForest.Rendering.Particles;
 
 internal sealed class SortingParticle : FadingParticle
 {
-    private const int ShortestLife = 19;
-    private const int ExtraLife = 10;
     private const float Fall = 1.2f;
 
     private readonly double _endX;
@@ -17,7 +15,7 @@ internal sealed class SortingParticle : FadingParticle
     private readonly double _pathZ;
 
     internal SortingParticle(Level level, double x, double y, double z, double pathX, double pathY, double pathZ,
-        TextureAtlasSprite sprite) : base(level, x + pathX, y + pathY, z + pathZ, sprite)
+        SortingLook look, TextureAtlasSprite sprite) : base(level, x + pathX, y + pathY, z + pathZ, sprite)
     {
         _endX = x;
         _endY = y;
@@ -25,9 +23,9 @@ internal sealed class SortingParticle : FadingParticle
         _pathX = pathX;
         _pathY = pathY;
         _pathZ = pathZ;
-        Size = 4.0f * (Random.NextFloat() * 0.3f + 0.2f);
-        Lifetime = Random.NextInt(ExtraLife) + ShortestLife;
-        SetColor(0.0f, 0.9f, 0.1f);
+        Size = look.Size * (Random.NextFloat() * 0.3f + 0.2f);
+        Lifetime = Random.NextInt(look.ExtraLife) + look.ShortestLife;
+        SetColor(look.Red, look.Green, look.Blue);
     }
 
     public override void Move(double xa, double ya, double za)
