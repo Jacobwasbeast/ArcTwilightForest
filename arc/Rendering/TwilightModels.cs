@@ -95,7 +95,9 @@ internal static class TwilightModels
             case Giant:
                 return DescribeGiant(model);
             case PerView:
-                return MergeViews(context, model);
+                return model.Members["perspectives"].Members["gui"].Members.ContainsKey("parent")
+                    ? MergeViews(context, model)
+                    : ZoomedIcons.Describe(id, model);
             case Noise:
                 return Read(context, new Identifier(model.Members["variants"].Items[0].Text));
             case Patch:

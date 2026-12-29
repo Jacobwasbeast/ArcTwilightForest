@@ -22,7 +22,13 @@ internal static class TwilightMaterials
     internal static Item NagaScale { get; private set; }
     internal static Item Liveroot { get; private set; }
     internal static Item BorerEssence { get; private set; }
-    internal static Block ArcticFur { get; private set; }
+    internal static Item IronwoodIngot { get; private set; }
+    internal static Item SteeleafIngot { get; private set; }
+    internal static Item KnightmetalIngot { get; private set; }
+    internal static Item FieryIngot { get; private set; }
+    internal static Item ArcticFur { get; private set; }
+    internal static Item AlphaYetiFur { get; private set; }
+    internal static Block ArcticFurBlock { get; private set; }
 
     internal static void Register()
     {
@@ -30,14 +36,21 @@ internal static class TwilightMaterials
         AddItem("raven_feather", new Item());
         Liveroot = AddItem("liveroot", new Item());
         CompostingChanceRegistry.Instance.Add(Liveroot, LiverootCompost);
-        AddPlain("raw_ironwood", "ironwood_ingot", "steeleaf_ingot", "wrought_iron_bar", "magic_map_focus",
-            "maze_map_focus");
+        AddPlain("magic_map_focus", "maze_map_focus", "raw_ironwood");
+        IronwoodIngot = AddItem("ironwood_ingot", new Item());
+        SteeleafIngot = AddItem("steeleaf_ingot", new Item());
+        AddPlain("maze_slime_ball", "wrought_iron_bar", "armor_shard", "armor_shard_cluster");
+        KnightmetalIngot = AddItem("knightmetal_ingot", new Item());
+        AddPlain("knightmetal_ring");
+        AddItem("tannin", new ArcItemSettings().RecipeRemainder(Items.GlassBottle).Build());
+        AddPlain("treated_leather", "tanned_leather");
         BorerEssence = AddItem("borer_essence", new Item());
-        AddPlain("carminite", "armor_shard", "armor_shard_cluster", "knightmetal_ingot", "knightmetal_ring",
-            "arctic_fur");
-        foreach (string name in new[] { "fiery_blood", "fiery_tears", "alpha_yeti_fur" })
-            AddItem(name, new UncommonItem());
-        AddItem("fiery_ingot", new ArcItemSettings().Fireproof().Apply(new UncommonItem()));
+        AddPlain("carminite");
+        ArcticFur = AddItem("arctic_fur", new Item());
+        AlphaYetiFur = AddItem("alpha_yeti_fur", new UncommonItem());
+        AddItem("fiery_blood", new UncommonItem());
+        AddItem("fiery_tears", new UncommonItem());
+        FieryIngot = AddItem("fiery_ingot", new ArcItemSettings().Fireproof().Apply(new UncommonItem()));
         BuildingBlocks.AddCube("ironwood_block", ArcBlockSettings.Of(Material.Wood)
             .Strength(MetalHardness, MetalResistance).Sounds(SoundType.Wood)
             .BreakByTool(ArcToolTags.Axes).BreakByTool(ArcToolTags.Pickaxes));
@@ -59,9 +72,9 @@ internal static class TwilightMaterials
         BuildingBlocks.Add("knightmetal_block", new KnightmetalBlock(), ArcBlockSettings.Of(Material.Metal)
             .Strength(MetalHardness, KnightmetalResistance).Sounds(SoundType.NetheriteBlock).NonOpaque()
             .BreakByTool(ArcToolTags.Pickaxes).BreakByHand(false));
-        ArcticFur = BuildingBlocks.Add("arctic_fur_block", new ArcticFurBlock(),
+        ArcticFurBlock = BuildingBlocks.Add("arctic_fur_block", new ArcticFurBlock(),
             ArcBlockSettings.Of(Material.Wool).Strength(FurHardness).Sounds(SoundType.Cloth));
-        FlammableBlockRegistry.GetDefaultInstance().Add(ArcticFur, FurIgnition, FurBurning);
+        FlammableBlockRegistry.GetDefaultInstance().Add(ArcticFurBlock, FurIgnition, FurBurning);
     }
 
     private static void AddPlain(params string[] names)

@@ -1,0 +1,22 @@
+{
+  "type": "twilightforest:enchanted_shaped",
+  "pattern": [
+    "#",
+    "#",
+    "X"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/steeleaf"
+    },
+    "X": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "twilightforest:steeleaf_sword"
+  },
+  "enchantments": {
+    "minecraft:looting": 2
+  }
+}

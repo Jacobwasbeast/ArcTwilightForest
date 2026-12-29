@@ -8,6 +8,6 @@ internal static class TwilightMagnets
 
     internal static void Register()
     {
-        OreMagnet = TwilightRegistry.AddItem("ore_magnet", new OreMagnetItem(), TwilightShelves.Items);
+        OreMagnet = TwilightRegistry.AddItem("ore_magnet", new OreMagnetItem(), TwilightShelves.Equipment);
     }
 }

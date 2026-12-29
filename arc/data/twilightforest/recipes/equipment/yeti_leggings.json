@@ -1,0 +1,19 @@
+{
+  "type": "twilightforest:enchanted_shaped",
+  "pattern": [
+    "###",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:alpha_yeti_fur"
+    }
+  },
+  "result": {
+    "item": "twilightforest:yeti_leggings"
+  },
+  "enchantments": {
+    "minecraft:protection": 2
+  }
+}

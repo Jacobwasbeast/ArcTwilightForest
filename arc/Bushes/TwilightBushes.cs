@@ -61,7 +61,7 @@ internal static class TwilightBushes
     private static void AddBerry(string name, BushBlock bush, Item berry)
     {
         AddBush(name + "_bush", bush, SoundType.Grass);
-        TwilightRegistry.AddItem(name, berry, TwilightShelves.Items);
+        TwilightRegistry.AddItem(name, berry, TwilightShelves.Food);
         CompostingChanceRegistry.Instance.Add(bush, BushCompost);
         CompostingChanceRegistry.Instance.Add(berry, BerryCompost);
     }

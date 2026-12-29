@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "twilightforest:tower_key"
+    "twilightforest:tower_key",
+    "twilightforest:phantom_helmet",
+    "twilightforest:phantom_chestplate"
   ]
 }

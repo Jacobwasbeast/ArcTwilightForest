@@ -1,0 +1,22 @@
+{
+  "type": "twilightforest:enchanted_shaped",
+  "pattern": [
+    "#",
+    "X",
+    "X"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/ironwood"
+    },
+    "X": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "twilightforest:ironwood_shovel"
+  },
+  "enchantments": {
+    "minecraft:unbreaking": 1
+  }
+}

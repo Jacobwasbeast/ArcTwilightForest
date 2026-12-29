@@ -15,6 +15,6 @@ internal static class TwilightExperiments
     {
         Loaf = TwilightRegistry.AddBlock("experiment_115", new ExperimentBlock(),
             ArcBlockSettings.Of(Material.Cake).Strength(Hardness).Sounds(SoundType.Cloth).TicksRandomly().NonOpaque());
-        Slice = TwilightRegistry.AddItem("experiment_115", new ExperimentItem(Loaf), TwilightShelves.Items);
+        Slice = TwilightRegistry.AddItem("experiment_115", new ExperimentItem(Loaf), TwilightShelves.Food);
     }
 }

@@ -35,6 +35,8 @@ internal static class TwilightSounds
     internal static SoundEvent DoorVanish { get; private set; }
     internal static SoundEvent BeanstalkGrow { get; private set; }
     internal static SoundEvent PortalWhoosh { get; private set; }
+    internal static SoundEvent GlassSwordBreak { get; private set; }
+    internal static SoundEvent KnightmetalEquip { get; private set; }
     internal static SoundType Jar { get; private set; }
 
     internal static void Register()
@@ -47,6 +49,8 @@ internal static class TwilightSounds
         JarWiggle = Add("block.twilightforest.jar.wiggle");
         TimeCore = Add("block.twilightforest.core.time");
         MagnetGrab = Add("item.twilightforest.magnet.grab");
+        GlassSwordBreak = Add("item.twilightforest.glass_sword.break");
+        KnightmetalEquip = Add("item.twilightforest.knightmetal_armor.equip");
         FenceCap = Add("block.twilightforest.wrought_iron_fence.extend");
         VanishLocked = Add("block.twilightforest.vanish.locked");
         VanishUnlock = Add("block.twilightforest.vanish.unlock");

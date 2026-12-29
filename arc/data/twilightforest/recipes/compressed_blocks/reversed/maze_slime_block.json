@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "twilightforest:maze_slime_block"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:maze_slime_ball",
+    "count": 9
+  }
+}

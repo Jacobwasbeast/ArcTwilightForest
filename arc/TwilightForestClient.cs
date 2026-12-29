@@ -1,6 +1,7 @@
 using Arc;
 using ArcTwilightForest.Notices;
 using ArcTwilightForest.Rendering;
+using ArcTwilightForest.Rendering.Armour;
 using ArcTwilightForest.Rendering.Aurora;
 using ArcTwilightForest.Rendering.Critters;
 using ArcTwilightForest.Rendering.Jars;
@@ -23,9 +24,11 @@ public sealed class TwilightForestClient : IClientModInitializer
         FieldTints.Register();
         ItemLayers.Register();
         PulledItems.Register();
+        ZoomedIcons.Register();
         ClientNotices.Register();
         CritterRendering.Register();
         JarRendering.Register();
+        ArmourRendering.Register();
         TwilightParticles.Register();
         CloudWeatherRenderer.Register();
     }

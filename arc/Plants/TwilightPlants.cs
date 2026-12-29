@@ -66,7 +66,7 @@ internal static class TwilightPlants
             .Strength(SoilHardness).Sounds(SoundType.Gravel).BreakByTool(ArcToolTags.Shovels));
         CompostingChanceRegistry.Instance.Add(soil, LushCompost);
         Torchberries = TwilightRegistry.AddItem("torchberries", new FoodItem(0, 0.0f, false).SetCanAlwaysEat()
-            .SetEatEffect(new MobEffectInstance(MobEffects.Glowing, GlowTicks, 0), GlowChance), TwilightShelves.Items);
+            .SetEatEffect(new MobEffectInstance(MobEffects.Glowing, GlowTicks, 0), GlowChance), TwilightShelves.Food);
         CompostingChanceRegistry.Instance.Add(Torchberries, CommonCompost);
     }
 

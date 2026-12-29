@@ -13,8 +13,7 @@ internal sealed class LayeredItemIcons : ItemIcons
 
     internal static void Register(Item item, string lowerTexture, string upperTexture)
     {
-        Register(item, new LayeredItemIcons(TwilightForestMod.Id + ":" + lowerTexture,
-            TwilightForestMod.Id + ":" + upperTexture));
+        Register(item, new LayeredItemIcons(lowerTexture, upperTexture));
     }
 
     public override bool HasMultipleSpriteLayers() => true;

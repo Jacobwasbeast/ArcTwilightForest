@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "twilightforest:raspberry"
+    },
+    {
+      "item": "twilightforest:blueberry"
+    },
+    {
+      "item": "twilightforest:blackberry"
+    },
+    {
+      "item": "twilightforest:maloberry"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:berry_medley"
+  }
+}

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "twilightforest:gelatinous_slime_drop",
+    "twilightforest:gelatinous_maze_slime_drop",
     "minecraft:clock",
     "minecraft:trident",
     "#minecraft:banners"

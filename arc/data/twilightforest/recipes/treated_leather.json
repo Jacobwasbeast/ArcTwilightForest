@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "twilightforest:tannin"
+    },
+    {
+      "tag": "c:leathers"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:treated_leather"
+  }
+}

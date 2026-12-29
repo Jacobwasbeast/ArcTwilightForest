@@ -1,0 +1,19 @@
+{
+  "type": "twilightforest:enchanted_shaped",
+  "pattern": [
+    "# #",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:naga_scale"
+    }
+  },
+  "result": {
+    "item": "twilightforest:naga_chestplate"
+  },
+  "enchantments": {
+    "minecraft:fire_protection": 3
+  }
+}
