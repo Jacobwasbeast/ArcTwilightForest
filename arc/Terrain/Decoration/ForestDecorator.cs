@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcTwilightForest.Landmarks;
 using ConsolesForever.Core;
 using ConsolesForever.Levels;
 using ConsolesForever.Levels.Generation.Noise;
@@ -22,7 +23,7 @@ internal sealed class ForestDecorator
         _biomes = biomes;
     }
 
-    internal void Decorate(int chunkX, int chunkZ)
+    internal void Decorate(int chunkX, int chunkZ, IReadOnlyList<LandmarkPlan> landmarks)
     {
         var corner = new BlockPos(chunkX * Width + HalfChunk, 0, chunkZ * Width + HalfChunk);
         _biomes.FillCells(corner.X >> 2, corner.Z >> 2, Cells, _cells);
@@ -37,7 +38,7 @@ internal sealed class ForestDecorator
             if ((growth.Kinds & present) == 0)
                 continue;
             _random.SetSeed(seed + i);
-            growth.Placement.Place(_level, _random, corner, _biomes, growth.Kinds);
+            growth.Placement.Place(_level, _random, corner, _biomes, growth.Kinds, landmarks);
         }
     }
 }

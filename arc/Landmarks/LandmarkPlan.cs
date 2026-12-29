@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+using ArcTwilightForest.Landmarks.Shaping;
+using ConsolesForever.Core;
+using ConsolesForever.Levels;
+using Random = ConsolesForever.Util.Math.Random;
+
+namespace ArcTwilightForest.Landmarks;
+
+internal sealed class LandmarkPlan
+{
+    private const int BlocksPerChunk = 16;
+    private const long SeedStepX = 341873128712L;
+    private const long SeedStepZ = 132897987541L;
+    private const long SeedStepPiece = 42317861L;
+
+    private readonly LandmarkPiece[] _pieces;
+    private readonly BlockPos _center;
+
+    internal LandmarkPlan(LandmarkStyle style, LandmarkLayout layout)
+    {
+        Style = style;
+        Start = layout.Start;
+        _pieces = new LandmarkPiece[layout.Pieces.Count];
+        var order = new long[_pieces.Length];
+        for (int i = 0; i < _pieces.Length; ++i)
+        {
+            _pieces[i] = layout.Pieces[i];
+            order[i] = ((long)_pieces[i].Order << 32) + i;
+        }
+
+        Array.Sort(order, _pieces);
+        Bounds = new BoundingBox(_pieces[0].Box);
+        foreach (LandmarkPiece piece in _pieces)
+            Bounds.Expand(piece.Box);
+        _center = Bounds.GetCenter();
+        var shapes = new List<TerrainShape>();
+        foreach (LandmarkPiece piece in _pieces)
+        {
+            if (piece.Beard != BeardKind.None)
+                shapes.Add(new BeardShape(piece.Box, piece.Beard, piece.GroundDelta));
+        }
+
+        style.AddShapes(this, shapes);
+        Shapes = shapes;
+    }
+
+    internal LandmarkStyle Style { get; }
+    internal BlockPos Start { get; }
+    internal BoundingBox Bounds { get; }
+    internal IReadOnlyList<LandmarkPiece> Pieces => _pieces;
+    internal IReadOnlyList<TerrainShape> Shapes { get; }
+
+    internal void Build(Level level, BoundingBox clip)
+    {
+        if (!Bounds.Intersects(clip))
+            return;
+        long seed = level.GetSeed() ^ clip.X0 * SeedStepX + clip.Z0 * SeedStepZ;
+        for (int i = 0; i < _pieces.Length; ++i)
+        {
+            LandmarkPiece piece = _pieces[i];
+            if (piece.Box.Intersects(clip))
+                piece.Build(new PieceCanvas(level, clip, piece, new Random(seed + i * SeedStepPiece)));
+        }
+    }
+
+    internal bool Refuses(LandUse use, BlockPos pos, int extra)
+    {
+        LandmarkClearance clearance = Style.Clearance;
+        if ((clearance.Refused & use) == 0)
+            return false;
+        if (clearance.Chunks > 0.0f)
+        {
+            float reach = clearance.Chunks * BlocksPerChunk + extra;
+            return Math.Abs(pos.X - _center.X) < reach && Math.Abs(pos.Z - _center.Z) < reach;
+        }
+
+        foreach (LandmarkPiece piece in _pieces)
+        {
+            if (!piece.IsOpenToGrowth && MeasureGap(piece.Box, pos) <= extra)
+                return true;
+        }
+
+        return false;
+    }
+
+    internal int FindSpawnList(BlockPos pos)
+    {
+        int list = -1;
+        foreach (LandmarkPiece piece in _pieces)
+        {
+            if (piece.SpawnList > list && piece.Box.IsInside(pos))
+                list = piece.SpawnList;
+        }
+
+        return list;
+    }
+
+    private static int MeasureGap(BoundingBox box, BlockPos pos)
+    {
+        int alongX = Math.Max(box.X0 - pos.X, pos.X - box.X1);
+        int alongY = Math.Max(box.Y0 - pos.Y, pos.Y - box.Y1);
+        int alongZ = Math.Max(box.Z0 - pos.Z, pos.Z - box.Z1);
+        return Math.Max(Math.Max(alongX, alongY), Math.Max(alongZ, 0));
+    }
+}

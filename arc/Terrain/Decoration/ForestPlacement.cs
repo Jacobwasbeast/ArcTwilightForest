@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using ArcTwilightForest.Landmarks;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -28,8 +30,12 @@ internal sealed class ForestPlacement
     internal bool StartsAtCorner { get; init; }
     internal bool CoversChunk { get; init; }
     internal Func<BlockState, bool> Ground { get; init; }
+    internal LandUse Use { get; init; }
+    internal int Margin { get; init; }
+    internal bool AllowsLichTower { get; init; }
 
-    internal void Place(Level level, Random random, BlockPos corner, TwilightBiomeSource biomes, uint kinds)
+    internal void Place(Level level, Random random, BlockPos corner, TwilightBiomeSource biomes, uint kinds,
+        IReadOnlyList<LandmarkPlan> landmarks)
     {
         if (Rarity > 1 && random.NextInt(Rarity) != 0)
             return;
@@ -49,7 +55,7 @@ internal sealed class ForestPlacement
                     !FindSpot(level, random, x, z, layer, out BlockPos pos))
                     continue;
                 isGoing = Spot == ForestSpot.Layers;
-                if (!IsFit(level, pos))
+                if (!IsFit(level, pos) || IsRefused(landmarks, pos))
                     continue;
                 for (int repeat = 0; repeat < Repeats; ++repeat)
                     Feature.Place(level, random, pos);
@@ -73,6 +79,19 @@ internal sealed class ForestPlacement
         if (DeepestWater != AnyDepth && IsTooDeep(level, pos))
             return false;
         return Ground == null || Ground(level.GetBlockState(pos.Below()));
+    }
+
+    private bool IsRefused(IReadOnlyList<LandmarkPlan> landmarks, BlockPos pos)
+    {
+        if (Use == LandUse.None)
+            return false;
+        foreach (LandmarkPlan plan in landmarks)
+        {
+            if (plan.Refuses(Use, pos, Margin) && !(AllowsLichTower && plan.Style.IsLichTower))
+                return true;
+        }
+
+        return false;
     }
 
     private bool IsTooDeep(Level level, BlockPos pos)

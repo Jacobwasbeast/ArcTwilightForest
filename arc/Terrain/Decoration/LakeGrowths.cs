@@ -1,3 +1,4 @@
+using ArcTwilightForest.Landmarks;
 using System.Collections.Generic;
 using ArcTwilightForest.Terrain.Features;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
@@ -19,7 +20,9 @@ internal static class LakeGrowths
 
     private static ForestGrowth Make(uint kinds, SmallLakeFeature lake, int rarity)
     {
-        return new ForestGrowth(kinds,
-            new ForestPlacement { Feature = lake, Spot = ForestSpot.Floor, Rarity = rarity });
+        return new ForestGrowth(kinds, new ForestPlacement
+        {
+            Feature = lake, Spot = ForestSpot.Floor, Rarity = rarity, Use = LandUse.Surface | LandUse.Underground
+        });
     }
 }

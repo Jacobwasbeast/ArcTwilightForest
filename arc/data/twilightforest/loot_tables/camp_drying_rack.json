@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:chicken_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:mutton_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:pork_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:venison_jerky",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:beef_jerky",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:tanned_leather",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:rabbit_jerky",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "name": "twilightforest:camp_drying_rack_part"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:gelatinous_slime_drop"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

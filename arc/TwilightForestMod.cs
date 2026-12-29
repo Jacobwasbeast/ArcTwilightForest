@@ -27,6 +27,8 @@ using ArcTwilightForest.HollowLogs;
 using ArcTwilightForest.Ironwork;
 using ArcTwilightForest.Jars;
 using ArcTwilightForest.Jets;
+using ArcTwilightForest.Landmarks;
+using ArcTwilightForest.Loot;
 using ArcTwilightForest.MagicWood;
 using ArcTwilightForest.Magnets;
 using ArcTwilightForest.Maps;
@@ -141,6 +143,8 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightShelves.Register();
         TwilightWorld.Register();
         ForestSpawns.Register();
+        LandmarkStyles.Register();
+        FixedEnchantments.Register();
         TwilightPortals.Register();
     }
 }

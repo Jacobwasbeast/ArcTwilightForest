@@ -1,3 +1,4 @@
+using ArcTwilightForest.Landmarks;
 using System;
 using System.Collections.Generic;
 using ArcTwilightForest.Terrain.Features;
@@ -51,20 +52,26 @@ internal static class GrassGrowths
             Tries = GrassTries
         };
         AddPatch(growths, ForestKinds.Grassy, new PlantPatchFeature(GameBlocks.TallGrass.DefaultBlockState), 5, 1);
-        AddPatch(growths, ForestKinds.Grassy | ForestKinds.Enchanted, tufts, 1, 1);
-        AddPatch(growths, ForestKinds.Grassy, tufts, 1, 20);
-        AddPatch(growths, ForestKinds.Dark, tufts, 1, 10);
-        AddPatch(growths, ForestKinds.Clearing, tufts, 1, 2);
-        AddPatch(growths, ForestKinds.LeafyWoods | ForestKinds.Spooky, jungle, 1, 25);
-        AddPatch(growths, ForestKinds.FireSwamp | ForestKinds.Savannah | ForestKinds.Swamp, taiga, 1, 1);
-        AddPatch(growths, ForestKinds.Highlands, taiga, 1, 7);
+        AddPatch(growths, ForestKinds.Grassy | ForestKinds.Enchanted, tufts, 1, 1, LandUse.Plants);
+        AddPatch(growths, ForestKinds.Grassy, tufts, 1, 20, LandUse.Plants);
+        AddPatch(growths, ForestKinds.Dark, tufts, 1, 10, LandUse.Plants);
+        AddPatch(growths, ForestKinds.Clearing, tufts, 1, 2, LandUse.Plants);
+        AddPatch(growths, ForestKinds.LeafyWoods | ForestKinds.Spooky, jungle, 1, 25,
+            LandUse.Plants);
+        AddPatch(growths, ForestKinds.FireSwamp | ForestKinds.Savannah | ForestKinds.Swamp, taiga, 1, 1,
+            LandUse.Plants);
+        AddPatch(growths, ForestKinds.Highlands, taiga, 1, 7, LandUse.Plants);
         AddPatch(growths, ForestKinds.DenseForest | ForestKinds.Forest | ForestKinds.Highlands,
             new PlantPatchFeature(largeFern), 5, 1);
-        AddPatch(growths, ForestKinds.Enchanted, new PlantPatchFeature(fern) { Tries = DenseTries }, 1, 3);
-        AddPatch(growths, ForestKinds.Enchanted, new PlantPatchFeature(fern) { Tries = DenseTries }, 2, 1);
-        AddPatch(growths, ForestKinds.Enchanted, new PlantPatchFeature(largeFern) { Tries = DenseTries }, 1, 2);
-        AddCornerPatch(growths, ForestKinds.Enchanted, TwilightPlants.Fiddlehead);
-        AddCornerPatch(growths, ForestKinds.OpenWoods | ForestKinds.Spooky, TwilightRegistry.FindBlock("mayapple"));
+        AddPatch(growths, ForestKinds.Enchanted, new PlantPatchFeature(fern) { Tries = DenseTries }, 1, 3,
+            LandUse.Plants);
+        AddPatch(growths, ForestKinds.Enchanted, new PlantPatchFeature(fern) { Tries = DenseTries }, 2, 1,
+            LandUse.Plants);
+        AddPatch(growths, ForestKinds.Enchanted, new PlantPatchFeature(largeFern) { Tries = DenseTries }, 1, 2,
+            LandUse.Plants);
+        AddCornerPatch(growths, ForestKinds.Enchanted, TwilightPlants.Fiddlehead, LandUse.None);
+        AddCornerPatch(growths, ForestKinds.OpenWoods | ForestKinds.Spooky, TwilightRegistry.FindBlock("mayapple"),
+            LandUse.Plants);
         AddFlowers(growths, ForestKinds.Clearing | ForestKinds.Enchanted | ForestKinds.Savannah, s_flowers);
         AddFlowers(growths, ForestKinds.LeafyWoods, s_otherFlowers);
         AddPatch(growths, ForestKinds.Clearing | ForestKinds.Fireflies, new PlantPatchFeature(PickTallFlower), 35, 1);
@@ -95,16 +102,19 @@ internal static class GrassGrowths
     }
 
     private static void AddPatch(List<ForestGrowth> growths, uint kinds, PlantPatchFeature patch, int rarity,
-        int count)
-    {
-        growths.Add(new ForestGrowth(kinds, new ForestPlacement { Feature = patch, Rarity = rarity, Count = count }));
-    }
-
-    private static void AddCornerPatch(List<ForestGrowth> growths, uint kinds, Block plant)
+        int count, LandUse use = LandUse.None)
     {
         growths.Add(new ForestGrowth(kinds, new ForestPlacement
         {
-            Feature = new PlantPatchFeature(plant.DefaultBlockState), StartsAtCorner = true
+            Feature = patch, Rarity = rarity, Count = count, Use = use
+        }));
+    }
+
+    private static void AddCornerPatch(List<ForestGrowth> growths, uint kinds, Block plant, LandUse use)
+    {
+        growths.Add(new ForestGrowth(kinds, new ForestPlacement
+        {
+            Feature = new PlantPatchFeature(plant.DefaultBlockState), StartsAtCorner = true, Use = use
         }));
     }
 
@@ -113,7 +123,7 @@ internal static class GrassGrowths
         growths.Add(new ForestGrowth(kinds, new ForestPlacement
         {
             Feature = new PlantPatchFeature((random, pos) => PickFlower(flowers, pos)) { Tries = GrassTries, Rise = 7 },
-            Count = 3, Chance = 0.5f
+            Count = 3, Chance = 0.5f, Use = LandUse.Plants
         }));
     }
 

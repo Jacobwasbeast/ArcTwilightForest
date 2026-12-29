@@ -1,3 +1,4 @@
+using ArcTwilightForest.Landmarks;
 using System.Collections.Generic;
 using ArcTwilightForest.Terrain.Features;
 using ArcTwilightForest.HollowLogs;
@@ -26,7 +27,8 @@ internal static class RuinGrowths
         var mixed = new RandomFeature(twilightOak,
             new FeatureChoice(0.1f, MakeLog(GameBlocks.BirchLog, "birch_log")),
             new FeatureChoice(0.2f, MakeLog(GameBlocks.OakLog, "oak_log")), new FeatureChoice(0.4f, canopy));
-        growths.Add(Make(ForestKinds.OpenWoods | ForestKinds.Enchanted, mixed, LogRarity));
+        growths.Add(Make(ForestKinds.OpenWoods | ForestKinds.Enchanted, mixed, LogRarity,
+            LandUse.Surface | LandUse.Underground));
         growths.Add(Make(ForestKinds.Highlands | ForestKinds.Snowy, spruce, LogRarity));
         growths.Add(Make(ForestKinds.Spooky, twilightOak, LogRarity));
         growths.Add(Make(ForestKinds.Spooky, canopy, LogRarity));
@@ -39,9 +41,12 @@ internal static class RuinGrowths
         return new FallenLogFeature(log, hollow);
     }
 
-    private static ForestGrowth Make(uint kinds, Feature feature, int rarity)
+    private static ForestGrowth Make(uint kinds, Feature feature, int rarity,
+        LandUse use = LandUse.Surface)
     {
-        return new ForestGrowth(kinds,
-            new ForestPlacement { Feature = feature, Spot = ForestSpot.Floor, Rarity = rarity });
+        return new ForestGrowth(kinds, new ForestPlacement
+        {
+            Feature = feature, Spot = ForestSpot.Floor, Rarity = rarity, Use = use
+        });
     }
 }

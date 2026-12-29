@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Landmarks;
 using ConsolesForever.Core;
 using ConsolesForever.Levels.Biomes;
 using ConsolesForever.Levels.Dimensions;
@@ -11,13 +12,17 @@ public sealed class TwilightDimension : Dimension
     private const float Dusk = 0.25965f;
     private const float CloudHeight = 160.0f;
 
+    internal LandmarkAtlas Atlas { get; private set; }
+
     internal TwilightDimension() => SeaLevel = TerrainHeights.SeaLevel;
 
     public override void Init()
     {
         HasSkyLight = 1;
         SeaLevel = TerrainHeights.SeaLevel;
-        BiomeSource = new TwilightBiomeSource(Level.GetSeed());
+        var biomes = new TwilightBiomeSource(Level.GetSeed());
+        BiomeSource = biomes;
+        Atlas = new LandmarkAtlas(Level, biomes);
     }
 
     public override ChunkGenerator CreateRandomLevelGenerator() => new TwilightGenerator(Level);

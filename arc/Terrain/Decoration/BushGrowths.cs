@@ -1,3 +1,4 @@
+using ArcTwilightForest.Landmarks;
 using System.Collections.Generic;
 using ArcTwilightForest.Terrain.Features;
 
@@ -23,7 +24,7 @@ internal static class BushGrowths
         growths.Add(new ForestGrowth(kinds, new ForestPlacement
         {
             Feature = new BerryBushFeature(TwilightRegistry.FindBlock(berry + "_bush")), Spot = ForestSpot.Top,
-            Rarity = rarity
+            Rarity = rarity, Use = LandUse.Surface
         }));
     }
 }

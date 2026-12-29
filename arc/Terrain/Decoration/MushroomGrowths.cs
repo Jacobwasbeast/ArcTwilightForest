@@ -1,3 +1,4 @@
+using ArcTwilightForest.Landmarks;
 using System.Collections.Generic;
 using ArcTwilightForest.Terrain.Features;
 using ArcTwilightForest.Mushrooms;
@@ -14,14 +15,15 @@ internal static class MushroomGrowths
     {
         growths.Add(new ForestGrowth(ForestKinds.MushroomWoods, new ForestPlacement
         {
-            Feature = new MyceliumFeature(), Spot = ForestSpot.Floor, Rarity = 3
+            Feature = new MyceliumFeature(), Spot = ForestSpot.Floor, Rarity = 3, Use = LandUse.Surface
         }));
         AddPatch(growths, ForestKinds.MushroomWoods, GameBlocks.BrownMushroom, 256);
         AddPatch(growths, ForestKinds.MushroomWoods, GameBlocks.RedMushroom, 512);
         AddPatch(growths, ForestKinds.MushroomWoods, GameBlocks.BrownMushroom, 4);
         AddPatch(growths, ForestKinds.MushroomWoods, GameBlocks.RedMushroom, 256);
         AddPatch(growths, ForestKinds.FireSwamp, GameBlocks.BrownMushroom, 2);
-        AddPatch(growths, ForestKinds.MushroomWoods | ForestKinds.Fireflies, TwilightMushrooms.Mushgloom, 5);
+        AddPatch(growths, ForestKinds.MushroomWoods | ForestKinds.Fireflies, TwilightMushrooms.Mushgloom, 5,
+            LandUse.Plants);
         AddPatch(growths, ForestKinds.Highlands, TwilightMushrooms.Mushgloom, 15);
         growths.Add(MakeTall(ForestKinds.MushroomWoods, new HugeMushroomFeature(), 1, 0));
         var brown = new CanopyMushroomFeature(GameBlocks.BrownMushroomBlock, MushroomCap.Flat, false);
@@ -36,11 +38,12 @@ internal static class MushroomGrowths
             new RandomFeature(null, new FeatureChoice(0.675f, brown), new FeatureChoice(0.225f, red)), 5, 1));
     }
 
-    private static void AddPatch(List<ForestGrowth> growths, uint kinds, Block mushroom, int rarity)
+    private static void AddPatch(List<ForestGrowth> growths, uint kinds, Block mushroom, int rarity,
+        LandUse use = LandUse.None)
     {
         growths.Add(new ForestGrowth(kinds, new ForestPlacement
         {
-            Feature = new PlantPatchFeature(mushroom.DefaultBlockState), Rarity = rarity
+            Feature = new PlantPatchFeature(mushroom.DefaultBlockState), Rarity = rarity, Use = use
         }));
     }
 
@@ -49,7 +52,7 @@ internal static class MushroomGrowths
         return new ForestGrowth(kinds, new ForestPlacement
         {
             Feature = mushroom, Spot = ForestSpot.Floor, Count = count, Extra = extra, DeepestWater = 0,
-            Ground = TreeSpace.IsSoil
+            Ground = TreeSpace.IsSoil, Use = LandUse.Surface
         });
     }
 }

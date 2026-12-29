@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using ArcTwilightForest.Landmarks;
+using ArcTwilightForest.Landmarks.Shaping;
 using ArcTwilightForest.Terrain.Decoration;
 using ConsolesForever.Blocks.Building.Falling;
 using ConsolesForever.Blocks.States;
@@ -17,7 +19,9 @@ namespace ArcTwilightForest.Terrain;
 public sealed class TwilightGenerator : ChunkGenerator
 {
     private const int Width = 16;
+    private const int HalfWidth = Width / 2;
     private const int Height = 256;
+    private const double GroundSlope = 1.0 / 6.0;
 
     private readonly Level _level;
     private readonly TwilightBiomeSource _biomes;
@@ -26,7 +30,12 @@ public sealed class TwilightGenerator : ChunkGenerator
     private readonly TwilightCaves _caves;
     private readonly ForestBlankets _blankets;
     private readonly ForestDecorator _decorator;
+    private readonly LandmarkAtlas _landmarks;
+    private readonly List<LandmarkPlan> _plans = new();
+    private readonly List<TerrainShape> _shapes = new();
+    private readonly double[] _density = new double[Height];
     private readonly double[] _heights = new double[Width * Width];
+    private readonly int[] _tops = new int[Width * Width];
 
     internal TwilightGenerator(Level level)
     {
@@ -38,6 +47,7 @@ public sealed class TwilightGenerator : ChunkGenerator
         _caves = new TwilightCaves(seed, _biomes);
         _blankets = new ForestBlankets(_biomes);
         _decorator = new ForestDecorator(level, _biomes);
+        _landmarks = LandmarkAtlas.Of(level) ?? new LandmarkAtlas(level, _biomes);
         LevelSize = level.GetLevelData().GetXZSize();
         ConfigureStructures(level, level.GetLevelData().IsGenerateMapFeatures(), false);
     }
@@ -46,7 +56,8 @@ public sealed class TwilightGenerator : ChunkGenerator
     {
         var primer = new ChunkPrimer(false, new ushort[Width * Width * Height]);
         _terrain.Fill(chunkX, chunkZ, _heights);
-        FillStone(primer);
+        FindShapes(chunkX, chunkZ);
+        FillStone(primer, chunkX * Width, chunkZ * Width);
         BuildSurface(primer, chunkX, chunkZ);
         _caves.Carve(primer, chunkX, chunkZ);
         _blankets.Lay(primer, chunkX, chunkZ);
@@ -69,7 +80,12 @@ public sealed class TwilightGenerator : ChunkGenerator
         FallingBlock.FallInstantly = true;
         if (AdditionalStructures != null)
             StructureStages.Place(AdditionalStructures, new ChunkPos(chunkX, chunkZ), null);
-        _decorator.Decorate(chunkX, chunkZ);
+        _landmarks.Collect(chunkX, chunkZ, _plans);
+        var clip = new BoundingBox(chunkX * Width + HalfWidth, 0, chunkZ * Width + HalfWidth,
+            chunkX * Width + HalfWidth + Width - 1, Height - 1, chunkZ * Width + HalfWidth + Width - 1);
+        foreach (LandmarkPlan plan in _plans)
+            plan.Build(_level, clip);
+        _decorator.Decorate(chunkX, chunkZ, _plans);
         FallingBlock.FallInstantly = false;
     }
 
@@ -80,7 +96,9 @@ public sealed class TwilightGenerator : ChunkGenerator
 
     public override List<MobSpawnerData> GetMobsAt(MobCategory category, BlockPos pos)
     {
-        return ForestSpawns.GetMobs(_level.GetBiome(pos), category, pos);
+        return _landmarks.FindMobs(category, pos, out List<MobSpawnerData> mobs)
+            ? mobs
+            : ForestSpawns.GetMobs(_level.GetBiome(pos), category, pos);
     }
 
     public override void RecreateLogicStructuresForChunk(LevelChunk chunk, int chunkX, int chunkZ)
@@ -89,18 +107,61 @@ public sealed class TwilightGenerator : ChunkGenerator
             StructureStages.Restore(AdditionalStructures);
     }
 
-    private void FillStone(ChunkPrimer primer)
+    private void FindShapes(int chunkX, int chunkZ)
+    {
+        _shapes.Clear();
+        _landmarks.Collect(chunkX, chunkZ, _plans);
+        int x = chunkX * Width;
+        int z = chunkZ * Width;
+        foreach (LandmarkPlan plan in _plans)
+        {
+            foreach (TerrainShape shape in plan.Shapes)
+            {
+                if (shape.Area.Intersects(x, z, x + Width - 1, z + Width - 1))
+                    _shapes.Add(shape);
+            }
+        }
+    }
+
+    private void FillStone(ChunkPrimer primer, int cornerX, int cornerZ)
     {
         BlockState stone = GameBlocks.Stone.DefaultBlockState;
         BlockState water = GameBlocks.Water.DefaultBlockState;
         for (int column = 0; column < _heights.Length; ++column)
         {
-            int ground = Math.Min((int)Math.Ceiling(_heights[column]), Height);
-            for (int y = 0; y < ground; ++y)
-                primer.SetState(column % Width, y, column / Width, stone);
-            for (int y = Math.Max(ground, 0); y < TerrainHeights.SeaLevel; ++y)
-                primer.SetState(column % Width, y, column / Width, water);
+            int x = column % Width;
+            int z = column / Width;
+            int ground = Math.Clamp((int)Math.Ceiling(_heights[column]), 0, Height);
+            bool isShaped = AddShapes(cornerX + x, cornerZ + z, out int roof);
+            int top = Math.Max(Math.Max(ground, roof), TerrainHeights.SeaLevel);
+            for (int y = 0; y < top; ++y)
+            {
+                if (isShaped ? (_heights[column] - y) * GroundSlope + _density[y] > 0.0 : y < ground)
+                    primer.SetState(x, y, z, stone);
+                else if (y < TerrainHeights.SeaLevel)
+                    primer.SetState(x, y, z, water);
+            }
+
+            _tops[column] = Math.Min(top, Height - 1);
         }
+    }
+
+    private bool AddShapes(int x, int z, out int roof)
+    {
+        roof = 0;
+        bool isShaped = false;
+        foreach (TerrainShape shape in _shapes)
+        {
+            if (!shape.Covers(x, z))
+                continue;
+            if (!isShaped)
+                Array.Clear(_density);
+            isShaped = true;
+            shape.Add(x, z, _density);
+            roof = Math.Max(roof, Math.Min(shape.Area.Y1 + 1, Height));
+        }
+
+        return isShaped;
     }
 
     private void BuildSurface(ChunkPrimer primer, int chunkX, int chunkZ)
@@ -112,8 +173,7 @@ public sealed class TwilightGenerator : ChunkGenerator
             int z = column / Width;
             int worldX = chunkX * Width + x;
             int worldZ = chunkZ * Width + z;
-            int top = Math.Clamp((int)Math.Ceiling(_heights[column]), TerrainHeights.SeaLevel, Height - 1);
-            _surface.Build(primer, x, z, top, _biomes.GetKind(worldX, worldZ),
+            _surface.Build(primer, x, z, _tops[column], _biomes.GetKind(worldX, worldZ),
                 _terrain.GetSurfaceNoise(worldX, worldZ), random);
         }
     }

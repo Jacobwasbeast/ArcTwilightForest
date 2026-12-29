@@ -1,3 +1,4 @@
+using ArcTwilightForest.Landmarks;
 using System.Collections.Generic;
 using ArcTwilightForest.Bushes;
 using ArcTwilightForest.Terrain.Features;
@@ -17,12 +18,13 @@ internal static class CaveGrowths
     {
         growths.Add(new ForestGrowth(ForestKinds.Rooted, new ForestPlacement
         {
-            Feature = new UndergroundPlantFeature(Find("root_strand"), int.MaxValue), Spot = ForestSpot.Top, Count = 4
+            Feature = new UndergroundPlantFeature(Find("root_strand"), int.MaxValue), Spot = ForestSpot.Top, Count = 4,
+            Use = LandUse.Underground
         }));
         growths.Add(new ForestGrowth(ForestKinds.Rooted, new ForestPlacement
         {
             Feature = new UndergroundPlantFeature(Find("torchberry_plant"), int.MaxValue), Spot = ForestSpot.Depth,
-            Count = 8, Highest = TerrainHeights.SeaLevel + 60
+            Count = 8, Highest = TerrainHeights.SeaLevel + 60, Use = LandUse.Underground
         }));
         const uint common = ForestKinds.OpenWoods | ForestKinds.Lake | ForestKinds.Stream;
         AddBerries(growths, common, "iron", CommonBerries);
@@ -41,7 +43,7 @@ internal static class CaveGrowths
         growths.Add(new ForestGrowth(ForestKinds.Highlands, new ForestPlacement
         {
             Feature = new UndergroundPlantFeature(mushgloom, int.MaxValue), Spot = ForestSpot.Depth, Repeats = 3,
-            StartsAtCorner = true, Highest = TerrainHeights.SeaLevel + 15
+            StartsAtCorner = true, Highest = TerrainHeights.SeaLevel + 15, Use = LandUse.Underground
         }));
     }
 
@@ -51,7 +53,8 @@ internal static class CaveGrowths
         {
             Feature = new UndergroundPlantFeature(
                 Find(metal + "_oreberry").SetValue(BushBlock.Age, BushBlock.RipeAge), 1),
-            Spot = ForestSpot.Depth, Rarity = rarity, Lowest = LowestBerries, Highest = HighestBerries
+            Spot = ForestSpot.Depth, Rarity = rarity, Lowest = LowestBerries, Highest = HighestBerries,
+            Use = LandUse.Underground
         }));
     }
 
