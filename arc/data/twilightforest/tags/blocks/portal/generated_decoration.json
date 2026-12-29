@@ -14,6 +14,9 @@
     "minecraft:white_tulip",
     "minecraft:pink_tulip",
     "minecraft:orange_tulip",
-    "minecraft:red_tulip"
+    "minecraft:red_tulip",
+    "twilightforest:mushgloom",
+    "twilightforest:mayapple",
+    "twilightforest:fiddlehead"
   ]
 }

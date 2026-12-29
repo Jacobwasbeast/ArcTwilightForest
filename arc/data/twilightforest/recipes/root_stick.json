@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "sticks",
+  "ingredients": [
+    {
+      "item": "twilightforest:root_strand"
+    }
+  ],
+  "result": {
+    "item": "minecraft:stick"
+  }
+}

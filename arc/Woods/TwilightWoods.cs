@@ -1,3 +1,4 @@
+using Arc.Api.Content;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Tool;
 using ArcTwilightForest.Building;
@@ -9,6 +10,10 @@ internal static class TwilightWoods
 {
     private const float RootHardness = 2.0f;
     private const float RootResistance = 3.0f;
+    private const float RootCompost = 0.5f;
+    private const float LiverootCompost = 0.65f;
+    private const int RootIgnition = 5;
+    private const int RootBurning = 20;
 
     internal static WoodSet TwilightOak { get; } = new(new WoodSpecies("twilight_oak",
         MaterialColor.Wood, MaterialColor.Podzol, MaterialColor.Wood));
@@ -34,6 +39,10 @@ internal static class TwilightWoods
     internal static WoodSet Sorting { get; } = new(new WoodSpecies("sorting",
         MaterialColor.Podzol, MaterialColor.ColorBrown, MaterialColor.Podzol));
 
+    internal static Block Root { get; private set; }
+    internal static Block MangroveRoot { get; private set; }
+    internal static Block Liveroot { get; private set; }
+
     internal static void Register()
     {
         foreach (WoodSet set in new[]
@@ -41,13 +50,18 @@ internal static class TwilightWoods
                      TwilightOak, Canopy, Mangrove, Dark, Time, Transformation, Mining, Sorting
                  })
             set.Register();
-        AddRoot("root", RootResistance);
-        AddRoot("mangrove_root", RootHardness);
+        Root = AddRoot("root", new Block(Material.Wood), RootResistance);
+        MangroveRoot = AddRoot("mangrove_root", new Block(Material.Wood), RootHardness);
+        Liveroot = AddRoot("liveroot_block", new LiverootBlock(), RootResistance);
+        CompostingChanceRegistry.Instance.Add(Root, RootCompost);
+        CompostingChanceRegistry.Instance.Add(Liveroot, LiverootCompost);
     }
 
-    private static void AddRoot(string name, float resistance)
+    private static Block AddRoot(string name, Block block, float resistance)
     {
-        BuildingBlocks.Add(name, new RootBlock(), ArcBlockSettings.Of(Material.Wood)
-            .Strength(RootHardness, resistance).Sounds(SoundType.Wood).BreakByTool(ArcToolTags.Axes));
+        BuildingBlocks.Add(name, block, ArcBlockSettings.Of(Material.Wood).Strength(RootHardness, resistance)
+            .Sounds(SoundType.Wood).BreakByTool(ArcToolTags.Axes));
+        FlammableBlockRegistry.GetDefaultInstance().Add(block, RootIgnition, RootBurning);
+        return block;
     }
 }

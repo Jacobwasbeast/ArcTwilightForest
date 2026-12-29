@@ -1,0 +1,92 @@
+using System.Collections.Generic;
+using ArcTwilightForest.Woods;
+using ConsolesForever.Blocks;
+using ConsolesForever.Blocks.States;
+using ConsolesForever.Core;
+using ConsolesForever.Levels;
+using Random = ConsolesForever.Util.Math.Random;
+
+namespace ArcTwilightForest.Trees;
+
+internal sealed class TreePlacer
+{
+    private readonly TreePalette _palette;
+    private readonly int _flags;
+    private readonly List<BlockPos> _leaves = new();
+
+    internal TreePlacer(Level level, Random random, TreePalette palette, bool notifies)
+    {
+        Level = level;
+        Random = random;
+        _palette = palette;
+        _flags = notifies ? Block.UpdateAll : Block.UpdateClients;
+        Foot = new BlockPos(0, int.MaxValue, 0);
+    }
+
+    internal Level Level { get; }
+    internal Random Random { get; }
+    internal IReadOnlyList<BlockPos> Leaves => _leaves;
+    internal BlockPos Foot { get; private set; }
+
+    internal bool PlaceLog(BlockPos pos)
+    {
+        if (!TreeSpace.IsFree(Level.GetBlockState(pos)))
+            return false;
+        ForceLog(pos);
+        return true;
+    }
+
+    internal bool PlaceWood(BlockPos pos) => PlaceIfFree(pos, _palette.Wood);
+
+    internal void PlaceLeaf(BlockPos pos)
+    {
+        if (PlaceIfFree(pos, _palette.Leaves))
+            _leaves.Add(pos);
+    }
+
+    internal void ForceLog(BlockPos pos)
+    {
+        if (pos.Y < Foot.Y)
+            Foot = pos;
+        Place(pos, _palette.Log);
+    }
+
+    internal void DrawWood(BlockPos from, BlockPos to)
+    {
+        var line = new VoxelLine(from, to);
+        while (line.MoveNext())
+            PlaceWood(line.Current);
+    }
+
+    internal void PlaceWoodAround(BlockPos pos)
+    {
+        PlaceWood(pos.East());
+        PlaceWood(pos.West());
+        PlaceWood(pos.South());
+        PlaceWood(pos.North());
+    }
+
+    internal void Place(BlockPos pos, BlockState state) => Level.SetBlock(pos, state, _flags, false);
+
+    internal void ReplaceWithLog(BlockPos pos) => Replace(pos, _palette.Log);
+
+    internal void ReplaceWithWood(BlockPos pos) => Replace(pos, _palette.Wood);
+
+    internal void ReplaceWithLeaf(BlockPos pos) => Replace(pos, _palette.Leaves);
+
+    internal void ReplaceWithRoot(BlockPos pos) => Replace(pos, TwilightWoods.Root.DefaultBlockState);
+
+    private void Replace(BlockPos pos, BlockState state)
+    {
+        if (TreeSpace.IsGroundOrFlower(Level.GetBlockState(pos)))
+            Place(pos, state);
+    }
+
+    private bool PlaceIfFree(BlockPos pos, BlockState state)
+    {
+        if (!TreeSpace.IsFree(Level.GetBlockState(pos)))
+            return false;
+        Place(pos, state);
+        return true;
+    }
+}

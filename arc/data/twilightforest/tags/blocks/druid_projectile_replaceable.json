@@ -63,7 +63,18 @@
     "minecraft:nether_sprouts",
     "minecraft:crimson_roots",
     "minecraft:water",
+    "twilightforest:hardened_dark_leaves",
+    "twilightforest:mayapple",
+    "twilightforest:fiddlehead",
+    "twilightforest:moss_patch",
+    "twilightforest:clover_patch",
+    "twilightforest:mushgloom",
+    "twilightforest:fallen_leaves",
+    "twilightforest:torchberry_plant",
+    "twilightforest:root_strand",
+    "twilightforest:root",
     "minecraft:clay",
+    "twilightforest:liveroot_block",
     "minecraft:end_stone",
     "#c:ores"
   ]

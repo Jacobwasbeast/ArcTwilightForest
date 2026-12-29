@@ -1,7 +1,4 @@
-using Arc.Api.Client.Event.Lifecycle;
-using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Building;
-using ConsolesForever.Blocks;
 
 namespace ArcTwilightForest.Rendering;
 
@@ -14,16 +11,9 @@ internal static class RuneTints
 
     internal static void Register()
     {
-        Tint(Pink, TwilightMasonry.PinkRunes);
-        Tint(Yellow, TwilightMasonry.YellowRunes);
-        Tint(Blue, TwilightMasonry.BlueRunes);
-        Tint(Violet, TwilightMasonry.VioletRunes);
-    }
-
-    private static void Tint(int color, Block block)
-    {
-        ColorProviderRegistry.Block.Register((state, view, pos, index) => color, block);
-        ClientLifecycleEvents.ClientStarted.Register(client =>
-            client.BlockColors.RegisterStateColor(state => color, block));
+        BlockTints.Register(Pink, TwilightMasonry.PinkRunes);
+        BlockTints.Register(Yellow, TwilightMasonry.YellowRunes);
+        BlockTints.Register(Blue, TwilightMasonry.BlueRunes);
+        BlockTints.Register(Violet, TwilightMasonry.VioletRunes);
     }
 }

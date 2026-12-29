@@ -7,6 +7,7 @@
     "minecraft:coarse_dirt",
     "minecraft:mycelium",
     "twilightforest:mangrove_root",
-    "twilightforest:root"
+    "twilightforest:root",
+    "twilightforest:liveroot_block"
   ]
 }
