@@ -34,6 +34,7 @@ internal static class TwilightBosses
     internal static BossKind KnightPhantom { get; private set; }
     internal static BossKind UrGhast { get; private set; }
     internal static BossKind SnowQueen { get; private set; }
+    internal static BossKind PlateauBoss { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
 
     internal static void Register()
@@ -58,6 +59,7 @@ internal static class TwilightBosses
         AddKnights();
         AddUrGhast();
         AddSnowQueen();
+        AddPlateauBoss();
         SpawnerType = TwilightRegistry.AddType("boss_spawner", () => new BossSpawnerEntity(), s_spawners.ToArray());
     }
 
@@ -137,6 +139,16 @@ internal static class TwilightBosses
         TwilightQueen.Register();
     }
 
+    private static void AddPlateauBoss()
+    {
+        const string name = "plateau_boss";
+        MobKind mob = MobRegistry.Add(name,
+            Build<PlateauBoss>((type, level) => new PlateauBoss(level), 1.0f, 1.0f).FireImmune(), new MobVoice());
+        PlateauBoss = new BossKind(mob, name, Landmark.FinalCastle, 0xFFFFFF);
+        AddSpawner(PlateauBoss, "final_boss", new UnfinishedSummons());
+        Bosses.PlateauBoss.DefineData(mob.GameType);
+    }
+
     private static ArcEntityTypeBuilder<T> Build<T>(EntityType<T>.EntityFactory create, float width, float height)
         where T : Mob => MobRegistry.Build(SpawnGroup.Monster, create, width, height);
 
@@ -144,9 +156,14 @@ internal static class TwilightBosses
         Landmark lair, uint tint, BossSummons summons, string title = null) where T : Mob
     {
         var boss = new BossKind(MobRegistry.Add(name, builder, voice, shell, spots), title ?? name, lair, tint);
+        AddSpawner(boss, name, summons);
+        return boss;
+    }
+
+    private static void AddSpawner(BossKind boss, string name, BossSummons summons)
+    {
         boss.Spawner = BuildingBlocks.Add(name + "_boss_spawner", new BossSpawnerBlock(summons),
             ArcBlockSettings.Of(Material.Stone).Strength(-1.0f, SpawnerResistance).Sounds(SoundType.Metal).NonOpaque());
         s_spawners.Add(boss.Spawner);
-        return boss;
     }
 }

@@ -54,6 +54,7 @@ using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Scepters;
 using ArcTwilightForest.Shelves;
 using ArcTwilightForest.Sounds;
+using ArcTwilightForest.Spawners;
 using ArcTwilightForest.Terrain;
 using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Threads;
@@ -136,6 +137,7 @@ public sealed class TwilightForestMod : IModInitializer
         CastleMonsters.Register();
         TwilightBosses.Register();
         TwilightTrophies.Register();
+        TwilightSpawners.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
         ForestSpawns.Register();

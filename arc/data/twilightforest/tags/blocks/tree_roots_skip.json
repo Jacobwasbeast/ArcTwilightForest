@@ -10,6 +10,7 @@
     "minecraft:spawner",
     "minecraft:chest",
     "minecraft:end_portal_frame",
-    "#twilightforest:common_protections"
+    "#twilightforest:common_protections",
+    "twilightforest:sinister_spawner"
   ]
 }
