@@ -28,6 +28,16 @@
       ],
       "name": "naga_scales",
       "rolls": 1.0
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:naga_trophy"
+        }
+      ],
+      "name": "naga_trophy",
+      "rolls": 1.0
     }
   ]
 }

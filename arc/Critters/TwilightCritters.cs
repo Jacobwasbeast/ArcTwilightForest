@@ -1,6 +1,7 @@
 using Arc.Api.BlockEntities;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Gear;
 using ArcTwilightForest.Jars;
 using ConsolesForever.Blocks;
 using ConsolesForever.Core;
@@ -41,6 +42,7 @@ internal static class TwilightCritters
     private static Block Add(string name, CritterBlock block, int light)
     {
         Item item = new ArcItemSettings().EquipmentSlot(stack => EquipmentSlot.Head).Apply(new BlockItem(block));
+        HeadwearDispensing.Register(item);
         return BuildingBlocks.Add(name, block, item, ArcBlockSettings.Of(Material.Decoration).BreakInstantly()
             .Sounds(SoundType.Slime).Luminance(light));
     }

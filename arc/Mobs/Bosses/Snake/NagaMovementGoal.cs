@@ -102,7 +102,7 @@ internal sealed class NagaMovementGoal : Goal
                 break;
             case NagaMood.Circle:
                 Mood = NagaMood.Intimidate;
-                _naga.PlaySound(TwilightBosses.NagaRattle, RattleVolume, _naga.GetVoicePitch());
+                _naga.PlaySound(BossSounds.NagaRattle, RattleVolume, _naga.GetVoicePitch());
                 _ticks += 15 + _naga.GetRandom().NextInt(10);
                 break;
             default:

@@ -20,13 +20,10 @@ internal static class TwilightBosses
 
     internal static BossKind Naga { get; private set; }
     internal static BlockEntityType<BossSpawnerEntity> SpawnerType { get; private set; }
-    internal static SoundEvent ChestAppear { get; private set; }
-    internal static SoundEvent NagaRattle { get; private set; }
 
     internal static void Register()
     {
-        ChestAppear = TwilightRegistry.AddSound("block.twilightforest.boss_chest.appear");
-        NagaRattle = MobVoice.Sound("naga", "rattle");
+        BossSounds.Register();
         SoundEvent nagaHurt = MobVoice.Sound("naga", "hurt");
         Naga = Add("naga", Build<Naga>((type, level) => new Naga(level), 2.0f, 3.0f).FireImmune(),
             new MobVoice { Ambient = MobVoice.Sound("naga", "hiss"), Hurt = nagaHurt, Death = nagaHurt }, 0xA4D316,

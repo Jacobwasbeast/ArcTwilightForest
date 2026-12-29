@@ -74,7 +74,7 @@ internal sealed class BossSpoils
     private static void Celebrate(ForestBoss boss, BlockPos pos)
     {
         Random random = boss.GetRandom();
-        boss.Level.PlaySound(null, pos, TwilightBosses.ChestAppear, boss.GetSoundSource(), ChestVolume,
+        boss.Level.PlaySound(null, pos, BossSounds.ChestAppear, boss.GetSoundSource(), ChestVolume,
             (random.NextFloat() - random.NextFloat()) * ChestPitchSpread + ChestPitch, ChestVolume);
         for (int i = 0; i < Clouds; ++i)
             ((ServerLevel)boss.Level).SendParticles(ParticleType.ParticleExplode, false,

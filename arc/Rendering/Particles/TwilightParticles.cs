@@ -13,6 +13,7 @@ using ArcTwilightForest.Racks;
 using ArcTwilightForest.Scepters;
 using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Travellers.Moves;
+using ArcTwilightForest.Trophies;
 
 namespace ArcTwilightForest.Rendering.Particles;
 
@@ -37,6 +38,11 @@ internal static class TwilightParticles
         factories.Register(CandleFlames.Dim, sprites => new PaintedFlameProvider(sprites));
         factories.Register(CandleFlames.Ominous, sprites => new PaintedFlameProvider(sprites));
         factories.Register(TwilightFrost.Snow, sprites => new SnowProvider(sprites, false));
+        factories.Register(TwilightFrost.Warning,
+            sprites => new SnowWarningProvider(sprites, SnowWarningProvider.ShortLife));
+        factories.Register(TwilightFrost.LongWarning,
+            sprites => new SnowWarningProvider(sprites, SnowWarningProvider.LongLife));
+        factories.Register(TwilightTrophies.Anger, sprites => new AngerProvider(sprites));
         factories.Register(IceMonsters.Flake, sprites => new SnowProvider(sprites, true));
         factories.Register(TwilightTraps.Beam, sprites => new TrapBeamProvider(sprites));
         factories.Register(TwilightScepters.Dust, new MagicDustProvider());

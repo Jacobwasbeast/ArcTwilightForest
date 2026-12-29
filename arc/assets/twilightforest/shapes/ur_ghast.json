@@ -1,0 +1,287 @@
+{
+  "texture": [64, 32],
+  "parts": {
+    "body": {
+      "at": [0, 8, 0],
+      "boxes": [
+        {"uv": [0, 0], "from": [-8, -8, -8], "size": [16, 16, 16]}
+      ],
+      "parts": {
+        "tentacle_0": {
+          "at": [4.5, 7, 4.5],
+          "boxes": [
+            {"uv": [0, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_0_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [0, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_0_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [0, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_0_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [0, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_1": {
+          "at": [-4.5, 7, 4.5],
+          "boxes": [
+            {"uv": [1, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_1_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [1, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_1_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [1, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_1_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [1, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_2": {
+          "at": [0, 7, 0],
+          "boxes": [
+            {"uv": [2, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_2_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [2, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_2_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [2, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_2_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [2, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_3": {
+          "at": [5.5, 7, -4.5],
+          "boxes": [
+            {"uv": [0, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_3_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [3, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_3_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [3, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_3_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [3, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_4": {
+          "at": [-5.5, 7, -4.5],
+          "boxes": [
+            {"uv": [1, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_4_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [0, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_4_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [0, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_4_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [0, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_5": {
+          "at": [-7.5, 3.5, -1],
+          "turn": [0, 0, 0.7854],
+          "boxes": [
+            {"uv": [2, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_5_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [1, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_5_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [1, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_5_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [1, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_6": {
+          "at": [-7.5, -1.5, 3.5],
+          "turn": [0, 0, 1.0472],
+          "boxes": [
+            {"uv": [0, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_6_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [2, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_6_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [2, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_6_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [2, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_7": {
+          "at": [7.5, 3.5, -1],
+          "turn": [0, 0, -0.7854],
+          "boxes": [
+            {"uv": [1, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_7_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [3, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_7_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [3, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_7_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [3, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tentacle_8": {
+          "at": [7.5, -1.5, 3.5],
+          "turn": [0, 0, -1.0472],
+          "boxes": [
+            {"uv": [2, 0], "from": [-1.5, 0, -1.5], "size": [3, 5, 3]}
+          ],
+          "parts": {
+            "tentacle_8_extension": {
+              "at": [0, 4, 0],
+              "boxes": [
+                {"uv": [0, 0], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+              ],
+              "parts": {
+                "tentacle_8_extension_2": {
+                  "at": [0, 4, 0],
+                  "boxes": [
+                    {"uv": [0, 4], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                  ],
+                  "parts": {
+                    "tentacle_8_tip": {
+                      "at": [0, 4, 0],
+                      "boxes": [
+                        {"uv": [0, 9], "from": [-1.5, 1, -1.5], "size": [3, 4, 3]}
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 using Arc.Api.BlockEntities;
 using Arc.Api.ObjectBuilder;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Gear;
 using ArcTwilightForest.Ominous;
 using ConsolesForever.Blocks;
 
@@ -46,6 +47,7 @@ internal static class TwilightCandles
         for (int i = 0; i < SkullKind.All.Length; ++i)
         {
             SkullKind kind = SkullKind.All[i];
+            HeadwearDispensing.Register(kind.Item);
             skulls[i * 2] = BuildingBlocks.Add(kind.Name, kind.Floor, kind.Item, Bone());
             skulls[i * 2 + 1] = TwilightRegistry.AddBlock(kind.WallName, kind.Wall, Bone());
         }

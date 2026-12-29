@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "twilightforest:naga_boss_spawner",
     "twilightforest:stronghold_shield",
     "twilightforest:unbreakable_vanishing_block",
     "twilightforest:locked_vanishing_block",
@@ -11,6 +12,7 @@
     "twilightforest:violet_force_field",
     "twilightforest:skull_chest",
     "twilightforest:keepsake_casket",
+    "twilightforest:trophy_pedestal",
     "minecraft:barrier",
     "minecraft:bedrock",
     "minecraft:end_portal",

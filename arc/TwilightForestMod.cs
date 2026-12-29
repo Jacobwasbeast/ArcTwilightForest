@@ -61,6 +61,7 @@ using ArcTwilightForest.Tower;
 using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Trinkets;
+using ArcTwilightForest.Trophies;
 using ArcTwilightForest.Uncrafting;
 using ArcTwilightForest.Woods;
 
@@ -134,6 +135,7 @@ public sealed class TwilightForestMod : IModInitializer
         GraveMonsters.Register();
         CastleMonsters.Register();
         TwilightBosses.Register();
+        TwilightTrophies.Register();
         TwilightShelves.Register();
         TwilightWorld.Register();
         ForestSpawns.Register();

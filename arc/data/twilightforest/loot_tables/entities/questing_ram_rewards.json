@@ -14,6 +14,15 @@
       "rolls": 1.0,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "twilightforest:quest_ram_trophy"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
           "type": "minecraft:loot_table",
           "name": "twilightforest:entities/questing_ram_reward_blocks"
         }

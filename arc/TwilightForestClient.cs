@@ -26,6 +26,7 @@ using ArcTwilightForest.Rendering.Shields;
 using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Rendering.Travellers;
 using ArcTwilightForest.Rendering.Trinkets;
+using ArcTwilightForest.Rendering.Trophies;
 using ArcTwilightForest.Rendering.Weather;
 using ArcTwilightForest.Rendering.Woods;
 using ArcTwilightForest.Screens;
@@ -64,6 +65,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         MonsterRendering.Register();
         LairRendering.Register();
         BossRendering.Register();
+        TrophyRendering.Register();
         IceRendering.Register();
         TowerRendering.Register();
         WandererRendering.Register();

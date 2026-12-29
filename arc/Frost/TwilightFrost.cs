@@ -16,11 +16,15 @@ internal static class TwilightFrost
 
     internal static MobEffect Frosted { get; private set; }
     internal static ParticleType Snow { get; private set; }
+    internal static ParticleType Warning { get; private set; }
+    internal static ParticleType LongWarning { get; private set; }
 
     internal static void Register()
     {
         Frosted = Registry.Register(Registry.StatusEffects, TwilightForestMod.Id + ":frosted", new FrostedEffect());
         Snow = TwilightRegistry.AddParticle("snow");
+        Warning = TwilightRegistry.AddParticle("snow_warning");
+        LongWarning = TwilightRegistry.AddParticle("extended_snow_warning");
         Freezing.Register();
         ServerLivingEntityEvents.AllowDamage.Register(Thaw);
     }
