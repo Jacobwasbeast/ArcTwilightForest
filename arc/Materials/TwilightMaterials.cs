@@ -32,7 +32,7 @@ internal static class TwilightMaterials
         BuildingBlocks.AddCube("ironwood_block", ArcBlockSettings.Of(Material.Wood)
             .Strength(MetalHardness, MetalResistance).Sounds(SoundType.Wood)
             .BreakByTool(ArcToolTags.Axes).BreakByTool(ArcToolTags.Pickaxes));
-        BuildingBlocks.AddCube("steeleaf_block", ArcBlockSettings.Of(Material.Leaves)
+        BuildingBlocks.AddCube("steeleaf_block", ArcBlockSettings.Of(new Material(MaterialColor.Plant))
             .Strength(MetalHardness, MetalResistance).Sounds(SoundType.NetheriteBlock)
             .BreakByTool(ArcToolTags.Hoes));
         BuildingBlocks.AddCube("carminite_block", ArcBlockSettings.Of(Material.Metal, MaterialColor.ColorRed)
