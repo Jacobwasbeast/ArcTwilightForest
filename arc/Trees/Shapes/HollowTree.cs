@@ -30,6 +30,7 @@ internal sealed class HollowTree
     internal void Build()
     {
         PlaceTrunk();
+        TrunkBugs.PlaceAround(_tree, _origin, _height, _radius);
         PlaceLowBranches();
         PlaceCrown();
         PlaceRootRing(4, 6, 0.75);

@@ -24,6 +24,7 @@ internal sealed class WoodSet
     internal WoodSet(WoodSpecies species) => _species = species;
 
     internal TimberBlock Log { get; private set; }
+    internal TimberBlock StrippedLog { get; private set; }
     internal TimberBlock Wood { get; private set; }
     internal Block Planks { get; private set; }
     internal DoorBlock Door { get; private set; }
@@ -34,8 +35,8 @@ internal sealed class WoodSet
         string name = _species.Name;
         Log = AddTimber(name + "_log", _species.Heart, _species.Bark);
         Wood = AddTimber(name + "_wood", _species.Bark, _species.Bark);
-        StrippableBlockRegistry.Register(Log, AddTimber("stripped_" + name + "_log", _species.Heart,
-            _species.Heart));
+        StrippedLog = AddTimber("stripped_" + name + "_log", _species.Heart, _species.Heart);
+        StrippableBlockRegistry.Register(Log, StrippedLog);
         StrippableBlockRegistry.Register(Wood, AddTimber("stripped_" + name + "_wood", _species.Heart,
             _species.Heart));
         ArcBlockSettings boards = MakeSettings(_species.Planks).Strength(LogStrength, PlankResistance);

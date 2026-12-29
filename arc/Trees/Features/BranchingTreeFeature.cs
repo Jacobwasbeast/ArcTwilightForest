@@ -15,6 +15,7 @@ internal class BranchingTreeFeature : TwilightTreeFeature
     internal TreeRoots Roots { get; init; }
     internal TreeClearance Clearance { get; init; }
     internal float VineChance { get; init; }
+    internal int Fireflies { get; init; }
 
     protected override bool Grow(TreePlacer tree, BlockPos origin)
     {
@@ -25,6 +26,7 @@ internal class BranchingTreeFeature : TwilightTreeFeature
         foreach (BlockPos end in ends)
             Foliage.Place(tree, end);
         Roots.Place(tree, tree.Foot);
+        TrunkBugs.PlaceFireflies(tree, Fireflies);
         if (VineChance > 0.0f)
             HangingVines.Place(tree, VineChance);
         return true;

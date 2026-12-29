@@ -19,8 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <TwilightArt Include="$(Art)models/**/*;$(Art)textures/**/*;$(Art)lang/*" Base="$(Art)" />
-    <TwilightArt Include="$(Generated)blockstates/**/*;$(Generated)models/**/*;$(Generated)lang/en_us.json" Exclude="$(Generated)models/item/*_trim.json" Base="$(Generated)" />
+    <TwilightArt Include="$(Art)models/**/*;$(Art)textures/**/*;$(Art)lang/*;$(Art)sounds/**/*" Base="$(Art)" />
+    <TwilightArt Include="$(Generated)blockstates/**/*;$(Generated)models/**/*;$(Generated)lang/en_us.json;$(Generated)sounds.json;$(Generated)particles/*firefly.json" Exclude="$(Generated)models/item/*_trim.json" Base="$(Generated)" />
     <None Include="../LICENSE;../ASSET_LICENSE" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

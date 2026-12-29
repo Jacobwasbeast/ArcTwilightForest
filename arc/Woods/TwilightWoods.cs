@@ -39,16 +39,18 @@ internal static class TwilightWoods
     internal static WoodSet Sorting { get; } = new(new WoodSpecies("sorting",
         MaterialColor.Podzol, MaterialColor.ColorBrown, MaterialColor.Podzol));
 
+    internal static WoodSet[] All { get; } =
+    {
+        TwilightOak, Canopy, Mangrove, Dark, Time, Transformation, Mining, Sorting
+    };
+
     internal static Block Root { get; private set; }
     internal static Block MangroveRoot { get; private set; }
     internal static Block Liveroot { get; private set; }
 
     internal static void Register()
     {
-        foreach (WoodSet set in new[]
-                 {
-                     TwilightOak, Canopy, Mangrove, Dark, Time, Transformation, Mining, Sorting
-                 })
+        foreach (WoodSet set in All)
             set.Register();
         Root = AddRoot("root", new Block(Material.Wood), RootResistance);
         MangroveRoot = AddRoot("mangrove_root", new Block(Material.Wood), RootHardness);

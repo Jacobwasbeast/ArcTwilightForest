@@ -13,6 +13,7 @@ internal sealed class TreePlacer
     private readonly TreePalette _palette;
     private readonly int _flags;
     private readonly List<BlockPos> _leaves = new();
+    private readonly List<BlockPos> _trunk = new();
 
     internal TreePlacer(Level level, Random random, TreePalette palette, bool notifies)
     {
@@ -26,6 +27,7 @@ internal sealed class TreePlacer
     internal Level Level { get; }
     internal Random Random { get; }
     internal IReadOnlyList<BlockPos> Leaves => _leaves;
+    internal IReadOnlyList<BlockPos> Trunk => _trunk;
     internal BlockPos Foot { get; private set; }
 
     internal bool PlaceLog(BlockPos pos)
@@ -36,7 +38,11 @@ internal sealed class TreePlacer
         return true;
     }
 
-    internal bool PlaceWood(BlockPos pos) => PlaceIfFree(pos, _palette.Wood);
+    internal void PlaceWood(BlockPos pos)
+    {
+        if (PlaceIfFree(pos, _palette.Wood))
+            _trunk.Add(pos);
+    }
 
     internal void PlaceLeaf(BlockPos pos)
     {
@@ -49,6 +55,7 @@ internal sealed class TreePlacer
         if (pos.Y < Foot.Y)
             Foot = pos;
         Place(pos, _palette.Log);
+        _trunk.Add(pos);
     }
 
     internal void DrawWood(BlockPos from, BlockPos to)

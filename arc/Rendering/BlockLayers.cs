@@ -1,6 +1,7 @@
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
+using ArcTwilightForest.Jars;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Thorns;
@@ -28,5 +29,6 @@ internal static class BlockLayers
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightThorns.Cutouts);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightMushrooms.Mushgloom, TwilightMushrooms.PottedMushgloom);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightBushes.All.ToArray());
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightJars.FireflySpawner);
     }
 }

@@ -123,7 +123,8 @@ internal static class TwilightTrees
                 Width = System.MathF.Sqrt(17.0f), Height = 1.5f, Bias = -0.2f, Tufts = 24
             },
             Roots = TreeRoots.Living,
-            Clearance = new TreeClearance(20, 0, 5)
+            Clearance = new TreeClearance(20, 0, 5),
+            Fireflies = 2
         };
     }
 
