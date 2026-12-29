@@ -24,6 +24,7 @@ using ArcTwilightForest.Jars;
 using ArcTwilightForest.Jets;
 using ArcTwilightForest.MagicWood;
 using ArcTwilightForest.Magnets;
+using ArcTwilightForest.Maps;
 using ArcTwilightForest.Materials;
 using ArcTwilightForest.Miniatures;
 using ArcTwilightForest.Mushrooms;
@@ -85,6 +86,7 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightScepters.Register();
         TwilightTrinkets.Register();
         TwilightCloth.Register();
+        TwilightMaps.Register();
         TwilightFlasks.Register();
         TwilightProspecting.Register();
         TwilightFood.Register();
