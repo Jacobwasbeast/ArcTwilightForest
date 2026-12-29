@@ -13,31 +13,24 @@ namespace ArcTwilightForest.Fields;
 public sealed class ForceFieldBlock : BoxedBlock
 {
     private const int EnoughArms = 3;
-    private static readonly BooleanProperty[] s_arms =
-    {
-        MakeArm("down"), MakeArm("up"), MakeArm("north"), MakeArm("south"), MakeArm("west"), MakeArm("east")
-    };
     private static readonly ConcurrentDictionary<int, AABB[]> s_shapes = new();
 
     internal ForceFieldBlock(MaterialColor color) : base(Material.Glass, color)
     {
         StoresAllStates = true;
         DerivedInit();
-        BlockState state = StateDefinition.Any();
-        foreach (BooleanProperty arm in s_arms)
-            state = state.SetValue(arm, false);
-        RegisterDefaultState(state);
+        RegisterDefaultState(SideFlags.Clear(StateDefinition.Any()));
     }
 
     internal static int GetLinks(BlockState state, LevelSource levelSource, BlockPos pos)
     {
-        int links = GetArms(state);
-        for (int i = s_arms.Length; i < FieldLink.Count; ++i)
+        int links = SideFlags.GetMask(state);
+        for (int i = SideFlags.All.Length; i < FieldLink.Count; ++i)
         {
             FieldLink link = FieldLink.At(i);
-            if (HasArm(state, link.First) && HasArm(state, link.Second)
-                                          && (Continues(levelSource, pos, link.First, link.Second)
-                                              || Continues(levelSource, pos, link.Second, link.First)))
+            if (SideFlags.Has(state, link.First) && SideFlags.Has(state, link.Second)
+                && (Continues(levelSource, pos, link.First, link.Second)
+                    || Continues(levelSource, pos, link.Second, link.First)))
                 links |= 1 << i;
         }
 
@@ -61,7 +54,7 @@ public sealed class ForceFieldBlock : BoxedBlock
         {
             bool isLinked = side == direction.GetOpposite()
                             || (side == direction ? !placer.IsSneaking() : LinksTo(level, pos, side, fields));
-            state = state.SetValue(s_arms[side.Data3D], isLinked);
+            state = SideFlags.With(state, side, isLinked);
         }
 
         return state;
@@ -74,36 +67,24 @@ public sealed class ForceFieldBlock : BoxedBlock
         BlockState next = state;
         foreach (Direction side in Direction.Values)
         {
-            if (pos.Relative(side) == fromPos && LinksTo(level, pos, side, CountArms(state)))
-                next = next.SetValue(s_arms[side.Data3D], true);
+            if (pos.Relative(side) == fromPos && LinksTo(level, pos, side, SideFlags.Count(state)))
+                next = SideFlags.With(next, side, true);
         }
 
         if (next != state)
             level.SetBlockAndUpdate(pos, next);
     }
 
-    public override BlockState Rotate(BlockState state, Rotation rotation)
-    {
-        BlockState turned = state;
-        foreach (Direction side in Direction.Values)
-            turned = turned.SetValue(s_arms[rotation.Rotate(side).Data3D], HasArm(state, side));
-        return turned;
-    }
+    public override BlockState Rotate(BlockState state, Rotation rotation) => SideFlags.Rotate(state, rotation);
 
-    public override BlockState Mirror(BlockState state, Mirror mirror)
-    {
-        BlockState turned = state;
-        foreach (Direction side in Direction.Values)
-            turned = turned.SetValue(s_arms[mirror.Apply(side).Data3D], HasArm(state, side));
-        return turned;
-    }
+    public override BlockState Mirror(BlockState state, Mirror mirror) => SideFlags.Mirror(state, mirror);
 
     public override BlockStateDefinition CreateBlockStateDefinition()
     {
-        return new BlockStateDefinition(this, s_arms, (uint)s_arms.Length);
+        return new BlockStateDefinition(this, SideFlags.All, (uint)SideFlags.All.Length);
     }
 
-    protected override AABB[] GetBoxes(BlockState state) => GetShape(GetArms(state));
+    protected override AABB[] GetBoxes(BlockState state) => GetShape(SideFlags.GetMask(state));
 
     protected override AABB[] GetBoxesAt(BlockState state, LevelSource levelSource, BlockPos pos)
     {
@@ -127,7 +108,7 @@ public sealed class ForceFieldBlock : BoxedBlock
         BlockPos beside = pos.Relative(along);
         BlockState state = levelSource.GetBlockState(beside);
         return state.GetBlock() is ForceFieldBlock
-            ? HasArm(state, across)
+            ? SideFlags.Has(state, across)
             : SturdySides.Has(levelSource, beside, along.GetOpposite());
     }
 
@@ -144,22 +125,4 @@ public sealed class ForceFieldBlock : BoxedBlock
 
         return boxes.ToArray();
     }
-
-    private static int GetArms(BlockState state)
-    {
-        int arms = 0;
-        for (int i = 0; i < s_arms.Length; ++i)
-        {
-            if (state.GetValue(s_arms[i]))
-                arms |= 1 << i;
-        }
-
-        return arms;
-    }
-
-    private static int CountArms(BlockState state) => BitOperations.PopCount((uint)GetArms(state));
-
-    private static bool HasArm(BlockState state, Direction side) => state.GetValue(s_arms[side.Data3D]);
-
-    private static BooleanProperty MakeArm(string name) => (BooleanProperty)BooleanProperty.Create(name);
 }

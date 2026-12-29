@@ -15,6 +15,7 @@ using ArcTwilightForest.Portals;
 using ArcTwilightForest.Reactor;
 using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Thorns;
+using ArcTwilightForest.Threads;
 using ArcTwilightForest.Tower;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Woods;
@@ -28,8 +29,8 @@ internal static class BlockLayers
         BlockRenderLayerMap layers = BlockRenderLayerMap.Instance;
         foreach (WoodSet set in new[] { TwilightWoods.Time, TwilightWoods.Transformation, TwilightWoods.Sorting })
             layers.PutBlocks(RenderLayer.GetCutout(), set.Door, set.Trapdoor);
-        layers.PutBlocks(RenderLayer.GetCutout(), TwilightMasonry.PinkRunes, TwilightMasonry.YellowRunes,
-            TwilightMasonry.BlueRunes, TwilightMasonry.VioletRunes);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightThreads.RedThread, TwilightMasonry.PinkRunes,
+            TwilightMasonry.YellowRunes, TwilightMasonry.BlueRunes, TwilightMasonry.VioletRunes);
         layers.PutBlocks(RenderLayer.GetCutoutMipped(), TwilightTrees.OakLeaves, TwilightTrees.CanopyLeaves,
             TwilightTrees.MangroveLeaves, TwilightTrees.DarkLeaves, TwilightTrees.HardenedDarkLeaves,
             TwilightTrees.RainbowOakLeaves, TwilightTrees.TimeLeaves, TwilightTrees.TransformationLeaves,

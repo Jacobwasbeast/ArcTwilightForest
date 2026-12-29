@@ -6,6 +6,7 @@ using Arc.Api.Resource;
 using Arc.Api.Util;
 using ArcTwilightForest.Rendering.Aurora;
 using ArcTwilightForest.Rendering.Connected;
+using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Trees;
 using ConsolesForever.Blocks;
 using ConsolesForever.Client.Models;
@@ -66,6 +67,7 @@ internal static class TwilightModels
             MossPatch => new PatchModel(model, true),
             CloverPatch => new PatchModel(model, false),
             DebrisModel.Id => new DebrisModel(model, atlas),
+            RedThreadModel.Id => new RedThreadModel(model, atlas),
             NoiseModel.Id => new NoiseModel(model, atlas),
             { } path when path.StartsWith(GiantModel.Prefix, StringComparison.Ordinal) => new GiantModel(model),
             _ => JoinedTextures.Join(id.GetPath(), atlas, model)

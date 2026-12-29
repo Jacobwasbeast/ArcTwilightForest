@@ -1,0 +1,143 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:red_thread"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:red_thread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "east": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:red_thread"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:red_thread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "west": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:red_thread"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:red_thread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "north": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:red_thread"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:red_thread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "south": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:red_thread"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:red_thread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "up": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:red_thread"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:red_thread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "down": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

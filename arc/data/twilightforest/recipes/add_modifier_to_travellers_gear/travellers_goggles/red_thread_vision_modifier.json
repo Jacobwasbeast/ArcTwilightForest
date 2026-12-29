@@ -1,0 +1,19 @@
+{
+  "type": "twilightforest:shaped_upgrade",
+  "upgrade": "red_thread_vision",
+  "pattern": [
+    " R ",
+    "RGR"
+  ],
+  "key": {
+    "G": {
+      "item": "twilightforest:travellers_goggles"
+    },
+    "R": {
+      "item": "twilightforest:red_thread"
+    }
+  },
+  "result": {
+    "item": "twilightforest:travellers_goggles"
+  }
+}

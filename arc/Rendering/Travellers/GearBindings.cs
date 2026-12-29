@@ -4,6 +4,7 @@ using Arc.Api.Client.KeyBindings;
 using Arc.Api.Client.Networking;
 using Arc.Api.Networking;
 using Arc.Api.Util;
+using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Travellers.Storage;
 using ConsolesForever.Client;
@@ -21,6 +22,7 @@ internal static class GearBindings
     private const int ScancodeV = 25;
     private const int ScancodeZ = 29;
     private const int ScancodeX = 27;
+    private const int NoButton = 0;
     private const int DPadRight = 6;
     private const int DPadUp = 7;
     private const int DPadDown = 8;
@@ -28,6 +30,7 @@ internal static class GearBindings
     private static KeyBinding s_swapHotbar;
     private static KeyBinding s_zoom;
     private static KeyBinding s_cycleMap;
+    private static KeyBinding s_redThread;
 
     internal static void Register()
     {
@@ -37,6 +40,8 @@ internal static class GearBindings
         AddTouch("zoom", GoggleZoom.Latch, GoggleZoom.IsPossible);
         s_cycleMap = Add("item_display_map_cycle", ScancodeX, DPadDown);
         AddTouch("cycle_map", player => Send(player, GearButton.CycleMap), HasMaps);
+        s_redThread = Add("red_thread_vision", KeyBinding.Unbound, NoButton);
+        AddTouch("red_thread_vision", ThreadSight.Toggle, ThreadSight.CanToggle);
         ClientTickEvents.EndClientTick.Register(Tick);
     }
 
@@ -60,6 +65,7 @@ internal static class GearBindings
             LocalPlayer player = game.LocalPlayers[pad];
             bool isSwapping = WasPressed(s_swapHotbar, pad);
             bool isCycling = WasPressed(s_cycleMap, pad);
+            bool isToggling = WasPressed(s_redThread, pad);
             if (player == null || player.UserIndex != pad)
                 continue;
             bool canAct = CanAct(game, player);
@@ -67,6 +73,8 @@ internal static class GearBindings
                 Send(player, GearButton.SwapHotbar);
             if (isCycling && canAct && HasMaps(player))
                 Send(player, GearButton.CycleMap);
+            if (isToggling && canAct && ThreadSight.CanToggle(player))
+                ThreadSight.Toggle(player);
             GoggleZoom.Tick(player, canAct && s_zoom.IsPressed(pad));
         }
     }

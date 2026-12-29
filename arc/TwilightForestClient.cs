@@ -16,6 +16,7 @@ using ArcTwilightForest.Rendering.Prospecting;
 using ArcTwilightForest.Rendering.Racks;
 using ArcTwilightForest.Rendering.Scepters;
 using ArcTwilightForest.Rendering.Shields;
+using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Rendering.Travellers;
 using ArcTwilightForest.Rendering.Trinkets;
 using ArcTwilightForest.Rendering.Weather;
@@ -40,6 +41,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         ClientNotices.Register();
         CritterRendering.Register();
         JarRendering.Register();
+        ThreadSight.Register();
         ArmourRendering.Register();
         CasketRendering.Register();
         CharmOrbits.Register();
