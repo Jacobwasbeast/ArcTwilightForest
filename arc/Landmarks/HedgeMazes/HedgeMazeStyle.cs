@@ -27,6 +27,7 @@ internal sealed class HedgeMazeStyle : LandmarkStyle
     }
 
     internal override int Reach => 3;
+    internal override int Margin => GroundMargin;
     internal override LandmarkClearance Clearance => new(2, LandUse.Surface);
 
     internal override void AddShapes(LandmarkPlan plan, List<TerrainShape> shapes) =>

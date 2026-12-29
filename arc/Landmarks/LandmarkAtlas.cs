@@ -71,13 +71,13 @@ internal sealed class LandmarkAtlas
         int chunkZ = pos.Z & ~15;
         bool isPeopled = plan.Style.GetMonsters(0) != null;
         if (isPeopled && category != MobCategory.Monster &&
-            plan.Bounds.Intersects(chunkX, chunkZ, chunkX | 15, chunkZ | 15))
+            plan.MobArea.Intersects(chunkX, chunkZ, chunkX | 15, chunkZ | 15))
         {
             mobs = category == MobCategory.WaterCreature ? plan.Style.GetWaterMobs() : LandmarkStyle.NoMobs;
             return true;
         }
 
-        if (!plan.Bounds.IsInside(pos))
+        if (!plan.MobArea.IsInside(pos))
             return false;
         int list = isPeopled && category == MobCategory.Monster && plan.Style.HasMonsters(plan, pos) &&
                    !LandmarkConquests.IsConquered(_level, center)

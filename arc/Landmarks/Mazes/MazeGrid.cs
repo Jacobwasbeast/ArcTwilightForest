@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ConsolesForever.Core;
 using Random = ConsolesForever.Util.Math.Random;
 
 namespace ArcTwilightForest.Landmarks.Mazes;
@@ -14,6 +15,7 @@ internal sealed class MazeGrid
     private const int Passage = 2;
     private const int Room = 5;
     private const int RoomReach = 2;
+    private const int RoomExit = 3;
 
     private readonly int[] _spots;
 
@@ -32,6 +34,12 @@ internal sealed class MazeGrid
 
     internal bool HasWall(int cellX, int cellZ, int stepX, int stepZ) =>
         Get(cellX * 2 + 1 + stepX, cellZ * 2 + 1 + stepZ) == Wall;
+
+    internal bool HasRoomExit(MazeRoom room, Direction side)
+    {
+        int spot = Get(room.X * 2 + 1 + side.StepX * RoomExit, room.Z * 2 + 1 + side.StepZ * RoomExit);
+        return spot != Wall && spot != Outside;
+    }
 
     internal bool IsOnEdge(int x, int z) => x == 0 || z == 0 || x == Width - 1 || z == Width - 1;
 
@@ -126,8 +134,8 @@ internal sealed class MazeGrid
         for (int way = 0; way < 4; ++way)
         {
             (int stepX, int stepZ) = GetStep(way);
-            if (Get(x + stepX * 4, z + stepZ * 4) != Outside)
-                Put(x + stepX * 3, z + stepZ * 3, Room);
+            if (Get(x + stepX * (RoomExit + 1), z + stepZ * (RoomExit + 1)) != Outside)
+                Put(x + stepX * RoomExit, z + stepZ * RoomExit, Room);
         }
     }
 

@@ -10,6 +10,8 @@ namespace ArcTwilightForest.Landmarks;
 
 internal abstract class LandmarkStyle
 {
+    protected const int GroundMargin = 12;
+
     private const int LowestRise = 1;
     private const int HighestRise = 7;
     private const int Middle = 7;
@@ -18,6 +20,7 @@ internal abstract class LandmarkStyle
 
     internal abstract int Reach { get; }
     internal abstract LandmarkClearance Clearance { get; }
+    internal virtual int Margin => 0;
     internal virtual bool IsLichTower => false;
     protected virtual bool IsCentered => true;
     protected virtual bool FollowsGround => false;

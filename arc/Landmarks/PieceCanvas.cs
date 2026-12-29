@@ -54,16 +54,33 @@ internal sealed class PieceCanvas
     internal void Set(BlockState state, int x, int y, int z)
     {
         BlockPos pos = Find(x, y, z);
-        if (Clip.IsInside(pos) && pos.Y >= LowestBlock)
-            Level.SetBlock(pos, Turn(state), Block.UpdateClients, false);
+        if (!Clip.IsInside(pos) || pos.Y < LowestBlock)
+            return;
+        Level.SetBlock(pos, Turn(state), Block.UpdateClients, false);
+        if (state.GetMaterial() == Material.Water || state.GetMaterial() == Material.Lava)
+            Level.AddToTickNextTick(pos, state.GetBlock(), 0);
     }
 
-    internal void Fill(BlockState state, int x0, int y0, int z0, int x1, int y1, int z1)
+    internal void Fill(BlockState state, int x0, int y0, int z0, int x1, int y1, int z1) =>
+        Shell(state, state, x0, y0, z0, x1, y1, z1);
+
+    internal void Cover(BlockState state, int x0, int y0, int z0, int x1, int y1, int z1) =>
+        Shell(state, state, x0, y0, z0, x1, y1, z1, true);
+
+    internal void Shell(BlockState edge, BlockState inside, int x0, int y0, int z0, int x1, int y1, int z1,
+        bool onlySolid = false, float chance = 1.0f)
     {
+        BoundingBox part = GetLocalClip();
         for (int y = y0; y <= y1; ++y)
-        for (int x = x0; x <= x1; ++x)
-        for (int z = z0; z <= z1; ++z)
-            Set(state, x, y, z);
+        for (int x = Math.Max(x0, part.X0); x <= Math.Min(x1, part.X1); ++x)
+        for (int z = Math.Max(z0, part.Z0); z <= Math.Min(z1, part.Z1); ++z)
+        {
+            if (chance < 1.0f && Random.NextFloat() > chance ||
+                onlySolid && Get(x, y, z).GetMaterial() == Material.Air)
+                continue;
+            bool isEdge = y == y0 || y == y1 || x == x0 || x == x1 || z == z0 || z == z1;
+            Set(isEdge ? edge : inside, x, y, z);
+        }
     }
 
     internal void Clear(int x0, int y0, int z0, int x1, int y1, int z1) =>
@@ -80,8 +97,8 @@ internal sealed class PieceCanvas
             spawner.Spawner.SetEntityId(EntityIO.GetKey(mob));
     }
 
-    internal void SetChest(string loot, Direction facing, int x, int y, int z) =>
-        PlaceChest(loot, facing == null ? null : _rotation.Rotate(facing), Find(x, y, z));
+    internal void SetChest(string loot, int x, int y, int z, Direction facing = null) =>
+        PlaceChest(loot, facing ?? _facing, Find(x, y, z));
 
     internal void PlaceChest(string loot, Direction facing, BlockPos pos)
     {
@@ -89,10 +106,23 @@ internal sealed class PieceCanvas
             return;
         Level.SetBlock(pos, GameBlocks.Chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing),
             Block.UpdateClients, false);
-        if (Level.GetBlockEntity(pos) is RandomizableLockableContainerBlockEntity chest)
-            chest.SetLootTable(new ResourceLocation(TwilightForestMod.Id, loot),
-                Level.GetSeed() * pos.X + pos.Y ^ pos.Z);
+        FillChest(loot, pos);
     }
+
+    internal void SetDoubleChest(ChestBlock chest, string loot, string otherLoot, Direction facing, int y,
+        (int X, int Z) left, (int X, int Z) right)
+    {
+        BlockState state = chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing);
+        Set(state.SetValue(ChestBlock.Side, ChestBlock.Left), left.X, y, left.Z);
+        Set(state.SetValue(ChestBlock.Side, ChestBlock.Right), right.X, y, right.Z);
+        BlockPos leftPos = Find(left.X, y, left.Z);
+        BlockPos rightPos = Find(right.X, y, right.Z);
+        bool isSwapped = ((leftPos.X ^ leftPos.Z ^ rightPos.X) & 2) == 0;
+        FillChest(isSwapped ? otherLoot : loot, leftPos);
+        FillChest(isSwapped ? loot : otherLoot, rightPos);
+    }
+
+    internal PieceCanvas Within(BoundingBox box, Direction facing) => new(Level, Clip, box, facing, Random);
 
     internal static BlockPos Locate(BoundingBox box, Direction facing, int x, int y, int z)
     {
@@ -106,6 +136,26 @@ internal sealed class PieceCanvas
         return facing == Direction.North
             ? new BlockPos(box.X1 - x, worldY, box.Z1 - z)
             : new BlockPos(box.X0 + z, worldY, box.Z1 - x);
+    }
+
+    private void FillChest(string loot, BlockPos pos)
+    {
+        if (Clip.IsInside(pos) && Level.GetBlockEntity(pos) is RandomizableLockableContainerBlockEntity chest)
+            chest.SetLootTable(new ResourceLocation(TwilightForestMod.Id, loot),
+                Level.GetSeed() * pos.X + pos.Y ^ pos.Z);
+    }
+
+    private BoundingBox GetLocalClip()
+    {
+        if (_facing == null)
+            return Clip;
+        if (_facing == Direction.South)
+            return new BoundingBox(Clip.X0 - _box.X0, 0, Clip.Z0 - _box.Z0, Clip.X1 - _box.X0, 0, Clip.Z1 - _box.Z0);
+        if (_facing == Direction.West)
+            return new BoundingBox(Clip.Z0 - _box.Z0, 0, _box.X1 - Clip.X1, Clip.Z1 - _box.Z0, 0, _box.X1 - Clip.X0);
+        return _facing == Direction.North
+            ? new BoundingBox(_box.X1 - Clip.X1, 0, _box.Z1 - Clip.Z1, _box.X1 - Clip.X0, 0, _box.Z1 - Clip.Z0)
+            : new BoundingBox(_box.Z1 - Clip.Z1, 0, Clip.X0 - _box.X0, _box.Z1 - Clip.Z0, 0, Clip.X1 - _box.X0);
     }
 
     private static Rotation GetRotation(Direction facing)
