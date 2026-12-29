@@ -1,6 +1,8 @@
+using Arc.Api.Content;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Tool;
 using ConsolesForever.Blocks;
+using ConsolesForever.Blocks.Building;
 using ConsolesForever.Blocks.Decoration;
 using ConsolesForever.Items;
 
@@ -19,11 +21,27 @@ internal static class TwilightMasonry
     private const float TowerwoodHardness = 40.0f;
     private const float AuroraHardness = 2.0f;
     private const float StalkResistance = 3.0f;
+    private const float AuroraBlockHardness = 10.0f;
+    private const float TrollsteinnHardness = 2.0f;
+    private const float GlassHardness = 0.3f;
+    private const int ShelfIgnition = 5;
+    private const int ShelfBurning = 20;
     private const float CinderHardness = 1.0f;
 
     internal static Block HugeStalk { get; private set; }
+    internal static Block Deadrock { get; private set; }
+    internal static Block CrackedDeadrock { get; private set; }
+    internal static Block Trollsteinn { get; private set; }
     internal static Block WeatheredDeadrock { get; private set; }
     internal static Block CastleBrick { get; private set; }
+    internal static Block AuroraBlock { get; private set; }
+    internal static Block AuroraPillar { get; private set; }
+    internal static SlabBlock AuroraSlab { get; private set; }
+    internal static Block AuroraGlass { get; private set; }
+    internal static Block CanopyWindow { get; private set; }
+    internal static Block CanopyPane { get; private set; }
+    internal static Block CanopyShelf { get; private set; }
+    internal static Block MazeSlime { get; private set; }
     internal static Block PinkRunes { get; private set; }
     internal static Block YellowRunes { get; private set; }
     internal static Block BlueRunes { get; private set; }
@@ -40,6 +58,17 @@ internal static class TwilightMasonry
         RegisterDeadrock();
         RegisterCastle();
         RegisterTrollCave();
+        RegisterCanopyRoom();
+    }
+
+    private static void RegisterCanopyRoom()
+    {
+        CanopyWindow = BuildingBlocks.Add("canopy_window", new ClearBlock("canopy_window"), Glazed());
+        CanopyPane = BuildingBlocks.Add("canopy_window_pane",
+            new ThinFenceBlock("canopy_window", "canopy_window", Material.Glass), Glazed());
+        CanopyShelf = BuildingBlocks.AddCube("canopy_bookshelf", ArcBlockSettings.Of(Material.Wood)
+            .Strength(StoneHardness).Sounds(SoundType.Wood).BreakByTool(ArcToolTags.Axes));
+        FlammableBlockRegistry.GetDefaultInstance().Add(CanopyShelf, ShelfIgnition, ShelfBurning);
     }
 
     private static void RegisterPillars()
@@ -47,6 +76,8 @@ internal static class TwilightMasonry
         ArcBlockSettings stone = Quarried(MaterialColor.Stone, StoneHardness, StoneResistance);
         BuildingBlocks.AddPillar("twisted_stone", stone);
         BuildingBlocks.AddPillar("bold_stone_pillar", stone);
+        BuildingBlocks.Add("twisted_stone_pillar", new JoiningPillarBlock(), stone);
+        BuildingBlocks.Add("spiral_bricks", new SpiralBrickBlock(), stone);
         BuildingBlocks.AddPillar("terrorcotta_arcs", stone);
         BuildingBlocks.Add("terrorcotta_curves", new GlazedTerracottaBlock(DyeColor.White), stone);
         BuildingBlocks.Add("terrorcotta_lines", new LinedTerrorcottaBlock(), stone);
@@ -75,6 +106,8 @@ internal static class TwilightMasonry
                      "mossy_mazestone", "mazestone_mosaic", "mazestone_border"
                  })
             BuildingBlocks.AddCube(name, stone);
+        MazeSlime = BuildingBlocks.Add("maze_slime_block", new MazeSlimeBlock(),
+            ArcBlockSettings.Of(Material.Clay).BreakInstantly().Sounds(SoundType.Slime).NonOpaque());
     }
 
     private static void RegisterUnderbrick()
@@ -97,15 +130,19 @@ internal static class TwilightMasonry
     private static void RegisterAurora()
     {
         ArcBlockSettings ice = Quarried(MaterialColor.Ice, AuroraHardness, StoneResistance);
-        BuildingBlocks.AddPillar("aurora_pillar", ice);
-        BuildingBlocks.AddSlab("aurora_slab", Material.Stone, MaterialColor.Ice, ice);
+        AuroraBlock = BuildingBlocks.AddCube("aurora_block", ArcBlockSettings.Of(Material.Stone, MaterialColor.Ice)
+            .Strength(AuroraBlockHardness, StoneResistance).Sounds(SoundType.Stone)
+            .BreakByTool(ArcToolTags.Pickaxes));
+        AuroraPillar = BuildingBlocks.AddPillar("aurora_pillar", ice);
+        AuroraSlab = BuildingBlocks.AddSlab("aurora_slab", Material.Stone, MaterialColor.Ice, ice);
+        AuroraGlass = BuildingBlocks.Add("auroralized_glass", new ClearBlock("auroralized_glass"), Glazed());
     }
 
     private static void RegisterDeadrock()
     {
         ArcBlockSettings rock = Ancient(MaterialColor.Stone, DeadrockResistance);
-        BuildingBlocks.AddCube("deadrock", rock);
-        BuildingBlocks.AddCube("cracked_deadrock", rock);
+        Deadrock = BuildingBlocks.AddCube("deadrock", rock);
+        CrackedDeadrock = BuildingBlocks.AddCube("cracked_deadrock", rock);
         WeatheredDeadrock = BuildingBlocks.AddCube("weathered_deadrock", rock);
     }
 
@@ -143,6 +180,13 @@ internal static class TwilightMasonry
             .Strength(CinderHardness).BreakByTool(ArcToolTags.Axes);
         BuildingBlocks.AddPillar("cinder_log", cinder);
         BuildingBlocks.AddCube("cinder_wood", cinder);
+        Trollsteinn = BuildingBlocks.Add("trollsteinn", new TrollsteinnBlock(),
+            Quarried(MaterialColor.Stone, TrollsteinnHardness, StoneResistance).TicksRandomly());
+    }
+
+    private static ArcBlockSettings Glazed()
+    {
+        return ArcBlockSettings.Of(Material.Glass).Strength(GlassHardness).Sounds(SoundType.Glass).NonOpaque();
     }
 
     private static ArcBlockSettings Ancient(MaterialColor color, float resistance)

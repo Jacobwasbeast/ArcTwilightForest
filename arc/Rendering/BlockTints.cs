@@ -10,9 +10,9 @@ namespace ArcTwilightForest.Rendering;
 
 internal static class BlockTints
 {
-    internal static void Register(int color, Block block)
+    internal static void Register(int color, params Block[] blocks)
     {
-        Register((view, pos) => color, () => color, block);
+        Register((view, pos) => color, () => color, blocks);
     }
 
     internal static void Register(Func<LevelSource, BlockPos, int> placed, Func<int> carried, params Block[] blocks)

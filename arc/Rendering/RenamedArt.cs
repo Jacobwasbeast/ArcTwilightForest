@@ -3,7 +3,7 @@ using ConsolesForever.Util.Io;
 
 namespace ArcTwilightForest.Rendering;
 
-internal static class RenamedParents
+internal static class RenamedArt
 {
     private const string BottomLeft = "minecraft:block/door_bottom";
     private const string BottomRight = "minecraft:block/door_bottom_rh";
@@ -19,13 +19,23 @@ internal static class RenamedParents
         ["minecraft:block/door_top_left"] = TopLeft,
         ["minecraft:block/door_top_left_open"] = TopRight,
         ["minecraft:block/door_top_right"] = TopRight,
-        ["minecraft:block/door_top_right_open"] = TopLeft
+        ["minecraft:block/door_top_right_open"] = TopLeft,
+        ["minecraft:block/short_grass"] = "minecraft:block/grass"
     };
 
     internal static void Apply(JsonValue model)
     {
-        if (model.Members.TryGetValue("parent", out JsonValue parent)
-            && s_names.TryGetValue(parent.Text, out string name))
-            parent.Text = name;
+        if (model.Members.TryGetValue("parent", out JsonValue parent))
+            Rename(parent);
+        if (!model.Members.TryGetValue("textures", out JsonValue textures))
+            return;
+        foreach (JsonValue texture in textures.Members.Values)
+            Rename(texture);
+    }
+
+    private static void Rename(JsonValue value)
+    {
+        if (s_names.TryGetValue(value.Text, out string name))
+            value.Text = name;
     }
 }

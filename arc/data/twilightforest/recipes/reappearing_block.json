@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#∴#",
+    "∴6∴",
+    "#∴#"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:encased_towerwood"
+    },
+    "6": {
+      "tag": "c:gems/carminite"
+    },
+    "∴": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "twilightforest:reappearing_block",
+    "count": 2
+  }
+}

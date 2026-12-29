@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:rope"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:rope",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "x": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:rope"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:rope",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "y": "true"
+          }
+        }
+      ]
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "twilightforest:rope"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "block": "twilightforest:rope",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "z": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

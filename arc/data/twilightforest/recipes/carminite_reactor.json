@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#6#",
+    "6%6",
+    "#6#"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:encased_towerwood"
+    },
+    "%": {
+      "tag": "c:ores/redstone"
+    },
+    "6": {
+      "tag": "c:gems/carminite"
+    }
+  },
+  "result": {
+    "item": "twilightforest:carminite_reactor"
+  }
+}

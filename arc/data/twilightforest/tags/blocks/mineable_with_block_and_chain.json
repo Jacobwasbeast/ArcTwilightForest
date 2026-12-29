@@ -9,8 +9,12 @@
     "twilightforest:mossy_underbrick",
     "twilightforest:cracked_underbrick",
     "twilightforest:underbrick_floor",
+    "twilightforest:trollsteinn",
+    "twilightforest:knightmetal_block",
     "twilightforest:ironwood_block",
+    "twilightforest:fiery_block",
     "twilightforest:carminite_block",
+    "twilightforest:spiral_bricks",
     "twilightforest:etched_nagastone",
     "twilightforest:nagastone_pillar",
     "twilightforest:nagastone_stairs_left",
@@ -23,7 +27,9 @@
     "twilightforest:cracked_nagastone_pillar",
     "twilightforest:cracked_nagastone_stairs_left",
     "twilightforest:cracked_nagastone_stairs_right",
+    "twilightforest:iron_ladder",
     "twilightforest:twisted_stone",
+    "twilightforest:twisted_stone_pillar",
     "twilightforest:bold_stone_pillar",
     "twilightforest:terrorcotta_curves",
     "twilightforest:terrorcotta_lines",
@@ -43,8 +49,11 @@
     "twilightforest:huge_mushgloom_stem",
     "twilightforest:cinder_log",
     "twilightforest:cinder_wood",
+    "twilightforest:canopy_bookshelf",
     "twilightforest:huge_lily_pad",
     "twilightforest:encased_towerwood",
+    "#twilightforest:banisters",
+    "#twilightforest:hollow_logs",
     "#twilightforest:towerwood",
     "twilightforest:uberous_soil",
     "twilightforest:twilight_oak_leaves",
@@ -59,6 +68,7 @@
     "twilightforest:thorn_leaves",
     "twilightforest:thorn_rose",
     "twilightforest:beanstalk_leaves",
-    "twilightforest:steeleaf_block"
+    "twilightforest:steeleaf_block",
+    "twilightforest:arctic_fur_block"
   ]
 }

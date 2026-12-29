@@ -2,6 +2,7 @@ using Arc.Api.BlockEntities;
 using Arc.Api.ObjectBuilder;
 using Arc.Api.Particles;
 using Arc.Api.Registries;
+using Arc.Api.Util;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Core;
@@ -12,6 +13,8 @@ namespace ArcTwilightForest;
 
 internal static class TwilightRegistry
 {
+    internal static Identifier Id(string name) => new(TwilightForestMod.Id, name);
+
     internal static T AddBlock<T>(string name, T block, ArcBlockSettings settings) where T : Block
     {
         return Registry.Register(Registry.Blocks, TwilightForestMod.Id + ":" + name, settings.Apply(block));

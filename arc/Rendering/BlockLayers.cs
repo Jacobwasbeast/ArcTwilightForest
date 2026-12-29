@@ -1,9 +1,13 @@
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Bushes;
+using ArcTwilightForest.Clouds;
+using ArcTwilightForest.HollowLogs;
+using ArcTwilightForest.Ironwork;
 using ArcTwilightForest.Jars;
 using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Plants;
+using ArcTwilightForest.Ropes;
 using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Woods;
@@ -30,5 +34,10 @@ internal static class BlockLayers
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightMushrooms.Mushgloom, TwilightMushrooms.PottedMushgloom);
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightBushes.All.ToArray());
         layers.PutBlocks(RenderLayer.GetCutout(), TwilightJars.FireflySpawner);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightMasonry.CanopyWindow, TwilightMasonry.CanopyPane,
+            TwilightIronwork.Ladder, TwilightIronwork.Fence, TwilightRopes.Rope);
+        layers.PutBlocks(RenderLayer.GetCutout(), TwilightHollowLogs.All);
+        layers.PutBlocks(RenderLayer.GetTranslucent(), TwilightMasonry.AuroraGlass, TwilightMasonry.MazeSlime,
+            TwilightClouds.Wispy);
     }
 }

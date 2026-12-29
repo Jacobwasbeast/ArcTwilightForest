@@ -2,6 +2,8 @@ using System.Text;
 using Arc.Api.Client.Models;
 using Arc.Api.Resource;
 using Arc.Api.Util;
+using ArcTwilightForest.Rendering.Aurora;
+using ArcTwilightForest.Rendering.Connected;
 using ArcTwilightForest.Trees;
 using ConsolesForever.Blocks;
 using ConsolesForever.Client.Models;
@@ -16,6 +18,8 @@ internal static class TwilightModels
     private const string Composite = "neoforge:composite";
     private const string ItemLayers = "neoforge:item_layers";
     private const string Patch = "twilightforest:patch";
+    private const string Joined = "twilightforest:connected_texture_block";
+    private const string Noise = "twilightforest:noise_varying";
     private const string MossPatch = "block/moss_patch";
     private const string CloverPatch = "block/clover_patch";
 
@@ -29,7 +33,7 @@ internal static class TwilightModels
         UseOneModel(context, TwilightTrees.MiningLeaves, "mining_leaves");
         UseOneModel(context, TwilightTrees.SortingLeaves, "sorting_leaves");
         context.ModifyAfterBake((variant, atlas, model) => Light(context, variant.Id, model));
-        context.ModifyAfterBake((variant, atlas, model) => Cut(variant.Id, model));
+        context.ModifyAfterBake((variant, atlas, model) => Shape(variant.Id, atlas, model));
     }
 
     private static void UseOneModel(ModelLoadingContext context, Block block, string name)
@@ -45,7 +49,7 @@ internal static class TwilightModels
         return model;
     }
 
-    private static JavaBakedModel Cut(Identifier id, JavaBakedModel model)
+    private static JavaBakedModel Shape(Identifier id, IIconRegister atlas, JavaBakedModel model)
     {
         if (id.GetNamespace() != TwilightForestMod.Id)
             return model;
@@ -53,7 +57,8 @@ internal static class TwilightModels
         {
             MossPatch => new PatchModel(model, true),
             CloverPatch => new PatchModel(model, false),
-            _ => model
+            NoiseModel.Id => new NoiseModel(model, atlas),
+            _ => JoinedTextures.Join(id.GetPath(), atlas, model)
         };
     }
 
@@ -66,7 +71,7 @@ internal static class TwilightModels
             return null;
         Resource resource = context.Resources.GetResource(file);
         JsonValue model = ModelLoadingContext.Parse(Encoding.UTF8.GetString(resource.GetBytes()));
-        RenamedParents.Apply(model);
+        RenamedArt.Apply(model);
         if (!model.Members.TryGetValue(Loader, out JsonValue loader))
             return model;
         switch (loader.Text)
@@ -76,6 +81,10 @@ internal static class TwilightModels
             case ItemLayers:
                 model.Members.Remove(Loader);
                 return model;
+            case Joined:
+                return JoinedTextures.Describe(id.GetPath(), model);
+            case Noise:
+                return Read(context, new Identifier(model.Members["variants"].Items[0].Text));
             case Patch:
                 return ModelLoadingContext.Parse(
                     "{\"parent\":\"minecraft:block/carpet\",\"textures\":{\"wool\":\"" +

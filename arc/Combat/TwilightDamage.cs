@@ -12,6 +12,8 @@ internal sealed class TwilightDamage : DamageSource
 
     internal static TwilightDamage ThornBush { get; } = new(" walked into some thorns");
     internal static TwilightDamage Oreberry { get; } = new(" was stabbed to death by an oreberry bush");
+    internal static DamageSource Fiery { get; } = new TwilightDamage(" walked onto a Fiery block").SetIsFire();
+    internal static TwilightDamage Knightmetal { get; } = new(" was skewered by a Knightmetal block");
 
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity entity)
     {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "twilightforest:canopy_window"
+    }
+  },
+  "result": {
+    "item": "twilightforest:canopy_window_pane",
+    "count": 16
+  }
+}

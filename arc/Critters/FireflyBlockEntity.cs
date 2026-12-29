@@ -24,7 +24,7 @@ public sealed class FireflyBlockEntity : CritterBlockEntity
     protected override void Animate(Random random)
     {
         if (random.NextInt(SparkOdds) == 0 &&
-            Level.GetNearestPlayer(Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5, Sight, true, Sight) != null)
+            Level.GetNearestPlayer(Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5, Sight, false, Sight) != null)
             Level.AddParticle(TwilightCritters.Spark, Pos.X + random.NextFloat(), Pos.Y + random.NextFloat(),
                 Pos.Z + random.NextFloat(), 0.0, 0.0, 0.0, Array.Empty<int>());
         Turn.Tick(random);

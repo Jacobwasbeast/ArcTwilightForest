@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "twilightforest:root_strand"
+    "twilightforest:iron_ladder",
+    "twilightforest:rope",
+    "twilightforest:root_strand",
+    "#twilightforest:hollow_logs_climbable"
   ]
 }

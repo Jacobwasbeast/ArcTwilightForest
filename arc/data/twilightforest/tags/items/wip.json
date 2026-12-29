@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "twilightforest:auroralized_glass",
     "twilightforest:cinder_log",
     "twilightforest:cinder_wood"
   ]

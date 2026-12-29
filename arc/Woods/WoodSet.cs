@@ -19,10 +19,9 @@ internal sealed class WoodSet
     private const int PlankBurning = 20;
     private const int LogBurning = 5;
 
-    private readonly WoodSpecies _species;
+    internal WoodSet(WoodSpecies species) => Species = species;
 
-    internal WoodSet(WoodSpecies species) => _species = species;
-
+    internal WoodSpecies Species { get; }
     internal TimberBlock Log { get; private set; }
     internal TimberBlock StrippedLog { get; private set; }
     internal TimberBlock Wood { get; private set; }
@@ -32,26 +31,26 @@ internal sealed class WoodSet
 
     internal void Register()
     {
-        string name = _species.Name;
-        Log = AddTimber(name + "_log", _species.Heart, _species.Bark);
-        Wood = AddTimber(name + "_wood", _species.Bark, _species.Bark);
-        StrippedLog = AddTimber("stripped_" + name + "_log", _species.Heart, _species.Heart);
+        string name = Species.Name;
+        Log = AddTimber(name + "_log", Species.Heart, Species.Bark);
+        Wood = AddTimber(name + "_wood", Species.Bark, Species.Bark);
+        StrippedLog = AddTimber("stripped_" + name + "_log", Species.Heart, Species.Heart);
         StrippableBlockRegistry.Register(Log, StrippedLog);
-        StrippableBlockRegistry.Register(Wood, AddTimber("stripped_" + name + "_wood", _species.Heart,
-            _species.Heart));
-        ArcBlockSettings boards = MakeSettings(_species.Planks).Strength(LogStrength, PlankResistance);
+        StrippableBlockRegistry.Register(Wood, AddTimber("stripped_" + name + "_wood", Species.Heart,
+            Species.Heart));
+        ArcBlockSettings boards = MakeSettings(Species.Planks).Strength(LogStrength, PlankResistance);
         Planks = AddBoards(name + "_planks", new Block(Material.Wood), boards);
         BurnLikePlanks(BuildingBlocks.AddStairs(name + "_stairs", Planks, boards));
-        SlabBlock slab = BuildingBlocks.AddSlab(name + "_slab", Material.Wood, _species.Planks, boards);
+        SlabBlock slab = BuildingBlocks.AddSlab(name + "_slab", Material.Wood, Species.Planks, boards);
         BurnLikePlanks(slab);
         BurnLikePlanks(slab.Double);
-        AddBoards(name + "_fence", new FenceBlock(name, Material.Wood, _species.Planks), boards);
-        AddBoards(name + "_fence_gate", new FenceGateBlock(name, Material.Wood, _species.Planks), boards);
-        ArcBlockSettings hung = MakeSettings(_species.Planks).Strength(DoorStrength).NonOpaque();
+        AddBoards(name + "_fence", new FenceBlock(name, Material.Wood, Species.Planks), boards);
+        AddBoards(name + "_fence_gate", new FenceGateBlock(name, Material.Wood, Species.Planks), boards);
+        ArcBlockSettings hung = MakeSettings(Species.Planks).Strength(DoorStrength).NonOpaque();
         var door = new DoorBlock(Material.Wood);
         Door = BuildingBlocks.Add(name + "_door", door, new DoorItem(door), hung);
-        Trapdoor = BuildingBlocks.Add(name + "_trapdoor", new TrapDoorBlock(Material.Wood, _species.Planks), hung);
-        ArcBlockSettings switches = MakeSettings(_species.Planks).Strength(SwitchStrength).NonOpaque();
+        Trapdoor = BuildingBlocks.Add(name + "_trapdoor", new TrapDoorBlock(Material.Wood, Species.Planks), hung);
+        ArcBlockSettings switches = MakeSettings(Species.Planks).Strength(SwitchStrength).NonOpaque();
         BuildingBlocks.Add(name + "_pressure_plate",
             new PressurePlateBlock(name, Material.Wood, PressurePlateBlockSensitivity.Everything), switches);
         BuildingBlocks.Add(name + "_button", new WoodButtonBlock(), switches);

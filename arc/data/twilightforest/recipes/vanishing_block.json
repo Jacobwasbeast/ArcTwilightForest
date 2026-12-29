@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#w#",
+    "w6w",
+    "#w#"
+  ],
+  "key": {
+    "#": {
+      "item": "twilightforest:encased_towerwood"
+    },
+    "6": {
+      "tag": "c:gems/carminite"
+    },
+    "w": {
+      "tag": "twilightforest:towerwood"
+    }
+  },
+  "result": {
+    "item": "twilightforest:vanishing_block",
+    "count": 8
+  }
+}

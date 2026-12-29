@@ -1,4 +1,5 @@
 using Arc.Api.Client.Particles;
+using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.MagicWood;
 
@@ -14,5 +15,6 @@ internal static class TwilightParticles
         factories.Register(TwilightCritters.RoamingSpark, sprites => new GlowProvider(sprites, true, false));
         factories.Register(CoreSparks.Log, sprites => new CoreProvider(sprites));
         factories.Register(CoreSparks.Sorted, sprites => new SortingProvider(sprites));
+        factories.Register(CloudPuffs.Puff, new CloudPuffProvider());
     }
 }

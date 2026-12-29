@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "twilightforest:fiery_block"
+    }
+  ],
+  "result": {
+    "item": "twilightforest:fiery_ingot",
+    "count": 9
+  }
+}
