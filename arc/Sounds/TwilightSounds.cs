@@ -50,6 +50,10 @@ internal static class TwilightSounds
     internal static SoundEvent DoorReappear { get; private set; }
     internal static SoundEvent DoorVanish { get; private set; }
     internal static SoundEvent BeanstalkGrow { get; private set; }
+    internal static SoundEvent FanWhoosh { get; private set; }
+    internal static SoundEvent LampBurn { get; private set; }
+    internal static SoundEvent PowderUse { get; private set; }
+    internal static SoundEvent QuestRamAmbient { get; private set; }
     internal static SoundEvent PortalWhoosh { get; private set; }
     internal static SoundEvent CharmKeep { get; private set; }
     internal static SoundEvent CharmLife { get; private set; }
@@ -116,6 +120,10 @@ internal static class TwilightSounds
         LoyalZombieHurt = Add("entity.twilightforest.loyal_zombie.hurt");
         LoyalZombieDeath = Add("entity.twilightforest.loyal_zombie.death");
         LoyalZombieStep = Add("entity.twilightforest.loyal_zombie.step");
+        FanWhoosh = Add("item.twilightforest.fan.whoosh");
+        LampBurn = Add("item.twilightforest.lamp.burn");
+        PowderUse = Add("item.twilightforest.transformation_powder.use");
+        QuestRamAmbient = Add("entity.twilightforest.quest_ram.ambient");
         PortalWhoosh = Add("block.twilightforest.portal.whoosh");
         Jar = new SoundType(1.0f, 1.0f, Add("block.twilightforest.jar.break"), Add("block.twilightforest.jar.step"),
             Add("block.twilightforest.jar.place"), Add("block.twilightforest.jar.hit"),

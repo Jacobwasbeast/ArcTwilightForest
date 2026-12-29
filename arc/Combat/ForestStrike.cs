@@ -24,10 +24,13 @@ internal sealed class ForestStrike : IndirectEntityDamageSource
         new("{0} was skewered by {1}", direct, attacker);
 
     internal static DamageSource Twilight(Entity direct, Entity attacker) =>
-        new ForestStrike("{0} was fried by {1}'s magic", direct, attacker).SetProjectile();
+        new ForestStrike("{0} was killed by {1} using magic", direct, attacker).SetProjectile();
 
     internal static DamageSource Drain(Entity attacker) =>
         new ForestStrike("{0}'s life was drained by {1}", attacker, attacker).BypassArmor();
+
+    internal static ForestStrike StaleSandwich(Entity attacker) =>
+        new("{0} was turned into a stale sandwich by {1}", attacker, attacker);
 
     public override ClientboundChatPacket GetDeathMessagePacket(LivingEntity victim)
     {

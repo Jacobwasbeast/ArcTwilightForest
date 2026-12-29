@@ -4,6 +4,7 @@ using Arc.Api.Particles;
 using Arc.Api.Recipes;
 using Arc.Api.Registries;
 using Arc.Api.Util;
+using ArcTwilightForest.Gear;
 using ArcTwilightForest.Materials;
 using ArcTwilightForest.Projectiles;
 using ConsolesForever.Blocks.Containers;
@@ -52,6 +53,8 @@ internal static class TwilightScepters
         DispenserBlock.DispenserRegistry.Add(twilight, new TwilightScepterDispensing());
         CraftingRecipeTypeRegistry.Register(new Identifier(TwilightForestMod.Id, "scepter_repair"),
             ScepterRepairRecipe.Read);
+        CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("essence_repair_recipe"),
+            json => new RefillRecipe(item => item is ScepterItem, ExanimateEssence, int.MaxValue, 1));
         Fortification.Register();
     }
 

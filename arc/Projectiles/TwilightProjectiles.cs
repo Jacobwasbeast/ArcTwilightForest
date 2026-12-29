@@ -1,8 +1,11 @@
 using Arc.Api.Enchanting;
 using Arc.Api.Entity;
 using Arc.Api.ObjectBuilder;
+using Arc.Api.Recipes;
 using Arc.Api.Registries;
 using Arc.Api.Util;
+using ArcTwilightForest.Gear;
+using ArcTwilightForest.Plants;
 using ConsolesForever.Blocks.Containers;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
@@ -17,6 +20,8 @@ internal static class TwilightProjectiles
     private const int LongRange = 150;
     private const int IceUpdates = 2;
     private const int WormUpdates = 3;
+
+    private const int BerryUses = 64;
 
     internal static EntityType<IceBomb> IceBombType { get; private set; }
     internal static EntityType<MoonwormShot> MoonwormType { get; private set; }
@@ -38,6 +43,9 @@ internal static class TwilightProjectiles
         MoonwormQueen = AddItem("moonworm_queen", new MoonwormQueenItem());
         DispenserBlock.DispenserRegistry.Add(iceBomb, new IceBombDispensing());
         DispenserBlock.DispenserRegistry.Add(MoonwormQueen, new MoonwormQueenDispensing());
+        CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("moonworm_queen_repair_recipe"),
+            json => new RefillRecipe(item => item == MoonwormQueen, TwilightPlants.Torchberries, BerryUses,
+                int.MaxValue));
         EnchantmentEvents.AllowEnchanting.Register((enchantment, stack, context) =>
             stack.GetItem() is ChainBlockItem && IsForDigging(enchantment) ? TriState.True : TriState.Default);
     }

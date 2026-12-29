@@ -2,6 +2,7 @@ using Arc.Api.Entity.Event;
 using Arc.Api.Event.Player;
 using Arc.Api.Loot;
 using Arc.Api.ObjectBuilder;
+using Arc.Api.Registries;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
 
@@ -37,6 +38,7 @@ internal static class TwilightGear
         AddGiant();
         AddPhantom();
         AddNaga();
+        Registry.Register(Registry.Items, TwilightForestMod.Id + ":stale_bread", new StaleBreadItem());
         ServerLivingEntityEvents.AfterDamage.Register(WornSets.Answer);
         PlayerBlockBreakEvents.Before.Register(MazeWear.Apply);
         PlayerBlockBreakEvents.Before.Register(GiantDig.Start);

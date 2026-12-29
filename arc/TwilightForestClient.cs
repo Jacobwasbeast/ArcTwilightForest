@@ -5,11 +5,13 @@ using ArcTwilightForest.Rendering.Armour;
 using ArcTwilightForest.Rendering.Aurora;
 using ArcTwilightForest.Rendering.Caskets;
 using ArcTwilightForest.Rendering.Charms;
+using ArcTwilightForest.Rendering.Cloth;
 using ArcTwilightForest.Rendering.Critters;
 using ArcTwilightForest.Rendering.Jars;
 using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
 using ArcTwilightForest.Rendering.Scepters;
+using ArcTwilightForest.Rendering.Trinkets;
 using ArcTwilightForest.Rendering.Weather;
 
 namespace ArcTwilightForest;
@@ -37,6 +39,8 @@ public sealed class TwilightForestClient : IClientModInitializer
         CharmOrbits.Register();
         ProjectileRendering.Register();
         ScepterRendering.Register();
+        FanGustView.Register();
+        ShroudTooltip.Register();
         TwilightParticles.Register();
         CloudWeatherRenderer.Register();
     }

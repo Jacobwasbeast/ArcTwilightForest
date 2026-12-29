@@ -1,0 +1,9 @@
+{
+  "type": "twilightforest:no_template_smithing",
+  "addition": {
+    "item": "twilightforest:emperors_cloth"
+  },
+  "base": {
+    "tag": "twilightforest:emperors_cloth_applicable"
+  }
+}

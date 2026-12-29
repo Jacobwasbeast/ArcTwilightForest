@@ -7,6 +7,7 @@ using ArcTwilightForest.Bushes;
 using ArcTwilightForest.Caskets;
 using ArcTwilightForest.Castle;
 using ArcTwilightForest.Charms;
+using ArcTwilightForest.Cloth;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.Enchanting;
@@ -36,6 +37,7 @@ using ArcTwilightForest.Terrain;
 using ArcTwilightForest.Thorns;
 using ArcTwilightForest.Tower;
 using ArcTwilightForest.Trees;
+using ArcTwilightForest.Trinkets;
 using ArcTwilightForest.Woods;
 
 namespace ArcTwilightForest;
@@ -79,6 +81,8 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightProjectiles.Register();
         TwilightBows.Register();
         TwilightScepters.Register();
+        TwilightTrinkets.Register();
+        TwilightCloth.Register();
         TwilightFood.Register();
         TwilightCharms.Register();
         TwilightCaskets.Register();
