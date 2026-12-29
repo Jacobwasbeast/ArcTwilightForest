@@ -11,6 +11,7 @@ using ArcTwilightForest.Rendering.Flasks;
 using ArcTwilightForest.Rendering.Jars;
 using ArcTwilightForest.Rendering.Particles;
 using ArcTwilightForest.Rendering.Projectiles;
+using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Prospecting;
 using ArcTwilightForest.Rendering.Scepters;
 using ArcTwilightForest.Rendering.Trinkets;
@@ -41,6 +42,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         CharmOrbits.Register();
         ProjectileRendering.Register();
         ScepterRendering.Register();
+        MagicPaintingRenderer.Register();
         FlaskRendering.Register();
         OreMeterView.Register();
         FanGustView.Register();
