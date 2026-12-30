@@ -16,6 +16,7 @@ internal static class BuildingBlocks
     {
         TwilightRegistry.AddBlock(name, block, settings);
         TwilightRegistry.AddItem(name, item, TwilightShelves.Blocks);
+        Item.MapBlockItem(block, TwilightRegistry.Id(name).ToString());
         return block;
     }
 
