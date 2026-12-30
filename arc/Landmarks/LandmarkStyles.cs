@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ArcTwilightForest.Landmarks.AuroraPalaces;
 using ArcTwilightForest.Landmarks.Courtyards;
 using ArcTwilightForest.Landmarks.DarkTowers;
+using ArcTwilightForest.Landmarks.FinalCastles;
 using ArcTwilightForest.Landmarks.GiantHouses;
 using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
@@ -37,6 +38,7 @@ internal static class LandmarkStyles
         Add(Landmark.YetiLair, new YetiLairStyle());
         Add(Landmark.AuroraPalace, new AuroraPalaceStyle());
         Add(Landmark.TrollCaves, new TrollCaveStyle(), new GiantHouseStyle());
+        Add(Landmark.FinalCastle, new FinalCastleStyle());
         ScatterRules.Register();
     }
 

@@ -24,6 +24,8 @@ internal sealed class LandmarkLayout
 
     internal void Clear() => _pieces.Clear();
 
+    internal void Trim(int count) => _pieces.RemoveRange(count, _pieces.Count - count);
+
     internal LandmarkPiece FindCollision(BoundingBox box, LandmarkPiece except = null)
     {
         foreach (LandmarkPiece piece in _pieces)
