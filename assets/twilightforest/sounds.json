@@ -9,7 +9,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.evoker.prepare_summon"
+        "name": "minecraft:entity.evoker.prepare_summon"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.boss_chest.appear"
@@ -18,7 +18,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.squish_small"
+        "name": "minecraft:entity.slime.squish_small"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.bug.squish"
@@ -27,7 +27,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.builder.create"
@@ -36,7 +36,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.builder.off"
@@ -45,7 +45,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.builder.on"
@@ -54,7 +54,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.item.pickup"
+        "name": "minecraft:entity.item.pickup"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.builder.replace"
@@ -81,7 +81,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.chest.locked"
+        "name": "minecraft:block.chest.locked"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.casket.locked"
@@ -102,7 +102,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie_villager.cure"
+        "name": "minecraft:entity.zombie_villager.cure"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.chiseled_bookshelf.convert"
@@ -118,7 +118,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.core.time"
@@ -127,7 +127,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.note_block.harp"
+        "name": "minecraft:block.note_block.harp"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.core.transformation"
@@ -136,7 +136,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.door.activate"
@@ -145,7 +145,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.fire.extinguish"
+        "name": "minecraft:block.fire.extinguish"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.door.reappear"
@@ -154,7 +154,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.fire.extinguish"
+        "name": "minecraft:block.fire.extinguish"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.door.vanish"
@@ -163,7 +163,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.item_frame.add_item"
+        "name": "minecraft:entity.item_frame.add_item"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.drying_rack.add_item"
@@ -172,7 +172,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.item_frame.add_item"
+        "name": "minecraft:entity.item_frame.add_item"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.drying_rack.remove_item"
@@ -181,7 +181,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.fire.extinguish"
+        "name": "minecraft:block.fire.extinguish"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.generic.annihilation"
@@ -190,7 +190,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.note_block.harp"
+        "name": "minecraft:block.note_block.harp"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.ghast_trap.ambient"
@@ -284,7 +284,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.jet.active"
@@ -293,7 +293,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.lava.pop"
+        "name": "minecraft:block.lava.pop"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.jet.pop"
@@ -302,7 +302,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.jet.start"
@@ -317,7 +317,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.portal.ambient"
+        "name": "minecraft:block.portal.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.portal.whoosh"
@@ -326,7 +326,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.portal.ambient"
+        "name": "minecraft:block.portal.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.reactor.ambient"
@@ -335,7 +335,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.dispenser.dispense"
+        "name": "minecraft:block.dispenser.dispense"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.reappearing_block.reappear"
@@ -344,7 +344,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.item.pickup"
+        "name": "minecraft:entity.item.pickup"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.reappearing_block.vanish"
@@ -359,7 +359,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.chest.locked"
+        "name": "minecraft:block.chest.locked"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.skull_chest.locked"
@@ -383,7 +383,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.smoker.start"
@@ -392,7 +392,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.sweet_berry_bush.pick_berries"
+        "name": "minecraft:item.sweet_berries.pick_from_bush"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.torchberry.harvest"
@@ -401,7 +401,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.infect"
+        "name": "minecraft:entity.zombie.infect"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.trophy_pedestal.activate"
@@ -410,7 +410,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.end_portal.spawn"
+        "name": "minecraft:block.end_portal.spawn"
       }
     ]
   },
@@ -418,7 +418,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.vanish.locked"
@@ -427,7 +427,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.comparator.click"
+        "name": "minecraft:block.comparator.click"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.vanish.unlock"
@@ -436,7 +436,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.item.pickup"
+        "name": "minecraft:entity.item.pickup"
       }
     ],
     "subtitle": "subtitles.twilightforest.block.vanish.vanish"
@@ -485,7 +485,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.arrow.shoot"
+        "name": "minecraft:entity.arrow.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.alpha_yeti.ice"
@@ -514,7 +514,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.ambient"
+        "name": "minecraft:entity.sheep.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.bighorn_sheep.ambient"
@@ -523,7 +523,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.death"
+        "name": "minecraft:entity.sheep.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.bighorn_sheep.death"
@@ -532,7 +532,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.hurt"
+        "name": "minecraft:entity.sheep.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.bighorn_sheep.hurt"
@@ -541,7 +541,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.step"
+        "name": "minecraft:entity.sheep.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -578,7 +578,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.pig.ambient"
+        "name": "minecraft:entity.pig.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.boar.ambient"
@@ -587,7 +587,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.pig.death"
+        "name": "minecraft:entity.pig.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.boar.death"
@@ -596,7 +596,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.pig.hurt"
+        "name": "minecraft:entity.pig.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.boar.hurt"
@@ -605,7 +605,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.pig.step"
+        "name": "minecraft:entity.pig.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -614,7 +614,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.ambient"
+        "name": "minecraft:entity.spider.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_broodling.ambient"
@@ -623,7 +623,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.death"
+        "name": "minecraft:entity.spider.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_broodling.death"
@@ -632,7 +632,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.hurt"
+        "name": "minecraft:entity.spider.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_broodling.hurt"
@@ -641,7 +641,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -650,7 +650,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.ambient"
+        "name": "minecraft:entity.ghast.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastguard.ambient"
@@ -659,7 +659,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.death"
+        "name": "minecraft:entity.ghast.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastguard.death"
@@ -668,7 +668,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.hurt"
+        "name": "minecraft:entity.ghast.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastguard.hurt"
@@ -677,7 +677,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastguard.shoot"
@@ -686,7 +686,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.warn"
+        "name": "minecraft:entity.ghast.warn"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastguard.shoot"
@@ -695,7 +695,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.ambient"
+        "name": "minecraft:entity.ghast.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastling.ambient"
@@ -704,7 +704,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.death"
+        "name": "minecraft:entity.ghast.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastling.death"
@@ -713,7 +713,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.hurt"
+        "name": "minecraft:entity.ghast.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastling.hurt"
@@ -722,7 +722,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastling.shoot"
@@ -731,7 +731,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.warn"
+        "name": "minecraft:entity.ghast.warn"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_ghastling.shoot"
@@ -740,7 +740,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.attack"
+        "name": "minecraft:entity.iron_golem.attack"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_golem.attack"
@@ -749,7 +749,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.death"
+        "name": "minecraft:entity.iron_golem.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_golem.death"
@@ -758,7 +758,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.hurt"
+        "name": "minecraft:entity.iron_golem.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.carminite_golem.hurt"
@@ -767,7 +767,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.step"
+        "name": "minecraft:entity.iron_golem.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -809,11 +809,11 @@
   },
   "entity.twilightforest.deer.eat": {
     "sounds": [
-      "entity/horse/eat1",
-      "entity/horse/eat2",
-      "entity/horse/eat3",
-      "entity/horse/eat4",
-      "entity/horse/eat5"
+      "minecraft:entity/horse/eat1",
+      "minecraft:entity/horse/eat2",
+      "minecraft:entity/horse/eat3",
+      "minecraft:entity/horse/eat4",
+      "minecraft:entity/horse/eat5"
     ],
     "subtitle": "subtitles.twilightforest.entity.deer.eat"
   },
@@ -828,7 +828,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.rabbit.ambient"
+        "name": "minecraft:entity.rabbit.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.dwarf_rabbit.ambient"
@@ -837,7 +837,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.rabbit.death"
+        "name": "minecraft:entity.rabbit.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.dwarf_rabbit.death"
@@ -846,7 +846,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.rabbit.hurt"
+        "name": "minecraft:entity.rabbit.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.dwarf_rabbit.hurt"
@@ -878,7 +878,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.fire_beetle.shoot"
@@ -887,7 +887,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -902,7 +902,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.attack_iron_door",
+        "name": "minecraft:entity.zombie.attack_iron_door",
         "volume": 0.5
       }
     ],
@@ -980,7 +980,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.ambient"
+        "name": "minecraft:entity.spider.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.hedge_spider.ambient"
@@ -989,7 +989,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.death"
+        "name": "minecraft:entity.spider.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.hedge_spider.death"
@@ -998,7 +998,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.hurt"
+        "name": "minecraft:entity.spider.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.hedge_spider.hurt"
@@ -1007,7 +1007,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1059,7 +1059,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.wolf.death"
+        "name": "minecraft:entity.wolf.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.hostile_wolf.death"
@@ -1111,7 +1111,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.hydra.shoot"
@@ -1120,7 +1120,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.hydra.shoot_fire"
@@ -1156,7 +1156,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.snowball.throw"
+        "name": "minecraft:entity.snowball.throw"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ice.shoot"
@@ -1165,7 +1165,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.ambient"
+        "name": "minecraft:entity.spider.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.king_spider.ambient"
@@ -1174,7 +1174,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.death"
+        "name": "minecraft:entity.spider.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.king_spider.death"
@@ -1183,7 +1183,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.hurt"
+        "name": "minecraft:entity.spider.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.king_spider.hurt"
@@ -1192,7 +1192,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1210,7 +1210,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.arrow.shoot"
+        "name": "minecraft:entity.arrow.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.knight_phantom.axe"
@@ -1237,7 +1237,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.arrow.shoot"
+        "name": "minecraft:entity.arrow.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.knight_phantom.pickaxe"
@@ -1273,7 +1273,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.generic.eat"
+        "name": "minecraft:entity.generic.eat"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.kobold.munch"
@@ -1282,7 +1282,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.blaze.ambient"
+        "name": "minecraft:entity.blaze.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.lich.ambient"
@@ -1291,7 +1291,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.blaze.death"
+        "name": "minecraft:entity.blaze.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.lich.death"
@@ -1300,7 +1300,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.blaze.hurt"
+        "name": "minecraft:entity.blaze.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.lich.hurt"
@@ -1325,7 +1325,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.chorus_fruit.teleport"
+        "name": "minecraft:item.chorus_fruit.teleport"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.lich.teleport"
@@ -1334,7 +1334,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.fire.extinguish"
+        "name": "minecraft:block.fire.extinguish"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.lich_clone.hurt"
@@ -1343,7 +1343,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.ambient"
+        "name": "minecraft:entity.zombie.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.loyal_zombie.ambient"
@@ -1352,7 +1352,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.death"
+        "name": "minecraft:entity.zombie.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.loyal_zombie.death"
@@ -1361,7 +1361,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.hurt"
+        "name": "minecraft:entity.zombie.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.loyal_zombie.hurt"
@@ -1370,7 +1370,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.step"
+        "name": "minecraft:entity.zombie.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1379,7 +1379,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.death"
+        "name": "minecraft:entity.slime.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.maze_slime.death"
@@ -1388,7 +1388,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.hurt"
+        "name": "minecraft:entity.slime.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.maze_slime.hurt"
@@ -1397,7 +1397,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.squish"
+        "name": "minecraft:entity.slime.squish"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.maze_slime.squish"
@@ -1406,7 +1406,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.death_small"
+        "name": "minecraft:entity.slime.death_small"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.maze_slime.death"
@@ -1415,7 +1415,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.hurt_small"
+        "name": "minecraft:entity.slime.hurt_small"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.maze_slime.hurt"
@@ -1424,7 +1424,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.squish_small"
+        "name": "minecraft:entity.slime.squish_small"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.maze_slime.squish"
@@ -1433,7 +1433,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.ambient"
+        "name": "minecraft:entity.zombie.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minion.ambient"
@@ -1442,7 +1442,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.death"
+        "name": "minecraft:entity.zombie.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minion.death"
@@ -1451,7 +1451,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.hurt"
+        "name": "minecraft:entity.zombie.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minion.hurt"
@@ -1460,7 +1460,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.step"
+        "name": "minecraft:entity.zombie.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1475,7 +1475,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.ambient"
+        "name": "minecraft:entity.cow.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minoshroom.ambient"
@@ -1484,7 +1484,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.attack"
+        "name": "minecraft:entity.iron_golem.attack"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minoshroom.attack"
@@ -1493,7 +1493,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.death"
+        "name": "minecraft:entity.cow.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minoshroom.death"
@@ -1502,7 +1502,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.hurt"
+        "name": "minecraft:entity.cow.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minoshroom.hurt"
@@ -1511,7 +1511,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.lightning_bolt.impact"
+        "name": "minecraft:entity.lightning_bolt.impact"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minoshroom.slam"
@@ -1520,7 +1520,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.step"
+        "name": "minecraft:entity.cow.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1529,7 +1529,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.ambient"
+        "name": "minecraft:entity.cow.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minotaur.ambient"
@@ -1538,7 +1538,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.attack"
+        "name": "minecraft:entity.iron_golem.attack"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minotaur.attack"
@@ -1547,7 +1547,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.death"
+        "name": "minecraft:entity.cow.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minotaur.death"
@@ -1556,7 +1556,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.hurt"
+        "name": "minecraft:entity.cow.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.minotaur.hurt"
@@ -1565,7 +1565,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.cow.step"
+        "name": "minecraft:entity.cow.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1582,7 +1582,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.wolf.death"
+        "name": "minecraft:entity.wolf.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.mist_wolf.death"
@@ -1820,7 +1820,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1829,7 +1829,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.ambient"
+        "name": "minecraft:entity.sheep.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.quest_ram.ambient"
@@ -1838,7 +1838,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.death"
+        "name": "minecraft:entity.sheep.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.quest_ram.death"
@@ -1847,7 +1847,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.hurt"
+        "name": "minecraft:entity.sheep.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.quest_ram.hurt"
@@ -1856,7 +1856,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.sheep.step"
+        "name": "minecraft:entity.sheep.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1907,7 +1907,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.stray.ambient"
+        "name": "minecraft:entity.stray.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.skeleton_druid.ambient"
@@ -1916,7 +1916,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.stray.death"
+        "name": "minecraft:entity.stray.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.skeleton_druid.death"
@@ -1925,7 +1925,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.stray.hurt"
+        "name": "minecraft:entity.stray.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.skeleton_druid.hurt"
@@ -1934,7 +1934,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.skeleton_druid.shoot"
@@ -1943,7 +1943,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.skeleton.step"
+        "name": "minecraft:entity.skeleton.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -1975,7 +1975,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.squish_small"
+        "name": "minecraft:entity.slime.squish_small"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.slime_beetle.squish"
@@ -1984,7 +1984,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -2021,7 +2021,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.attack"
+        "name": "minecraft:entity.iron_golem.attack"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.snow_queen.attack"
@@ -2030,7 +2030,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.item.break"
+        "name": "minecraft:entity.item.break"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.snow_queen.break"
@@ -2075,7 +2075,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.ambient"
+        "name": "minecraft:entity.spider.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.swarm_spider.ambient"
@@ -2084,7 +2084,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.death"
+        "name": "minecraft:entity.spider.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.swarm_spider.death"
@@ -2093,7 +2093,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.hurt"
+        "name": "minecraft:entity.spider.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.swarm_spider.hurt"
@@ -2102,7 +2102,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.spider.step"
+        "name": "minecraft:entity.spider.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -2111,7 +2111,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.glass.break"
+        "name": "minecraft:block.glass.break"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.tear.break"
@@ -2142,7 +2142,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.bat.takeoff"
+        "name": "minecraft:entity.bat.takeoff"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.tiny_bird.takeoff"
@@ -2151,7 +2151,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.silverfish.ambient"
+        "name": "minecraft:entity.silverfish.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.towerwood_borer.ambient"
@@ -2160,7 +2160,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.silverfish.death"
+        "name": "minecraft:entity.silverfish.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.towerwood_borer.death"
@@ -2169,7 +2169,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.silverfish.hurt"
+        "name": "minecraft:entity.silverfish.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.towerwood_borer.hurt"
@@ -2178,7 +2178,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.silverfish.step"
+        "name": "minecraft:entity.silverfish.step"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -2220,7 +2220,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.ambient"
+        "name": "minecraft:entity.ghast.ambient"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ur_ghast.ambient"
@@ -2229,7 +2229,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.death"
+        "name": "minecraft:entity.ghast.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ur_ghast.death"
@@ -2238,7 +2238,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.hurt"
+        "name": "minecraft:entity.ghast.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ur_ghast.hurt"
@@ -2247,7 +2247,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ur_ghast.shoot"
@@ -2256,7 +2256,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.hurt"
+        "name": "minecraft:entity.ghast.hurt"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ur_ghast.tantrum"
@@ -2265,7 +2265,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.warn"
+        "name": "minecraft:entity.ghast.warn"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.ur_ghast.shoot"
@@ -2282,7 +2282,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.wolf.death"
+        "name": "minecraft:entity.wolf.death"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.winter_wolf.death"
@@ -2298,7 +2298,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.entity.winter_wolf.shoot"
@@ -2374,7 +2374,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.fire.extinguish"
+        "name": "minecraft:block.fire.extinguish"
       }
     ],
     "subtitle": "subtitles.twilightforest.environment.acid_rain"
@@ -2383,7 +2383,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.anvil.land"
+        "name": "minecraft:block.anvil.land"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.block_and_chain.collide"
@@ -2392,7 +2392,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.arrow.shoot"
+        "name": "minecraft:entity.arrow.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.block_and_chain.fire"
@@ -2401,7 +2401,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.iron_golem.attack"
+        "name": "minecraft:entity.iron_golem.attack"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.block_and_chain.hit"
@@ -2410,7 +2410,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie_villager.converted"
+        "name": "minecraft:entity.zombie_villager.converted"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.charm.keep"
@@ -2419,14 +2419,14 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.totem.use"
+        "name": "minecraft:item.totem.use"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.charm.life"
   },
   "item.twilightforest.fan.whoosh": {
     "sounds": [
-      "random/breath"
+      "minecraft:random/breath"
     ],
     "subtitle": "subtitles.twilightforest.item.fan.whoosh"
   },
@@ -2434,7 +2434,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.glass.break"
+        "name": "minecraft:block.glass.break"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.flask.break"
@@ -2443,7 +2443,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.glass.break"
+        "name": "minecraft:block.glass.break"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.flask.crack"
@@ -2452,7 +2452,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.brewing_stand.brew"
+        "name": "minecraft:block.brewing_stand.brew"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.flask.fill"
@@ -2461,7 +2461,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "block.glass.break"
+        "name": "minecraft:block.glass.break"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.glass_sword.break"
@@ -2470,7 +2470,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.arrow.shoot"
+        "name": "minecraft:entity.arrow.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.ice_bomb.fired"
@@ -2479,7 +2479,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.armor.equip_netherite"
+        "name": "minecraft:item.armor.equip_netherite"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.knightmetal_armor.equip"
@@ -2488,7 +2488,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.attack_iron_door"
+        "name": "minecraft:entity.zombie.attack_iron_door"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.knightmetal_shield.shatter"
@@ -2497,7 +2497,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.ghast.shoot"
+        "name": "minecraft:entity.ghast.shoot"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.lamp.burn"
@@ -2514,7 +2514,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.chorus_fruit.teleport"
+        "name": "minecraft:item.chorus_fruit.teleport"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.magnet.grab"
@@ -2523,24 +2523,24 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.slime.squish_small"
+        "name": "minecraft:entity.slime.squish_small"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.moonworm.squish"
   },
   "item.twilightforest.ore_meter.clear": {
     "sounds": [
-      "block/crafter/craft"
+      "minecraft:random/click"
     ],
     "subtitle": "subtitles.twilightforest.item.ore_meter.clear"
   },
   "item.twilightforest.ore_meter.crackle": {
     "sounds": [
-      "ambient/nether/basalt_deltas/click1",
-      "ambient/nether/basalt_deltas/click2",
-      "ambient/nether/basalt_deltas/click3",
-      "ambient/nether/basalt_deltas/click4",
-      "ambient/nether/basalt_deltas/click5"
+      "minecraft:ambient/nether/basalt_deltas/click1",
+      "minecraft:ambient/nether/basalt_deltas/click2",
+      "minecraft:ambient/nether/basalt_deltas/click3",
+      "minecraft:ambient/nether/basalt_deltas/click4",
+      "minecraft:ambient/nether/basalt_deltas/click5"
     ],
     "subtitle": "subtitles.twilightforest.item.ore_meter.crackle"
   },
@@ -2548,7 +2548,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.lodestone_compass.lock"
+        "name": "minecraft:item.lodestone_compass.lock"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.ore_meter.target_block"
@@ -2557,7 +2557,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie.break_wooden_door"
+        "name": "minecraft:entity.zombie.break_wooden_door"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.shield.shatter"
@@ -2566,20 +2566,20 @@
     "sounds": [
       {
         "type": "event",
-        "name": "entity.zombie_villager.cure"
+        "name": "minecraft:entity.zombie_villager.cure"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.transformation_powder.use"
   },
   "item.twilightforest.travellers_gear.cycle_maps": {
     "sounds": [
-      "item/book/open_flip1"
+      "minecraft:item/book/open_flip1"
     ],
     "subtitle": "subtitles.twilightforest.item.travellers_gear.cycle_maps"
   },
   "item.twilightforest.travellers_gear.cycle_maps_empty": {
     "sounds": [
-      "item/book/open_flip2"
+      "minecraft:item/book/open_flip2"
     ],
     "subtitle": "subtitles.twilightforest.item.travellers_gear.cycle_maps_empty"
   },
@@ -2611,7 +2611,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.armor.equip_leather"
+        "name": "minecraft:item.armor.equip_leather"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.travellers_gear.swap_hotbar"
@@ -2620,7 +2620,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.spyglass.use"
+        "name": "minecraft:block.wooden_button.click_on"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.travellers_goggles.zoom_in"
@@ -2629,7 +2629,7 @@
     "sounds": [
       {
         "type": "event",
-        "name": "item.spyglass.stop_using"
+        "name": "minecraft:block.wooden_button.click_off"
       }
     ],
     "subtitle": "subtitles.twilightforest.item.travellers_goggles.zoom_out"
