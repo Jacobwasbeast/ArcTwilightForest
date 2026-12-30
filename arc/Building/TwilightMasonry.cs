@@ -21,6 +21,7 @@ internal static class TwilightMasonry
     private const float DeadrockResistance = 6000000.0f;
     private const float TowerwoodHardness = 40.0f;
     private const float AuroraHardness = 2.0f;
+    private const float StalkCompost = 0.65f;
     private const float StalkResistance = 3.0f;
     private const float AuroraBlockHardness = 10.0f;
     private const float TrollsteinnHardness = 2.0f;
@@ -181,6 +182,7 @@ internal static class TwilightMasonry
     {
         HugeStalk = BuildingBlocks.AddPillar("huge_stalk", ArcBlockSettings.Of(Material.Wood, MaterialColor.Plant)
             .Strength(StoneHardness, StalkResistance).Sounds(SoundType.Stem).BreakByTool(ArcToolTags.Axes));
+        CompostingChanceRegistry.Instance.Add(HugeStalk, StalkCompost);
         ArcBlockSettings cinder = ArcBlockSettings.Of(Material.Wood, MaterialColor.ColorGrey)
             .Strength(CinderHardness).BreakByTool(ArcToolTags.Axes);
         BuildingBlocks.AddPillar("cinder_log", cinder);

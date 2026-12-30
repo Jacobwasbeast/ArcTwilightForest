@@ -1,3 +1,4 @@
+using Arc.Api.Content;
 using Arc.Api.ObjectBuilder;
 using ConsolesForever.Entities.Effects;
 using ConsolesForever.Items;
@@ -6,6 +7,7 @@ namespace ArcTwilightForest.Food;
 
 internal static class TwilightFood
 {
+    private const float WaferCompost = 0.65f;
     private const float PlainSaturation = 0.6f;
     private const float MeatSaturation = 1.18f;
     private const int BoostTicks = 600;
@@ -28,7 +30,7 @@ internal static class TwilightFood
         Add("gelatinous_slime_drop", new MealItem(1, 0.2f, new MealEffect(MobEffects.MovementSpeed, BoostTicks)));
         Add("gelatinous_maze_slime_drop",
             new MealItem(2, 0.3f, new MealEffect(MobEffects.DamageResistance, BoostTicks)));
-        Add("maze_wafer", new MealItem(4, PlainSaturation));
+        CompostingChanceRegistry.Instance.Add(Add("maze_wafer", new MealItem(4, PlainSaturation)), WaferCompost);
         DeerCracker = Add("shika_senbei", new MealItem(4, 1.0f));
         AddFeasts();
     }

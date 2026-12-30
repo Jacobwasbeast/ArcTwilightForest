@@ -14,6 +14,7 @@ internal static class TwilightTrees
     private const float LeafHardness = 0.2f;
     private const float DarkHardness = 2.0f;
     private const float DarkResistance = 10.0f;
+    private const float StalkLeafCompost = 0.5f;
     private const float CommonCompost = 0.3f;
     private const float RareCompost = 0.5f;
     private const int LeafIgnition = 30;
@@ -39,10 +40,11 @@ internal static class TwilightTrees
         RegisterSaplings();
     }
 
-    internal static TwilightLeafBlock AddLeaves(string name, TwilightLeafBlock block)
+    internal static TwilightLeafBlock AddLeaves(string name, TwilightLeafBlock block,
+        float compost = CommonCompost)
     {
         BuildingBlocks.Add(name, block, MakeLeafSettings().Strength(LeafHardness));
-        CompostingChanceRegistry.Instance.Add(block, CommonCompost);
+        CompostingChanceRegistry.Instance.Add(block, compost);
         FlammableBlockRegistry.GetDefaultInstance().Add(block, LeafIgnition, LeafBurning);
         return block;
     }
@@ -67,7 +69,7 @@ internal static class TwilightTrees
         MiningLeaves = AddLeaves("mining_leaves", new TwilightLeafBlock());
         SortingLeaves = AddLeaves("sorting_leaves", new TwilightLeafBlock());
         BeanstalkLeaves = AddLeaves("beanstalk_leaves",
-            new TwilightLeafBlock(block => block == TwilightMasonry.HugeStalk));
+            new TwilightLeafBlock(block => block == TwilightMasonry.HugeStalk), StalkLeafCompost);
     }
 
     private static void RegisterSaplings()

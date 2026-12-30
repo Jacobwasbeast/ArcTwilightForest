@@ -61,8 +61,9 @@ internal static class TwilightPlants
         });
         RegisterTrollRoots();
         RegisterWaterPlants();
-        BuildingBlocks.Add("hedge", new HedgeBlock(), ArcBlockSettings.Of(Material.Cactus)
+        Block hedge = BuildingBlocks.Add("hedge", new HedgeBlock(), ArcBlockSettings.Of(Material.Cactus)
             .Strength(HedgeHardness, HedgeResistance).Sounds(SoundType.Grass));
+        CompostingChanceRegistry.Instance.Add(hedge, CommonCompost);
         Block soil = BuildingBlocks.Add("uberous_soil", new UberousSoilBlock(), ArcBlockSettings.Of(Material.Dirt)
             .Strength(SoilHardness).Sounds(SoundType.Gravel).BreakByTool(ArcToolTags.Shovels));
         CompostingChanceRegistry.Instance.Add(soil, LushCompost);
