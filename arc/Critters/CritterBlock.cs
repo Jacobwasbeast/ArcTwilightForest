@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Jars;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
@@ -122,7 +123,17 @@ public sealed class CritterBlock : Block, IEntityBlock
         context.Tool = ItemInstance.Empty;
         foreach (ItemInstance drop in LootTables.ByName(SquishedTable).GetRandomItems(level.Random, context))
             PopResource(level, pos, drop);
+        if (this == TwilightCritters.Cicada)
+            WanderFeats.CicadaSquished.Give(FindThrower(entity));
     }
+
+    private static Player FindThrower(Entity missile) => missile switch
+    {
+        ThrowableProjectile thrown => thrown.GetOwner() as Player,
+        AbstractRotatedItemProjectile arrow => arrow.Owner as Player,
+        Fireball fireball => fireball.Owner as Player,
+        _ => null
+    };
 
     public override BlockState GetBlockState(int data)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using ArcTwilightForest.Landmarks.Scatter;
@@ -60,6 +61,25 @@ internal sealed class LandmarkAtlas
         }
 
         return false;
+    }
+
+    internal bool IsInside(Landmark kind, BlockPos pos) =>
+        FindPlan(pos) is { } plan && Array.IndexOf(LandmarkStyles.Get(kind), plan.Style) >= 0;
+
+    internal LandmarkPlan FindPlan(BlockPos pos)
+    {
+        lock (_lock)
+        {
+            _near.Clear();
+            _sources[0].AddNear(pos.X >> 4, pos.Z >> 4, _near);
+            foreach (LandmarkSite site in _near)
+            {
+                if (site.FindPlan(_seed, _ground) is { } plan && plan.Contains(pos))
+                    return plan;
+            }
+        }
+
+        return null;
     }
 
     internal bool HasLandmark(int chunkX, int chunkZ)

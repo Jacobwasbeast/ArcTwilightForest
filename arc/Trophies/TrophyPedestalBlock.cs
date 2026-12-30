@@ -1,5 +1,6 @@
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Castle;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Geometry;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
@@ -14,6 +15,7 @@ namespace ArcTwilightForest.Trophies;
 public sealed class TrophyPedestalBlock : BoxedBlock
 {
     private const int ShieldReach = 5;
+    private const double WitnessReach = 16.0;
     private const float Volume = 4.0f;
     private const float Pitch = 0.1f;
 
@@ -46,6 +48,7 @@ public sealed class TrophyPedestalBlock : BoxedBlock
             !TrophyTags.WakesPedestals.Contains(level.GetBlock(pos.Above())))
             return;
         level.SetBlockAndUpdate(pos, state.SetValue(Active, true));
+        ProgressFeats.TrophyPlaced.GiveNear(level, pos, WitnessReach);
         BreakShields(level, pos);
         level.PlaySound(null, pos, _awakening, SoundSource.Blocks, Volume, Pitch, TwilightSounds.Range);
     }

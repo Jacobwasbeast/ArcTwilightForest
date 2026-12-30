@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Arc.Api.ScreenHandler;
+using ArcTwilightForest.Feats;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
@@ -169,7 +170,10 @@ public sealed class UncraftingMenu : AbstractContainerMenu, ITypedScreenHandler
                 _grid.SetItem((uint)slot, part.Copy());
         }
 
-        Unpack(player, _input.GetItem(0));
+        ItemInstance input = _input.GetItem(0);
+        if (!player.Level.IsClientSide && input.GetItem() == Item.ByBlock(TwilightUncrafting.Table))
+            GearFeats.TableUncrafted.Give(player);
+        Unpack(player, input);
         _input.RemoveItem(0, _parts.InputCount);
         Settle();
     }

@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Sounds;
 using ArcTwilightForest.Tower;
 using ConsolesForever.Blocks;
@@ -13,6 +14,7 @@ namespace ArcTwilightForest.GhastTrap;
 public sealed class GhastTrapBlock : Block, IEntityBlock
 {
     private const int Glow = 15;
+    private const double WitnessReach = 6.0;
     private const double Face = 0.5625;
     private const float StartVolume = 0.3f;
     private const float StartPitch = 0.6f;
@@ -42,6 +44,7 @@ public sealed class GhastTrapBlock : Block, IEntityBlock
         if (level.IsClientSide || state.GetValue(VanishingBlock.Active) || !level.HasNeighborSignal(pos) ||
             level.GetBlockEntity(pos) is not GhastTrapBlockEntity { IsCharged: true })
             return;
+        ProgressFeats.TrapSprung.GiveNear(level, pos, WitnessReach);
         level.SetBlockAndUpdate(pos, state.SetValue(VanishingBlock.Active, true));
         level.PlaySound(null, pos, TwilightSounds.JetStart, SoundSource.Blocks, StartVolume, StartPitch,
             TwilightSounds.Range);

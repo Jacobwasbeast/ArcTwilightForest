@@ -1,4 +1,6 @@
+using Arc.Api.Achievements;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Feats;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -63,7 +65,12 @@ public sealed class ExperimentBlock : BoxedBlock
                    && Improve(level, pos, state.SetValue(Bites, state.GetValue(Bites) - 1), player, held);
         if (held.GetItem() == ConsolesForever.Items.Items.Redstone && !state.GetValue(Regrows)
                                                                     && state.GetValue(Bites) == 0)
+        {
+            if (!level.IsClientSide)
+                GearFeats.EndlessExperiment.Give(player);
             return Improve(level, pos, state.SetValue(Regrows, true), player, held);
+        }
+
         return Eat(level, pos, state, player);
     }
 
@@ -144,6 +151,8 @@ public sealed class ExperimentBlock : BoxedBlock
         if (level.IsClientSide)
             return true;
         player.FoodData.Eat(Nutrition, Saturation);
+        ArcAchievements.Award(player, GearFeats.SlicesEaten);
+        ItemClues.Eaten.Note(player, TwilightExperiments.Slice);
         level.PlaySound(null, pos, SoundEvents.GenericEat, SoundSource.Players, ReturnVolume,
             level.Random.NextFloat() * 0.1f + 0.9f, 16.0f);
         Shrink(level, pos, state);

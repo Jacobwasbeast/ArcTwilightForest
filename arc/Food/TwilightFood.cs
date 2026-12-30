@@ -13,6 +13,7 @@ internal static class TwilightFood
     private const int FireproofTicks = 3600;
     private const int StrengthTicks = 2400;
 
+    internal static Item HydraChop { get; private set; }
     internal static Item DeerCracker { get; private set; }
 
     internal static void Register()
@@ -56,11 +57,11 @@ internal static class TwilightFood
             Dish = Items.Bowl, Rarity = Rarity.Uncommon, CanAlwaysEat = true, CountsAsMeat = true
         };
         Add("meef_stroganoff", new ArcItemSettings().MaxCount(1).Fireproof().Apply(stroganoff));
-        var chop = new MealItem(18, 2.0f, new MealEffect(MobEffects.Regeneration, HydraTicks))
+        HydraChop = new MealItem(18, 2.0f, new MealEffect(MobEffects.Regeneration, HydraTicks))
         {
             Rarity = Rarity.Uncommon, CountsAsMeat = true
         };
-        Add("hydra_chop", new ArcItemSettings().Fireproof().Apply(chop));
+        Add("hydra_chop", new ArcItemSettings().Fireproof().Apply(HydraChop));
     }
 
     private static void AddBowl(string name) =>

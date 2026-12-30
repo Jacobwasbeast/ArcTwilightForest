@@ -1,4 +1,5 @@
 using System.Numerics;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Mobs.Goals;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Core;
@@ -11,13 +12,14 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
 using ConsolesForever.Server.Levels;
-using GameEntityType = ConsolesForever.Entities.EntityType;
 using DamageSource = ConsolesForever.Entities.Damage.DamageSource;
+using GameEntityType = ConsolesForever.Entities.EntityType;
 
 namespace ArcTwilightForest.Mobs.Animals;
 
 public sealed class QuestRam : ForestAnimal, IHomebound
 {
+    private const double WitnessReach = 16.0;
     private const string ColourTag = "ColorFlags";
     private const string RewardedTag = "Rewarded";
     private const int Territory = 13;
@@ -117,6 +119,7 @@ public sealed class QuestRam : ForestAnimal, IHomebound
             {
                 MobDrops.Spill(this, RamQuest.Reward, DamageSource.Generic, 1.0f);
                 IsRewarded = true;
+                WanderFeats.RamHelped.GiveNear(Level, new BlockPos(this), WitnessReach);
                 LandmarkConquests.Conquer(Level, _home, Landmark.QuestGrove);
             }
         }

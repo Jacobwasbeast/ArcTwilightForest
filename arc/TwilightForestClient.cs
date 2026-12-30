@@ -1,5 +1,6 @@
 using Arc;
 using Arc.Api.Client.Screen;
+using Arc.Api.Resource;
 using ArcTwilightForest.Notices;
 using ArcTwilightForest.Rendering;
 using ArcTwilightForest.Rendering.Armour;
@@ -50,6 +51,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         PulledItems.Register();
         ZoomedIcons.Register();
         ClientNotices.Register();
+        ResourceManagerHelper.Get(ResourceType.ClientResources).RegisterReloadListener(new FeatTexts());
         CritterRendering.Register();
         JarRendering.Register();
         CandleRendering.Register();

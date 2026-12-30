@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Arc.Api.Tags;
 using Arc.Api.Util;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Notices;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
@@ -81,6 +82,7 @@ internal static class PortalLighter
         foreach (BlockPos pos in pool)
             level.SetBlock(pos, portal, Block.UpdateClients, false);
         PortalSites.Get(level).Add(start);
+        ProgressFeats.PortalLit.Give(player);
     }
 
     private static void Strike(ServerLevel level, BlockPos pos)

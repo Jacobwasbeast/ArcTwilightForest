@@ -60,6 +60,8 @@ public sealed class FlaskItem : Item
         if (level.IsClientSide || FlaskContents.GetDoses(itemInstance) == 0)
             return itemInstance;
         Drink(itemInstance, entity);
+        if (entity is Player drinker)
+            FlaskStreak.Count(drinker, PotionUtils.GetPotion(itemInstance));
         if (entity is Player { Abilities.Instabuild: true })
             return itemInstance;
         ItemInstance used = itemInstance.Split(1);

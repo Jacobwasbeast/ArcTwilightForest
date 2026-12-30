@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ArcTwilightForest.Combat;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Mobs.Goals.Flight;
 using ConsolesForever.Blocks;
 using ConsolesForever.Core;
@@ -20,6 +21,7 @@ public sealed class KnightPhantom : ForestBoss
 {
     internal const float Width = 1.25f;
     internal const float Height = 2.5f;
+    private const double WitnessReach = 32.0;
     private const float ChargingWidth = 1.75f;
     private const float ChargingHeight = 4.0f;
     private const string CountTag = "TotalKnownKnights";
@@ -321,6 +323,7 @@ public sealed class KnightPhantom : ForestBoss
 
         AddSpoils(s_defeatLoot, source, killer);
         base.Finish(source, killer);
+        ProgressFeats.KnightsSettled.GiveNear(Level, ChestSpot, WitnessReach);
         EntityData.Set(s_isOver, true, true);
         foreach (KnightPhantom knight in FindKnights())
         {

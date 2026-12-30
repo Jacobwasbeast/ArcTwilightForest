@@ -16,6 +16,7 @@ using ArcTwilightForest.Combat;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.Enchanting;
 using ArcTwilightForest.Experiments;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Fields;
 using ArcTwilightForest.Flasks;
 using ArcTwilightForest.Food;
@@ -148,5 +149,6 @@ public sealed class TwilightForestMod : IModInitializer
         LandmarkStyles.Register();
         FixedEnchantments.Register();
         TwilightPortals.Register();
+        ForestFeats.Register();
     }
 }

@@ -38,6 +38,9 @@ internal sealed class Upgrade
         stack.Tag.Put(StoreTag, store);
     }
 
+    internal static bool HasAny(ItemInstance stack) =>
+        stack.HasTag() && stack.Tag.Contains(StoreTag, Tag.TagCompound);
+
     internal static void RemoveAll(ItemInstance stack)
     {
         if (!stack.HasTag())

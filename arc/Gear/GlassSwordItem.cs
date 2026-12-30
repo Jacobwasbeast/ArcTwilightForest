@@ -1,13 +1,14 @@
-using ArcTwilightForest.Combat;
-using ArcTwilightForest.Sounds;
 using System.Collections.Generic;
+using ArcTwilightForest.Combat;
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Notices;
-using ConsolesForever.Nbt;
-using ConsolesForever.Util.Text;
+using ArcTwilightForest.Sounds;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Enchantments;
+using ConsolesForever.Nbt;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Gear;
 
@@ -48,6 +49,7 @@ public sealed class GlassSwordItem : ForestSwordItem
             return true;
         attacker.Level.PlaySound(null, attacker.X, attacker.Y, attacker.Z, TwilightSounds.GlassSwordBreak,
             attacker.GetSoundSource(), 1.0f, BreakPitch, TwilightSounds.Range);
+        GearFeats.SwordShattered.Give(attacker as Player);
         attacker.BreakItem(itemInstance);
         itemInstance.Shrink(1);
         return true;

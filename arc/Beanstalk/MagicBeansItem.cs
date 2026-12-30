@@ -1,3 +1,4 @@
+using ArcTwilightForest.Feats;
 using ArcTwilightForest.Soil;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Core;
@@ -26,6 +27,7 @@ public sealed class MagicBeansItem : Item
             return InteractionResult.Success;
         player.GetItemInHand(hand).Shrink(1);
         level.SetBlockAndUpdate(above, TwilightBeanstalk.Sprout.DefaultBlockState);
+        ProgressFeats.BeansPlanted.Give(player);
         level.PlaySound(null, pos, TwilightSounds.BeanstalkGrow, SoundSource.Blocks, Volume, 1.0f,
             TwilightSounds.Range * Volume);
         return InteractionResult.Success;

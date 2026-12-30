@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ArcTwilightForest.Geometry;
 using ArcTwilightForest.Mobs.Monsters;
 using ArcTwilightForest.Terrain;
@@ -27,6 +28,7 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     private static EntityDataAccessor<CompoundTag> s_home;
 
     private readonly BossSpoils _spoils = new();
+    private readonly HashSet<string> _fighters = new();
     private readonly ServerBossEvent _bar;
     private HomeArea _home;
 
@@ -37,6 +39,8 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     }
 
     internal abstract BossKind Boss { get; }
+
+    internal bool WasFoughtBy(Player player) => _fighters.Contains(player.GetUUID());
 
     internal override MobKind Kind => Boss.Mob;
 
@@ -159,6 +163,8 @@ public abstract class ForestBoss : ForestMonster, IHomebound
     {
         if (!base.Hurt(source, damage))
             return false;
+        if (!Level.IsClientSide && source.GetEntity() is Player fighter)
+            _fighters.Add(fighter.GetUUID());
         if (source == DamageSource.Lava && !Level.IsClientSide)
             DrainLava();
         return true;
