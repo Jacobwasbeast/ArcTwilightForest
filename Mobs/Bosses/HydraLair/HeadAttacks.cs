@@ -1,5 +1,6 @@
 using ArcTwilightForest.Combat;
 using ArcTwilightForest.Geometry;
+using ArcTwilightForest.Sounds;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
@@ -19,7 +20,7 @@ internal static class HeadAttacks
     private const float BiteDamage = 48.0f;
     private const int BiteShieldDamage = 112;
     private const int ShieldRest = 200;
-    private const byte ShieldBreakEvent = 30;
+    private const float ShatterPitchSpread = 0.2f;
     private const double BitePush = 0.5;
     private const double BiteLift = 0.1;
     private const int MortarInterval = 10;
@@ -83,7 +84,11 @@ internal static class HeadAttacks
         shield.HurtAndBreak(BiteShieldDamage, player);
         player.Field0x738.AddCooldown(item, ShieldRest);
         player.StopUsingItem();
-        player.Level.BroadcastEntityEvent(player, ShieldBreakEvent, 0);
+        Random random = player.Level.Random;
+        player.Level.PlaySound(null, player.X, player.Y, player.Z,
+            item == Items.Shield ? TwilightSounds.WoodShieldShatters : TwilightSounds.MetalShieldShatters,
+            SoundSource.Players, 1.0f, 1.0f + (random.NextFloat() - random.NextFloat()) * ShatterPitchSpread,
+            TwilightSounds.Range);
     }
 
     private static void Burn(Hydra hydra, HydraHead head)

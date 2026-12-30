@@ -21,6 +21,8 @@ internal static class TwilightSounds
     internal static SoundEvent ShieldBreak { get; private set; }
     internal static SoundEvent ShieldBlock { get; private set; }
     internal static SoundEvent ShieldExpire { get; private set; }
+    internal static SoundEvent WoodShieldShatters { get; private set; }
+    internal static SoundEvent MetalShieldShatters { get; private set; }
     internal static SoundEvent LoyalZombieAmbient { get; private set; }
     internal static SoundEvent LoyalZombieHurt { get; private set; }
     internal static SoundEvent LoyalZombieDeath { get; private set; }
@@ -157,6 +159,8 @@ internal static class TwilightSounds
         ShieldRaise = Add("entity.twilightforest.fortification_shield.add");
         ShieldBreak = Add("entity.twilightforest.fortification_shield.break");
         ShieldBlock = Add("entity.twilightforest.fortification_shield.block");
+        WoodShieldShatters = Add("item.twilightforest.shield.shatter");
+        MetalShieldShatters = Add("item.twilightforest.knightmetal_shield.shatter");
         ShieldExpire = Add("entity.twilightforest.fortification_shield.expire");
         LoyalZombieAmbient = Add("entity.twilightforest.loyal_zombie.ambient");
         LoyalZombieHurt = Add("entity.twilightforest.loyal_zombie.hurt");
