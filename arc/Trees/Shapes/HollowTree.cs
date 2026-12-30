@@ -34,26 +34,28 @@ internal sealed class HollowTree
         TrunkBugs.PlaceAround(_tree, _origin, _height, _radius);
         PlaceLowBranches();
         PlaceCrown();
-        PlaceRootRing(3, 2, 6, 0.75);
-        PlaceRootRing(1, 2, 8, 0.9);
+        PlaceRootRing(4, 2, 6, 0.75, PickFullRing(3));
+        PlaceRootRing(2, 2, 8, 0.9, PickFullRing(3));
     }
+
+    internal static int GetCrownReach(int radius) => radius * 4 + 4;
 
     internal void BuildSmall()
     {
-        PlaceRootRing(1, 0, 12, 0.75);
-        PlaceRootRing(1, 2, 18, 0.9);
+        PlaceRootRing(1, 0, 12, 0.75, PickRing(3));
+        PlaceRootRing(1, 2, 18, 0.9, PickRing(3));
         PlaceTrunk();
-        PlaceRing(_height - 4, 4, 0.35, 1, PlaceBranch);
-        PlaceRing(_height - 2, 4, 0.28, 1, PlaceBranch);
-        PlaceRing(_height, 4, 0.15, 2, PlaceTwig);
-        PlaceRing(_height, 2, 0.05, 1, PlaceTwig);
+        PlaceRing(_height - 4, 4, 0.35, PickRing(1), PlaceBranch);
+        PlaceRing(_height - 2, 4, 0.28, PickRing(1), PlaceBranch);
+        PlaceRing(_height, 4, 0.15, PickRing(2), PlaceTwig);
+        PlaceRing(_height, 2, 0.05, PickRing(1), PlaceTwig);
     }
 
     internal void BuildStump()
     {
         PlaceStump();
-        PlaceRootRing(3, 2, 6, 0.75);
-        PlaceRootRing(1, 2, 8, 0.9);
+        PlaceRootRing(3, 2, 6, 0.75, PickRing(3));
+        PlaceRootRing(1, 2, 8, 0.9, PickRing(3));
     }
 
     private void PlaceStump()
@@ -99,9 +101,9 @@ internal sealed class HollowTree
             for (int z = -_radius; z <= _radius; ++z)
             {
                 int distance = Math.Max(Math.Abs(x), Math.Abs(z)) + Math.Min(Math.Abs(x), Math.Abs(z)) / 2;
-                if (distance > _radius)
-                    continue;
                 BlockPos column = _origin.Offset(x, 0, z);
+                if (distance > _radius || !_tree.Covers(column))
+                    continue;
                 if (distance > hollow)
                     PlaceShell(column);
                 FillBelow(column);
@@ -143,32 +145,42 @@ internal sealed class HollowTree
 
     private void PlaceCrown()
     {
-        int reach = _radius * 4 + 4;
+        int reach = GetCrownReach(_radius);
         int fewest = _radius + 2;
-        PlaceRing(_height - reach, reach, 0.35, fewest, PlaceLargeBranch);
-        PlaceRing(_height - reach / 2, reach, 0.28, fewest, PlaceBranch);
-        PlaceRing(_height, reach, 0.15, 2, PlaceLargeBranch);
-        PlaceRing(_height, reach / 2, 0.05, fewest, PlaceBranch);
+        PlaceRing(_height - reach, reach, 0.35, PickFullRing(fewest), PlaceLargeBranch);
+        PlaceRing(_height - reach / 2, reach, 0.28, PickFullRing(fewest), PlaceBranch);
+        PlaceRing(_height, reach, 0.15, PickFullRing(2), PlaceLargeBranch);
+        PlaceRing(_height, reach / 2, 0.05, PickFullRing(fewest), PlaceBranch);
     }
 
-    private void PlaceRing(int height, int length, double tilt, int fewest, Action<TreeLimb> place)
+    private LimbRing PickRing(int fewest)
     {
-        int branches = fewest + Random.NextInt(2);
+        int limbs = fewest + 1 + Random.NextInt(2);
+        return new LimbRing(limbs, limbs);
+    }
+
+    private LimbRing PickFullRing(int fewest)
+    {
+        int directions = fewest + Random.NextInt(3);
+        return new LimbRing(directions, directions + 1);
+    }
+
+    private void PlaceRing(int height, int length, double tilt, LimbRing ring, Action<TreeLimb> place)
+    {
         double turn = Random.NextDouble();
-        for (int i = 0; i <= branches; ++i)
+        for (int i = 0; i < ring.Limbs; ++i)
         {
-            double limbTurn = turn + (double)i / (branches + 1);
+            double limbTurn = turn + (double)i / ring.Directions;
             place(new TreeLimb(FindStart(height, limbTurn), length, limbTurn, tilt));
         }
     }
 
-    private void PlaceRootRing(int height, int spread, int length, double tilt)
+    private void PlaceRootRing(int height, int spread, int length, double tilt, LimbRing ring)
     {
-        int roots = 3 + Random.NextInt(2);
         double turn = Random.NextDouble();
-        for (int i = 0; i <= roots; ++i)
+        for (int i = 0; i < ring.Limbs; ++i)
         {
-            double rootTurn = turn + (double)i / (roots + 1);
+            double rootTurn = turn + (double)i / ring.Directions;
             int start = spread == 0 ? height : height - spread + Random.NextInt(2 * spread);
             var root = new TreeLimb(FindStart(start, rootTurn), length, rootTurn, tilt);
             PlaceRootLine(root.Start, root.End);
@@ -182,7 +194,7 @@ internal sealed class HollowTree
         while (line.MoveNext())
         {
             BlockPos pos = line.Current;
-            if (TreeSpace.IsLog(_tree.Level.GetBlockState(pos)))
+            if (!_tree.Covers(pos) || TreeSpace.IsLog(_tree.Level.GetBlockState(pos)))
                 continue;
             if (IsExposed(pos))
                 _tree.ReplaceWithWood(pos);

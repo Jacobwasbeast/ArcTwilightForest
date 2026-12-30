@@ -13,15 +13,18 @@ internal sealed class TreePlacer
 {
     private readonly TreePalette _palette;
     private readonly int _flags;
+    private readonly BoundingBox _clip;
     private readonly List<BlockPos> _leaves = new();
     private readonly List<BlockPos> _trunk = new();
 
-    internal TreePlacer(Level level, Random random, TreePalette palette, bool notifies)
+    internal TreePlacer(Level level, Random random, TreePalette palette, bool notifies,
+        BoundingBox clip = null)
     {
         Level = level;
         Random = random;
         _palette = palette;
         _flags = notifies ? Block.UpdateAll : Block.UpdateClients;
+        _clip = clip;
         Foot = new BlockPos(0, int.MaxValue, 0);
     }
 
@@ -31,9 +34,11 @@ internal sealed class TreePlacer
     internal IReadOnlyList<BlockPos> Trunk => _trunk;
     internal BlockPos Foot { get; private set; }
 
+    internal bool Covers(BlockPos pos) => _clip == null || _clip.IsInside(pos);
+
     internal bool PlaceLog(BlockPos pos)
     {
-        if (!TreeSpace.IsFree(Level.GetBlockState(pos)))
+        if (!Covers(pos) || !TreeSpace.IsFree(Level.GetBlockState(pos)))
             return false;
         ForceLog(pos);
         return true;
@@ -76,7 +81,11 @@ internal sealed class TreePlacer
         PlaceWood(pos.North());
     }
 
-    internal void Place(BlockPos pos, BlockState state) => ForestEdits.Set(Level, pos, state, _flags);
+    internal void Place(BlockPos pos, BlockState state)
+    {
+        if (Covers(pos))
+            ForestEdits.Set(Level, pos, state, _flags);
+    }
 
     internal void ReplaceWithLog(BlockPos pos) => Replace(pos, _palette.Log);
 
@@ -88,13 +97,13 @@ internal sealed class TreePlacer
 
     private void Replace(BlockPos pos, BlockState state)
     {
-        if (TreeSpace.IsGroundOrFlower(Level.GetBlockState(pos)))
+        if (Covers(pos) && TreeSpace.IsGroundOrFlower(Level.GetBlockState(pos)))
             Place(pos, state);
     }
 
     private bool PlaceIfFree(BlockPos pos, BlockState state)
     {
-        if (!TreeSpace.IsFree(Level.GetBlockState(pos)))
+        if (!Covers(pos) || !TreeSpace.IsFree(Level.GetBlockState(pos)))
             return false;
         Place(pos, state);
         return true;

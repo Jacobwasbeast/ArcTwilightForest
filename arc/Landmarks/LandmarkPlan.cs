@@ -80,7 +80,7 @@ internal sealed class LandmarkPlan
 
         foreach (LandmarkPiece piece in _pieces)
         {
-            if (!piece.IsOpenToGrowth && MeasureGap(piece.Box, pos) <= extra)
+            if (!piece.IsOpenToGrowth && MeasureGap(piece.Box, pos) <= extra + piece.GrowthGap)
                 return true;
         }
 

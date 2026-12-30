@@ -126,7 +126,11 @@ internal sealed class PieceCanvas
 
     internal void PlaceChest(string loot, Direction facing, BlockPos pos, bool isTrapped = false)
     {
-        ChestBlock chest = isTrapped ? GameBlocks.TrappedChest : GameBlocks.Chest;
+        PlaceChest(isTrapped ? GameBlocks.TrappedChest : GameBlocks.Chest, loot, facing, pos);
+    }
+
+    internal void PlaceChest(ChestBlock chest, string loot, Direction facing, BlockPos pos)
+    {
         if (!Clip.IsInside(pos) || Level.GetBlockState(pos).GetBlock() == chest)
             return;
         Level.SetBlock(pos, chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing),

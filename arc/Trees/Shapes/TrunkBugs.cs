@@ -9,9 +9,8 @@ namespace ArcTwilightForest.Trees.Shapes;
 
 internal static class TrunkBugs
 {
-    private const int Fewest = 5;
-    private const int FirefliesPerRadius = 6;
-    private const int CicadasPerRadius = 3;
+    private const int Fewest = 11;
+    private const int BugsPerRadius = 3;
     private const double HighestPart = 0.9;
 
     internal static void PlaceFireflies(TreePlacer tree, int count)
@@ -28,21 +27,17 @@ internal static class TrunkBugs
 
     internal static void PlaceAround(TreePlacer tree, BlockPos foot, int height, int radius)
     {
-        PlaceSwarm(tree, foot, height, radius, TwilightCritters.Firefly, FirefliesPerRadius);
-        PlaceSwarm(tree, foot, height, radius, TwilightCritters.Cicada, CicadasPerRadius);
-    }
-
-    private static void PlaceSwarm(TreePlacer tree, BlockPos foot, int height, int radius, Block bug, int perRadius)
-    {
         Random random = tree.Random;
-        int count = Fewest + random.NextInt(perRadius * radius);
-        for (int i = 0; i <= count; ++i)
+        int most = BugsPerRadius * radius;
+        int count = Fewest + random.NextInt(most) + random.NextInt(most);
+        for (int i = 0; i < count; ++i)
         {
             int rise = (int)(height * random.NextDouble() * HighestPart) + height / 10;
             double turn = random.NextDouble();
+            Block bug = random.NextBoolean() ? TwilightCritters.Firefly : TwilightCritters.Cicada;
             BlockPos pos = TreeAngle.Translate(foot.Above(rise), radius + 1, turn, TreeAngle.Level);
             Direction facing = TreeAngle.Facing(turn);
-            if (tree.Level.IsEmptyBlock(pos) && CritterBlock.CanSitOn(tree.Level, pos, facing))
+            if (tree.Covers(pos) && tree.Level.IsEmptyBlock(pos) && CritterBlock.CanSitOn(tree.Level, pos, facing))
                 tree.Place(pos, Resting(bug, facing));
         }
     }

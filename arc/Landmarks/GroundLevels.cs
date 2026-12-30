@@ -10,11 +10,18 @@ internal sealed class GroundLevels
     private const int Width = 16;
     private const int SlotCount = 16;
 
+    private readonly TwilightBiomeSource _biomes;
     private readonly TerrainHeights _terrain;
     private readonly double[][] _heights = new double[SlotCount][];
     private readonly long[] _chunks = new long[SlotCount];
 
-    internal GroundLevels(TerrainHeights terrain) => _terrain = terrain;
+    internal GroundLevels(long seed, TwilightBiomeSource biomes)
+    {
+        _biomes = biomes;
+        _terrain = new TerrainHeights(seed, biomes);
+    }
+
+    internal ForestBiome GetKind(int x, int z) => _biomes.GetKind(x, z);
 
     internal int GetTop(int x, int z) => Math.Max(GetFloor(x, z), TerrainHeights.SeaLevel - 1);
 

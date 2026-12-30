@@ -28,12 +28,9 @@ internal abstract class LandmarkStyle
 
     internal LandmarkPlan Plan(int chunkX, int chunkZ, Random random, GroundLevels ground)
     {
-        int offset = IsCentered ? Middle : 0;
-        int x = (chunkX << 4) + offset;
-        int z = (chunkZ << 4) + offset;
-        var layout = new LandmarkLayout(new BlockPos(x, FindHeight(ground, x, z), z), random, ground);
+        var layout = new LandmarkLayout(FindStart(chunkX, chunkZ, random, ground), random, ground);
         Lay(layout);
-        return new LandmarkPlan(this, layout);
+        return layout.Pieces.Count == 0 ? null : new LandmarkPlan(this, layout);
     }
 
     internal virtual void AddShapes(LandmarkPlan plan, List<TerrainShape> shapes)
@@ -47,6 +44,14 @@ internal abstract class LandmarkStyle
     internal virtual List<MobSpawnerData> GetWaterMobs() => NoMobs;
 
     protected abstract void Lay(LandmarkLayout layout);
+
+    protected virtual BlockPos FindStart(int chunkX, int chunkZ, Random random, GroundLevels ground)
+    {
+        int offset = IsCentered ? Middle : 0;
+        int x = (chunkX << 4) + offset;
+        int z = (chunkZ << 4) + offset;
+        return new BlockPos(x, FindHeight(ground, x, z), z);
+    }
 
     protected virtual int FindHeight(GroundLevels ground, int x, int z)
     {
