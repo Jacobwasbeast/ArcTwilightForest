@@ -30,6 +30,17 @@ internal static class WallPaintings
         }
     }
 
+    internal static void HangExact(PieceCanvas canvas, BlockPos pos, Direction facing, int width, int height)
+    {
+        List<PaintingMotive> fitting = FindFitting(width, height, canvas.Random);
+        PaintingMotive motive = fitting.Find(other => other.Width == width * Pixels && other.Height == height * Pixels);
+        if (motive == null)
+            return;
+        var painting = new Painting(canvas.Level, pos, facing, motive.Name);
+        if (painting.Survives())
+            canvas.Level.AddEntity(painting);
+    }
+
     private static List<PaintingMotive> FindFitting(int width, int height, Random random)
     {
         var fitting = new List<PaintingMotive>();

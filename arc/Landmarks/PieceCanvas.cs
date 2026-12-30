@@ -26,6 +26,10 @@ internal sealed class PieceCanvas
     {
     }
 
+    internal PieceCanvas(Level level, BoundingBox clip, Random random) : this(level, clip, clip, null, random)
+    {
+    }
+
     private PieceCanvas(Level level, BoundingBox clip, BoundingBox box, Direction facing, Random random)
     {
         Level = level;

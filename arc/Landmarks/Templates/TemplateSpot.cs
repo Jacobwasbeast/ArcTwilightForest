@@ -31,8 +31,15 @@ internal sealed class TemplateSpot
     }
 
     internal BoundingBox Box { get; }
+    internal BlockPos Corner => _corner;
+    internal bool IsMirrored => _placement.Mirror != Mirror.None;
     internal Rotation Rotation => _placement.Rotation;
     internal IReadOnlyList<TemplateBlock> Blocks => _template.Blocks;
+
+    internal TemplateSpot Join(ForestTemplate template, BlockPos corner) =>
+        new(template, corner, Rotation, _placement.Mirror);
+
+    internal Direction Turn(Direction direction) => Rotation.Rotate(_placement.Mirror.Apply(direction));
 
     internal BlockPos Find(BlockPos pos)
     {

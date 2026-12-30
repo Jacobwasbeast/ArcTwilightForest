@@ -27,6 +27,7 @@ internal static class ForestKinds
     internal const uint OpenWoods = LeafyWoods | Clearing | Savannah;
     internal const uint HollowTrees = LeafyWoods | Savannah | Enchanted | FireSwamp;
     internal const uint Grassy = OpenWoods | Swamp | FireSwamp | Spooky;
+    internal const uint Homesteads = OpenWoods | Enchanted | Highlands | Swamp;
     internal const uint WithRuins = OpenWoods | Enchanted | Swamp | FireSwamp | Highlands | Thornlands;
     internal const uint Rooted = Everywhere & ~(FinalPlateau | Highlands | Thornlands);
 }

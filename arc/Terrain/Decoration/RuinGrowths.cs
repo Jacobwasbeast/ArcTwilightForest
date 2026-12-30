@@ -1,6 +1,8 @@
 using ArcTwilightForest.Landmarks;
 using System.Collections.Generic;
 using ArcTwilightForest.Terrain.Features;
+using ArcTwilightForest.Terrain.Ruins;
+using ArcTwilightForest.Landmarks.Templates;
 using ArcTwilightForest.HollowLogs;
 using ArcTwilightForest.Trees;
 using ArcTwilightForest.Woods;
@@ -13,10 +15,12 @@ namespace ArcTwilightForest.Terrain.Decoration;
 internal static class RuinGrowths
 {
     private const int LogRarity = 40;
+    private const int HutMargin = 16;
 
     internal static void Add(List<ForestGrowth> growths)
     {
         TreePalette oak = TreePalette.Of(TwilightWoods.TwilightOak, TwilightTrees.OakLeaves);
+        AddBuildings(growths);
         growths.Add(Make(ForestKinds.WithRuins, new StoneSpikeFeature(), 77));
         growths.Add(Make(ForestKinds.WithRuins, new MonolithFeature(), 90));
         growths.Add(Make(ForestKinds.WithRuins, new HollowStumpFeature(oak), 80));
@@ -35,6 +39,19 @@ internal static class RuinGrowths
         growths.Add(Make(ForestKinds.Swamp, MakeLog(TwilightWoods.Mangrove.Log, "mangrove_log"), LogRarity));
     }
 
+    private static void AddBuildings(List<ForestGrowth> growths)
+    {
+        const LandUse deep = LandUse.Surface | LandUse.Underground;
+        growths.Add(Make(ForestKinds.Homesteads, new DruidHut(), 105, deep, HutMargin));
+        growths.Add(Make(ForestKinds.Homesteads,
+            new RandomFeature(new SimpleWell(), new FeatureChoice(0.05f, new FancyWell())), 80, deep));
+        growths.Add(Make(ForestKinds.Homesteads, new FoundationFeature(), 90));
+        growths.Add(Make(ForestKinds.Homesteads,
+            new StoneRuin(AgedMasonry.StoneBricks, "ruins/grove_pillar", "ruins/grove_arch"), 110));
+        growths.Add(Make(ForestKinds.WithRuins, new StoneRuin(AgedMasonry.Cobblestone, "ruins/stone_circle"), 105));
+        growths.Add(Make(ForestKinds.Spooky, new Graveyard(), 70));
+    }
+
     private static Feature MakeLog(Block log, string name)
     {
         var hollow = (LyingHollowLogBlock)TwilightRegistry.FindBlock("hollow_" + name + "_horizontal");
@@ -42,11 +59,11 @@ internal static class RuinGrowths
     }
 
     private static ForestGrowth Make(uint kinds, Feature feature, int rarity,
-        LandUse use = LandUse.Surface)
+        LandUse use = LandUse.Surface, int margin = 0)
     {
         return new ForestGrowth(kinds, new ForestPlacement
         {
-            Feature = feature, Spot = ForestSpot.Floor, Rarity = rarity, Use = use
+            Feature = feature, Spot = ForestSpot.Floor, Rarity = rarity, Use = use, Margin = margin
         });
     }
 }

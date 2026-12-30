@@ -11,11 +11,11 @@ internal static class ForestGrowths
     internal static void Register()
     {
         LakeGrowths.Add(s_all);
+        RuinGrowths.Add(s_all);
         StoneGrowths.Add(s_all);
         CaveGrowths.Add(s_all);
         GrassGrowths.Add(s_all);
         BushGrowths.Add(s_all);
-        RuinGrowths.Add(s_all);
         TreeGrowths.Add(s_all);
         MushroomGrowths.Add(s_all);
         SwampGrowths.Add(s_all);

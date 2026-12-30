@@ -15,7 +15,7 @@ internal static class TowerMasonry
     private const short RoomSpawnRange = 2;
 
     private static readonly StairDecay[] s_decay = MakeDecay();
-    private static readonly WoodSwap s_swap = new("twilight_oak", "canopy");
+    private static readonly WoodSwap s_swap = WoodSwap.MakeBoth("twilight_oak", "canopy");
 
     private static readonly SpawnerMix s_bridgeMobs = new(BridgeSpawnRange, EntityType.Skeleton, EntityType.Skeleton,
         EntityType.Zombie, TwilightMonsters.SwarmSpider.GameType);
