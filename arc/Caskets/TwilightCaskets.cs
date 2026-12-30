@@ -5,6 +5,7 @@ using Arc.Api.Tool;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
+using ConsolesForever.Items;
 using ConsolesForever.Sounds;
 
 namespace ArcTwilightForest.Caskets;
@@ -29,9 +30,22 @@ internal static class TwilightCaskets
             TwilightSounds.CasketClose));
         Keepsake = BuildingBlocks.Add("keepsake_casket", keepsake, new KeepsakeCasketItem(keepsake),
             MakeSettings(CasketHardness, CasketResistance));
+        for (int i = 1; i <= KeepsakeCasketBlock.MostWear; ++i)
+        {
+            int wear = i;
+            TwilightShelves.Blocks.Add(() => MakeWorn(wear));
+        }
+
         Type = TwilightRegistry.AddType("casket", () => new CasketBlockEntity(), SkullChest, Keepsake);
         CraftingRecipeTypeRegistry.Register(TwilightRegistry.Id("casket_repair_recipe"),
             json => new CasketRepairRecipe());
+    }
+
+    private static ItemInstance MakeWorn(int wear)
+    {
+        var casket = new ItemInstance(Keepsake);
+        KeepsakeCasketBlock.SetWear(casket, wear);
+        return casket;
     }
 
     private static ArcBlockSettings MakeSettings(float hardness, float resistance) =>

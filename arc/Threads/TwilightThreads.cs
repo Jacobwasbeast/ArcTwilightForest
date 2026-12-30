@@ -13,8 +13,9 @@ internal static class TwilightThreads
     internal static void Register()
     {
         var thread = new RedThreadBlock();
-        RedThread = BuildingBlocks.Add("red_thread", thread, new RedThreadItem(thread),
+        RedThread = TwilightRegistry.AddBlock("red_thread", thread,
             ArcBlockSettings.Of(Material.Decoration).BreakInstantly());
+        TwilightRegistry.AddItem("red_thread", new RedThreadItem(thread), TwilightShelves.Items);
         ThreadType = TwilightRegistry.AddType("red_thread", () => new RedThreadEntity(), RedThread);
     }
 }
