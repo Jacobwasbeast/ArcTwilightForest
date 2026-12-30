@@ -21,6 +21,7 @@ internal abstract class LandmarkStyle
     internal abstract int Reach { get; }
     internal abstract LandmarkClearance Clearance { get; }
     internal virtual int Margin => 0;
+    internal virtual int HighestMob => int.MaxValue;
     internal virtual bool IsLichTower => false;
     protected virtual bool IsCentered => true;
     protected virtual bool FollowsGround => false;

@@ -35,7 +35,7 @@ internal sealed class LandmarkPlan
             Bounds.Expand(piece.Box);
         _center = Bounds.GetCenter();
         MobArea = new BoundingBox(Bounds.X0 - style.Margin, Bounds.Y0 - style.Margin, Bounds.Z0 - style.Margin,
-            Bounds.X1 + style.Margin, Bounds.Y1 + style.Margin, Bounds.Z1 + style.Margin);
+            Bounds.X1 + style.Margin, Math.Min(Bounds.Y1 + style.Margin, style.HighestMob), Bounds.Z1 + style.Margin);
         var shapes = new List<TerrainShape>();
         foreach (LandmarkPiece piece in _pieces)
         {

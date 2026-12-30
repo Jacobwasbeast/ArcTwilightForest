@@ -3,6 +3,7 @@ using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
 using ArcTwilightForest.Landmarks.Labyrinths;
 using ArcTwilightForest.Landmarks.Lairs;
+using ArcTwilightForest.Landmarks.Strongholds;
 using ArcTwilightForest.Terrain;
 
 namespace ArcTwilightForest.Landmarks;
@@ -19,6 +20,7 @@ internal static class LandmarkStyles
         s_styles.Add(Landmark.HedgeMaze, new HedgeMazeStyle());
         s_styles.Add(Landmark.HydraLair, new HydraLairStyle());
         s_styles.Add(Landmark.Labyrinth, new LabyrinthStyle());
+        s_styles.Add(Landmark.KnightStronghold, new StrongholdStyle());
         s_styles.Add(Landmark.YetiLair, new YetiLairStyle());
     }
 

@@ -37,9 +37,12 @@ internal sealed class PieceCanvas
     internal Level Level { get; }
     internal BoundingBox Clip { get; }
     internal Random Random { get; }
+    internal BoundingBox Reach => GetLocalClip();
 
     internal PieceCanvas Turn(Rotation rotation) =>
         new(Level, Clip, _box, _facing == null ? null : rotation.Rotate(_facing), Random);
+
+    internal Direction Turn(Direction direction) => _rotation.Rotate(direction);
 
     internal BlockPos Find(int x, int y, int z) => Locate(_box, _facing, x, y, z);
 
@@ -63,6 +66,15 @@ internal sealed class PieceCanvas
 
     internal void Fill(BlockState state, int x0, int y0, int z0, int x1, int y1, int z1) =>
         Shell(state, state, x0, y0, z0, x1, y1, z1);
+
+    internal void Fill(Func<Random, BlockState> pick, int x0, int y0, int z0, int x1, int y1, int z1)
+    {
+        BoundingBox part = GetLocalClip();
+        for (int y = y0; y <= y1; ++y)
+        for (int x = Math.Max(x0, part.X0); x <= Math.Min(x1, part.X1); ++x)
+        for (int z = Math.Max(z0, part.Z0); z <= Math.Min(z1, part.Z1); ++z)
+            Set(pick(Random), x, y, z);
+    }
 
     internal void Cover(BlockState state, int x0, int y0, int z0, int x1, int y1, int z1) =>
         Shell(state, state, x0, y0, z0, x1, y1, z1, true);
@@ -97,14 +109,15 @@ internal sealed class PieceCanvas
             spawner.Spawner.SetEntityId(EntityIO.GetKey(mob));
     }
 
-    internal void SetChest(string loot, int x, int y, int z, Direction facing = null) =>
-        PlaceChest(loot, facing ?? _facing, Find(x, y, z));
+    internal void SetChest(string loot, int x, int y, int z, Direction facing = null, bool isTrapped = false) =>
+        PlaceChest(loot, facing ?? _facing, Find(x, y, z), isTrapped);
 
-    internal void PlaceChest(string loot, Direction facing, BlockPos pos)
+    internal void PlaceChest(string loot, Direction facing, BlockPos pos, bool isTrapped = false)
     {
-        if (!Clip.IsInside(pos) || Level.GetBlockState(pos).GetBlock() == GameBlocks.Chest)
+        ChestBlock chest = isTrapped ? GameBlocks.TrappedChest : GameBlocks.Chest;
+        if (!Clip.IsInside(pos) || Level.GetBlockState(pos).GetBlock() == chest)
             return;
-        Level.SetBlock(pos, GameBlocks.Chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing),
+        Level.SetBlock(pos, chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing),
             Block.UpdateClients, false);
         FillChest(loot, pos);
     }
@@ -136,6 +149,18 @@ internal sealed class PieceCanvas
         return facing == Direction.North
             ? new BlockPos(box.X1 - x, worldY, box.Z1 - z)
             : new BlockPos(box.X0 + z, worldY, box.Z1 - x);
+    }
+
+    internal static BlockPos Measure(BoundingBox box, Direction facing, BlockPos pos)
+    {
+        int y = pos.Y - box.Y0;
+        if (facing == Direction.South)
+            return new BlockPos(pos.X - box.X0, y, pos.Z - box.Z0);
+        if (facing == Direction.West)
+            return new BlockPos(pos.Z - box.Z0, y, box.X1 - pos.X);
+        return facing == Direction.North
+            ? new BlockPos(box.X1 - pos.X, y, box.Z1 - pos.Z)
+            : new BlockPos(box.Z1 - pos.Z, y, pos.X - box.X0);
     }
 
     private void FillChest(string loot, BlockPos pos)
