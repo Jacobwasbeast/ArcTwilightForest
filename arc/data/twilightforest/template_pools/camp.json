@@ -1,0 +1,62 @@
+{
+  "deco": {
+    "": 1000,
+    "camp/deco/berries_staked": 75,
+    "camp/deco/berries_support": 75,
+    "camp/deco/berries_trellis": 75,
+    "camp/deco/blackberry_wall": 75,
+    "camp/deco/blueberry_wall": 75,
+    "camp/deco/compost_large": 100,
+    "camp/deco/compost_small": 100,
+    "camp/deco/double_drying_rack": 100,
+    "camp/deco/garden_1x3": 100,
+    "camp/deco/garden_2x4": 100,
+    "camp/deco/garden_straight": 100,
+    "camp/deco/garden_u": 100,
+    "camp/deco/long_drying_rack": 100,
+    "camp/deco/lumber1": 100,
+    "camp/deco/lumber2": 100,
+    "camp/deco/lumber3": 100,
+    "camp/deco/pen": 100,
+    "camp/deco/raspberry_wall": 75,
+    "camp/deco/repair_station": 100
+  },
+  "main_path": {
+    "": 300,
+    "camp/path/intersection_left": 25,
+    "camp/path/intersection_right": 25,
+    "camp/path/intersection_short": 25,
+    "camp/path/j_path": 25,
+    "camp/path/l_path": 25,
+    "camp/path/path_2x4": 50,
+    "camp/path/path_2x6": 50,
+    "camp/path/path_2x7": 50,
+    "camp/path/path_3x4": 50
+  },
+  "path": {
+    "": 300,
+    "camp/path/path_2x4": 50,
+    "camp/path/path_2x6": 50,
+    "camp/path/path_2x7": 50,
+    "camp/path/path_3x4": 50
+  },
+  "rack": {
+    "camp/deco/double_drying_rack": 100,
+    "camp/deco/long_drying_rack": 100
+  },
+  "rack_path": {
+    "camp/path/path_2x4": 100,
+    "camp/path/path_3x4": 100
+  },
+  "structure_start": {
+    "camp/campfire_east": 100,
+    "camp/campfire_south": 100,
+    "camp/campfire_west": 100
+  },
+  "tent": {
+    "camp/tent/duo_tent": 75,
+    "camp/tent/luxury_tent": 50,
+    "camp/tent/open_tent": 75,
+    "camp/tent/solo_tent": 100
+  }
+}

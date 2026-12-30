@@ -1,0 +1,345 @@
+{
+  "3x3": {
+    "lich_tower/3x3/double": 100,
+    "lich_tower/3x3/lookout": 100,
+    "lich_tower/3x3/short_lookout": 100,
+    "lich_tower/3x3/taller_double": 100
+  },
+  "3x3/roof": {
+    "lich_tower/3x3/curved_roof": 100,
+    "lich_tower/3x3/fence_roof": 100,
+    "lich_tower/3x3/pointed_roof": 100,
+    "lich_tower/3x3/pyramid_roof": 100,
+    "lich_tower/3x3/slabs_roof": 100
+  },
+  "3x3/roof_fallback": {
+    "lich_tower/3x3/flat_roof": 100,
+    "lich_tower/3x3/flat_side_roof": 100
+  },
+  "3x3/side_roof": {
+    "lich_tower/3x3/curved_roof": 100,
+    "lich_tower/3x3/fence_roof": 100,
+    "lich_tower/3x3/pointed_roof": 100,
+    "lich_tower/3x3/pyramid_roof": 100,
+    "lich_tower/3x3/slabs_roof": 100
+  },
+  "5x5": {
+    "lich_tower/5x5/altar": 100,
+    "lich_tower/5x5/desk": 100,
+    "lich_tower/5x5/elbow_junction": 100,
+    "lich_tower/5x5/full_junction": 100,
+    "lich_tower/5x5/full_junction_2": 100,
+    "lich_tower/5x5/full_junction_3": 100,
+    "lich_tower/5x5/ladder": 100,
+    "lich_tower/5x5/library": 100,
+    "lich_tower/5x5/lone_chest": 100,
+    "lich_tower/5x5/potion": 100,
+    "lich_tower/5x5/spawner_1": 100,
+    "lich_tower/5x5/spawner_2": 100,
+    "lich_tower/5x5/spawner_3": 100,
+    "lich_tower/5x5/spawner_4": 100,
+    "lich_tower/5x5/spawner_5": 100,
+    "lich_tower/5x5/straight_junction": 100,
+    "lich_tower/5x5/t_junction": 100,
+    "lich_tower/5x5/trinity": 100,
+    "lich_tower/5x5/webbed_spawner": 100,
+    "lich_tower/5x5/zombie_trap": 100
+  },
+  "5x5/beard": {
+    "lich_tower/5x5/beard_checkered": 100,
+    "lich_tower/5x5/beard_chiseled": 100,
+    "lich_tower/5x5/beard_chunks": 100,
+    "lich_tower/5x5/beard_staggered": 100
+  },
+  "5x5/beard_fallback": {
+    "lich_tower/5x5/beard_flat": 100
+  },
+  "5x5/ladder_0": {
+    "lich_tower/5x5/altar": 100,
+    "lich_tower/5x5/desk": 100,
+    "lich_tower/5x5/elbow_junction": 100,
+    "lich_tower/5x5/lectern": 100,
+    "lich_tower/5x5/lone_chest": 100,
+    "lich_tower/5x5/potion": 100,
+    "lich_tower/5x5/straight_junction": 100,
+    "lich_tower/5x5/t_junction": 100,
+    "lich_tower/5x5/trinity": 100
+  },
+  "5x5/ladder_2": {
+    "lich_tower/5x5/altar": 100,
+    "lich_tower/5x5/desk": 100,
+    "lich_tower/5x5/elbow_junction": 100,
+    "lich_tower/5x5/lectern": 100,
+    "lich_tower/5x5/lone_chest": 100,
+    "lich_tower/5x5/potion": 100,
+    "lich_tower/5x5/straight_junction": 100,
+    "lich_tower/5x5/t_junction": 100,
+    "lich_tower/5x5/trinity": 100
+  },
+  "5x5/roof": {
+    "lich_tower/5x5/curved_roof": 100,
+    "lich_tower/5x5/fence_roof": 100,
+    "lich_tower/5x5/pointed_roof": 100,
+    "lich_tower/5x5/pyramid_roof": 100,
+    "lich_tower/5x5/slabs_roof": 100
+  },
+  "5x5/roof_fallback": {
+    "lich_tower/5x5/flat_roof": 100,
+    "lich_tower/5x5/flat_side_roof": 100
+  },
+  "5x5/side_roof": {
+    "lich_tower/5x5/curved_roof": 100,
+    "lich_tower/5x5/fence_roof": 100,
+    "lich_tower/5x5/pointed_roof": 100,
+    "lich_tower/5x5/pyramid_roof": 100,
+    "lich_tower/5x5/slabs_roof": 100
+  },
+  "5x5/trim": {
+    "lich_tower/5x5/beard_trim": 100
+  },
+  "7x7": {
+    "lich_tower/7x7/altars": 100,
+    "lich_tower/7x7/barbed_webs": 100,
+    "lich_tower/7x7/book_staircases": 100,
+    "lich_tower/7x7/cactus": 100,
+    "lich_tower/7x7/corner_caging": 100,
+    "lich_tower/7x7/desk": 100,
+    "lich_tower/7x7/elbow_junction": 100,
+    "lich_tower/7x7/full_junction": 100,
+    "lich_tower/7x7/full_junction_1": 100,
+    "lich_tower/7x7/full_junction_2": 100,
+    "lich_tower/7x7/garden_lab": 100,
+    "lich_tower/7x7/grave": 100,
+    "lich_tower/7x7/library_hall": 100,
+    "lich_tower/7x7/nursery": 100,
+    "lich_tower/7x7/pedestal_junction": 100,
+    "lich_tower/7x7/pedestal_library": 100,
+    "lich_tower/7x7/potion": 100,
+    "lich_tower/7x7/ritual": 100,
+    "lich_tower/7x7/shelved_jars": 100,
+    "lich_tower/7x7/straight_junction": 100,
+    "lich_tower/7x7/t_junction": 100,
+    "lich_tower/7x7/tiered_library": 100,
+    "lich_tower/7x7/tiered_study": 100,
+    "lich_tower/7x7/walled_library": 100
+  },
+  "7x7/beard": {
+    "lich_tower/7x7/beard_checkered": 100,
+    "lich_tower/7x7/beard_chiseled": 100,
+    "lich_tower/7x7/beard_chunks": 100,
+    "lich_tower/7x7/beard_staggered": 100
+  },
+  "7x7/beard_fallback": {
+    "lich_tower/7x7/beard_flat": 100
+  },
+  "7x7/ladder_0": {
+    "lich_tower/7x7/altar": 100,
+    "lich_tower/7x7/altars": 100,
+    "lich_tower/7x7/desk": 100,
+    "lich_tower/7x7/full_junction_1": 100
+  },
+  "7x7/ladder_1": {
+    "lich_tower/7x7/elbow_chest": 100,
+    "lich_tower/7x7/guarded_chest": 100,
+    "lich_tower/7x7/jar_study": 100,
+    "lich_tower/7x7/library_hall": 100,
+    "lich_tower/7x7/potion": 100,
+    "lich_tower/7x7/potion_lab": 100
+  },
+  "7x7/ladder_3": {
+    "lich_tower/7x7/elbow_chest": 100,
+    "lich_tower/7x7/garden_lab": 100,
+    "lich_tower/7x7/guarded_chest": 100,
+    "lich_tower/7x7/jar_study": 100,
+    "lich_tower/7x7/library_hall": 100,
+    "lich_tower/7x7/potion_lab": 100
+  },
+  "7x7/ladder_4": {
+    "lich_tower/7x7/altar": 100,
+    "lich_tower/7x7/altars": 100,
+    "lich_tower/7x7/desk": 100,
+    "lich_tower/7x7/full_junction_1": 100,
+    "lich_tower/7x7/jar_study": 100
+  },
+  "7x7/roof": {
+    "lich_tower/7x7/curved_roof": 100,
+    "lich_tower/7x7/fence_roof": 100,
+    "lich_tower/7x7/pointed_roof": 100,
+    "lich_tower/7x7/pyramid_roof": 100,
+    "lich_tower/7x7/slabs_roof": 100
+  },
+  "7x7/roof_fallback": {
+    "lich_tower/7x7/flat_roof": 100,
+    "lich_tower/7x7/flat_side_roof": 100
+  },
+  "7x7/side_roof": {
+    "lich_tower/7x7/curved_roof": 100,
+    "lich_tower/7x7/fence_roof": 100,
+    "lich_tower/7x7/pointed_roof": 100,
+    "lich_tower/7x7/pyramid_roof": 100,
+    "lich_tower/7x7/slabs_roof": 100
+  },
+  "7x7/trim": {
+    "lich_tower/7x7/beard_trim": 100
+  },
+  "9x9": {
+    "lich_tower/9x9/altar": 100,
+    "lich_tower/9x9/archives": 100,
+    "lich_tower/9x9/cauldron_keep": 100,
+    "lich_tower/9x9/center_decor": 100,
+    "lich_tower/9x9/elbow_junction": 100,
+    "lich_tower/9x9/enchanting_prison": 100,
+    "lich_tower/9x9/full_junction": 100,
+    "lich_tower/9x9/holding": 100,
+    "lich_tower/9x9/large_study": 100,
+    "lich_tower/9x9/lectern_hall": 100,
+    "lich_tower/9x9/library_junction": 100,
+    "lich_tower/9x9/lockup": 100,
+    "lich_tower/9x9/mossy_junction": 100,
+    "lich_tower/9x9/straight_junction": 100,
+    "lich_tower/9x9/t_junction": 100,
+    "lich_tower/9x9/tiered_library": 100,
+    "lich_tower/9x9/tiered_spawner": 100,
+    "lich_tower/9x9/tiered_study": 100,
+    "lich_tower/9x9/winding_ways": 100
+  },
+  "9x9/beard": {
+    "lich_tower/9x9/beard_checkered": 100,
+    "lich_tower/9x9/beard_chiseled": 100,
+    "lich_tower/9x9/beard_chunks": 100,
+    "lich_tower/9x9/beard_staggered": 100
+  },
+  "9x9/beard_fallback": {
+    "lich_tower/9x9/beard_flat": 100
+  },
+  "9x9/ladder_1": {
+    "lich_tower/9x9/altar": 100,
+    "lich_tower/9x9/archives": 100,
+    "lich_tower/9x9/cauldron_keep": 100,
+    "lich_tower/9x9/centerpiece": 100,
+    "lich_tower/9x9/enchanting_prison": 100,
+    "lich_tower/9x9/large_study": 100,
+    "lich_tower/9x9/lectern_hall": 100,
+    "lich_tower/9x9/mossy_junction": 100,
+    "lich_tower/9x9/study": 100
+  },
+  "9x9/ladder_2": {
+    "lich_tower/9x9/cauldron_keep": 100,
+    "lich_tower/9x9/classic_library": 20,
+    "lich_tower/9x9/library_junction": 100,
+    "lich_tower/9x9/seven": 1,
+    "lich_tower/9x9/study": 100
+  },
+  "9x9/ladder_4": {
+    "lich_tower/9x9/library_junction": 100,
+    "lich_tower/9x9/seven": 1,
+    "lich_tower/9x9/study": 100
+  },
+  "9x9/ladder_5": {
+    "lich_tower/9x9/altar": 100,
+    "lich_tower/9x9/archives": 100,
+    "lich_tower/9x9/centerpiece": 100,
+    "lich_tower/9x9/enchanting_prison": 100,
+    "lich_tower/9x9/large_study": 100,
+    "lich_tower/9x9/lectern_hall": 100,
+    "lich_tower/9x9/mossy_junction": 100,
+    "lich_tower/9x9/study": 100
+  },
+  "9x9/roof": {
+    "lich_tower/9x9/curved_roof": 100,
+    "lich_tower/9x9/fence_roof": 100,
+    "lich_tower/9x9/pointed_roof": 100,
+    "lich_tower/9x9/pyramid_roof": 100,
+    "lich_tower/9x9/slabs_roof": 100
+  },
+  "9x9/roof_fallback": {
+    "lich_tower/9x9/flat_roof": 100,
+    "lich_tower/9x9/flat_side_roof": 100
+  },
+  "9x9/side_roof": {
+    "lich_tower/9x9/curved_roof": 100,
+    "lich_tower/9x9/fence_roof": 100,
+    "lich_tower/9x9/pointed_roof": 100,
+    "lich_tower/9x9/pyramid_roof": 100,
+    "lich_tower/9x9/slabs_roof": 100
+  },
+  "9x9/special": {
+    "lich_tower/9x9/keepsake_casket": 100
+  },
+  "9x9/trim": {
+    "lich_tower/9x9/beard_trim": 100
+  },
+  "bridge_from_central": {
+    "lich_tower/central_bridge": 100,
+    "lich_tower/central_bridge_open": 100
+  },
+  "bridge_from_central_fallback": {
+    "lich_tower/central_bridge": 100
+  },
+  "center_decor": {
+    "lich_tower/3x3/tree": 100,
+    "lich_tower/3x3/water_fountain": 100,
+    "lich_tower/3x3/water_well": 100,
+    "lich_tower/3x3/wither_rose": 100
+  },
+  "door_stopper": {
+    "lich_tower/wall_bars": 100,
+    "lich_tower/wall_cobble": 100
+  },
+  "door_stopper_fallback": {
+    "lich_tower/wall_cobble": 100
+  },
+  "end_bridge": {
+    "lich_tower/end_bridge_1": 100,
+    "lich_tower/end_bridge_2": 100,
+    "lich_tower/end_bridge_3": 100,
+    "lich_tower/end_bridge_4": 100,
+    "lich_tower/end_bridge_5": 100
+  },
+  "gallery": {
+    "lich_tower/gallery/castaway_paradise": 100,
+    "lich_tower/gallery/darkness": 100,
+    "lich_tower/gallery/lucid_lands": 100,
+    "lich_tower/gallery/music_in_the_mire": 100,
+    "lich_tower/gallery/the_hostile_paradise": 100
+  },
+  "gallery_even": {
+    "lich_tower/gallery/fence_roof_even": 100,
+    "lich_tower/gallery/slabs_roof_even": 100,
+    "lich_tower/gallery/stairs_roof_even": 100
+  },
+  "gallery_odd": {
+    "lich_tower/gallery/fence_roof_odd": 100,
+    "lich_tower/gallery/slabs_roof_odd": 100,
+    "lich_tower/gallery/stairs_roof_odd": 100
+  },
+  "grave": {
+    "lich_tower/grave": 100,
+    "lich_tower/grave_ajar": 25,
+    "lich_tower/grave_open": 50
+  },
+  "mob_bridge": {
+    "lich_tower/bridge_spawner": 100,
+    "lich_tower/bridge_spawner_bend": 100,
+    "lich_tower/bridge_spawner_ropes": 100,
+    "lich_tower/bridge_spawner_wide": 100,
+    "lich_tower/bridge_spawner_zag": 100,
+    "lich_tower/bridge_spawner_zig": 100
+  },
+  "room_bridge": {
+    "lich_tower/room_bridge_1": 100,
+    "lich_tower/room_bridge_2": 100,
+    "lich_tower/room_bridge_3": 100,
+    "lich_tower/room_bridge_4": 100,
+    "lich_tower/room_bridge_5": 100
+  },
+  "room_bridge_fallback": {
+    "lich_tower/no_bridge": 100
+  },
+  "room_decor": {
+    "lich_tower/3x3/lava_well": 100,
+    "lich_tower/3x3/sapling": 100,
+    "lich_tower/3x3/water_fountain": 100,
+    "lich_tower/3x3/water_well": 100
+  }
+}

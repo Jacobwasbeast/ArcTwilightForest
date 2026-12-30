@@ -1,5 +1,6 @@
 using Arc.Api.BlockEntities;
 using Arc.Api.Util;
+using ArcTwilightForest.Candles;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
@@ -14,6 +15,7 @@ namespace ArcTwilightForest.Spawners;
 public sealed class SinisterSpawnerEntity : BlockEntity, ITickable, IBlockEntityClientSerializable
 {
     private const string LootTag = "LootTable";
+    private const string OminousLoot = "twilightforest:blocks/ominous_spawner_drops";
 
     private string _loot = "";
 
@@ -55,6 +57,14 @@ public sealed class SinisterSpawnerEntity : BlockEntity, ITickable, IBlockEntity
         var copy = new SinisterSpawnerEntity();
         Clone(copy);
         return copy;
+    }
+
+    internal void Prepare(ulong mob, int spawnRange, int crowdRange)
+    {
+        _loot = OminousLoot;
+        Spawner.SetSparks(new[] { CandleFlames.Ominous });
+        Spawner.Aim(mob, spawnRange, crowdRange);
+        SetChanged();
     }
 
     internal void DropLoot(Player player)

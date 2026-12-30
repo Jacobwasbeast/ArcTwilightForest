@@ -19,7 +19,9 @@ internal abstract class TemplatePiece : LandmarkPiece
         }
     }
 
-    protected Direction Turn(Direction direction) => _layers[0].Spot.Rotation.Rotate(direction);
+    protected Rotation Rotation => _layers[0].Spot.Rotation;
+
+    protected Direction Turn(Direction direction) => Rotation.Rotate(direction);
 
     protected virtual void Furnish(PieceCanvas canvas, string marker, BlockPos pos)
     {

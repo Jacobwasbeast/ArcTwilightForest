@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
@@ -40,6 +41,13 @@ internal sealed class TemplateSpot
             .Offset(_corner);
     }
 
+    internal TemplateJoint Turn(TemplateJoint joint) => joint with
+    {
+        Pos = Find(joint.Pos),
+        Front = Rotation.Rotate(joint.Front),
+        Top = Rotation.Rotate(joint.Top)
+    };
+
     internal void Place(PieceCanvas canvas, BlockChange[] changes)
     {
         foreach (TemplateBlock block in _template.Blocks)
@@ -56,8 +64,20 @@ internal sealed class TemplateSpot
             if (block.IsFlooded)
                 canvas.Level.SetExtraBlock(pos, GameBlocks.Water.DefaultBlockState, Block.UpdateClients, false);
             if (block.Data != null)
-                Load(canvas, pos, block.Data);
+                Load(canvas, pos, block.Data, changes);
         }
+    }
+
+    internal List<BlockPos> FindBlocks(Predicate<BlockState> isWanted)
+    {
+        var found = new List<BlockPos>();
+        foreach (TemplateBlock block in _template.Blocks)
+        {
+            if (isWanted(block.State))
+                found.Add(Find(block.Pos));
+        }
+
+        return found;
     }
 
     internal IEnumerable<TemplateMarker> FindMarkers(BoundingBox clip)
@@ -82,7 +102,7 @@ internal sealed class TemplateSpot
         return state;
     }
 
-    private void Load(PieceCanvas canvas, BlockPos pos, CompoundTag source)
+    private void Load(PieceCanvas canvas, BlockPos pos, CompoundTag source, BlockChange[] changes)
     {
         if (canvas.Level.GetBlockEntity(pos) is not { } entity)
             return;
@@ -92,6 +112,8 @@ internal sealed class TemplateSpot
         data.PutInt("z", pos.Z);
         if (entity is RandomizableLockableContainerBlockEntity)
             data.PutLong("LootTableSeed", canvas.Random.NextLong());
+        foreach (BlockChange change in changes)
+            change.Adjust(pos, data);
         entity.Load(data);
         entity.Mirror(_placement.Mirror);
         entity.Rotate(Rotation);

@@ -47,6 +47,8 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
 
     internal static bool IsCapped(BlockState state) => state.GetValue(Post) == FencePost.Capped;
 
+    internal static bool IsPost(BlockState state) => state.GetValue(Post) == FencePost.Post;
+
     internal BlockState SetCapped(BlockState state, bool capped)
     {
         return state.SetValue(Post, capped ? FencePost.Capped : FencePost.Post);

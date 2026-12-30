@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Arc.Api.Client.Models;
+using ArcTwilightForest.Geometry;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Renderer.Textures;
 using ConsolesForever.Core;

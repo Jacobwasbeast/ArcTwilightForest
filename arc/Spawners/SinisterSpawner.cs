@@ -87,6 +87,13 @@ internal sealed class SinisterSpawner : BaseMobSpawner
         _sparks.AddRange(sparks);
     }
 
+    internal void Aim(ulong mob, int spawnRange, int crowdRange)
+    {
+        SpawnRange = spawnRange;
+        _crowdRange = crowdRange;
+        SetEntityId(EntityIO.GetKey(mob));
+    }
+
     private void Smoulder()
     {
         if (!HasMob())

@@ -14,9 +14,9 @@ internal sealed class BeardShape : TerrainShape
     private readonly BeardKind _kind;
     private readonly int _ground;
 
-    internal BeardShape(BoundingBox box, BeardKind kind, int groundDelta)
+    internal BeardShape(BoundingBox box, BeardKind kind, int groundDelta, int highest = int.MaxValue)
         : base(new BoundingBox(box.X0 - Reach + 1, box.Y0 + groundDelta - Reach, box.Z0 - Reach + 1,
-            box.X1 + Reach - 1, Math.Max(box.Y1, box.Y0 + groundDelta) + Reach, box.Z1 + Reach - 1))
+            box.X1 + Reach - 1, Math.Min(Math.Max(box.Y1, box.Y0 + groundDelta) + Reach, highest), box.Z1 + Reach - 1))
     {
         _box = box;
         _kind = kind;

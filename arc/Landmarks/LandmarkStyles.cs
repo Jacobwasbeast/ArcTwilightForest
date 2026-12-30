@@ -8,6 +8,7 @@ using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
 using ArcTwilightForest.Landmarks.Labyrinths;
 using ArcTwilightForest.Landmarks.Lairs;
+using ArcTwilightForest.Landmarks.LichTowers;
 using ArcTwilightForest.Landmarks.QuestGroves;
 using ArcTwilightForest.Landmarks.Scatter;
 using ArcTwilightForest.Landmarks.Strongholds;
@@ -28,6 +29,7 @@ internal static class LandmarkStyles
         Add(Landmark.HedgeMaze, new HedgeMazeStyle());
         Add(Landmark.NagaCourtyard, new CourtyardStyle());
         Add(Landmark.QuestGrove, new QuestGroveStyle());
+        Add(Landmark.LichTower, new LichTowerStyle());
         Add(Landmark.HydraLair, new HydraLairStyle());
         Add(Landmark.Labyrinth, new LabyrinthStyle());
         Add(Landmark.KnightStronghold, new StrongholdStyle());

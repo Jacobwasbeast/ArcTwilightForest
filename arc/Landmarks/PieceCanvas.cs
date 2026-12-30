@@ -56,12 +56,13 @@ internal sealed class PieceCanvas
         return Clip.IsInside(pos) ? Level.GetBlockState(pos) : GameBlocks.Air.DefaultBlockState;
     }
 
-    internal void Set(BlockState state, int x, int y, int z)
+    internal void Set(BlockState state, int x, int y, int z) => Put(Turn(state), Find(x, y, z));
+
+    internal void Put(BlockState state, BlockPos pos)
     {
-        BlockPos pos = Find(x, y, z);
         if (!Clip.IsInside(pos) || pos.Y < LowestBlock)
             return;
-        Level.SetBlock(pos, Turn(state), Block.UpdateClients, false);
+        Level.SetBlock(pos, state, Block.UpdateClients, false);
         if (state.GetMaterial() == Material.Water || state.GetMaterial() == Material.Lava)
             Level.AddToTickNextTick(pos, state.GetBlock(), 0);
     }

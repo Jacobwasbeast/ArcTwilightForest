@@ -16,12 +16,14 @@ internal static class TwilightShelving
 
     internal static BlockEntityType<ChiseledShelfBlockEntity> Type { get; private set; }
 
+    internal static ChiseledShelfBlock Shelf { get; private set; }
+
     internal static void Register()
     {
-        ChiseledShelfBlock shelf = BuildingBlocks.Add(Name, new ChiseledShelfBlock(),
+        Shelf = BuildingBlocks.Add(Name, new ChiseledShelfBlock(),
             ArcBlockSettings.Of(Material.Wood, MaterialColor.ColorBrown).Strength(Hardness).Sounds(SoundType.Wood)
                 .BreakByTool(ArcToolTags.Axes));
-        FlammableBlockRegistry.GetDefaultInstance().Add(shelf, Ignition, Burning);
-        Type = TwilightRegistry.AddType(Name, () => new ChiseledShelfBlockEntity(), shelf);
+        FlammableBlockRegistry.GetDefaultInstance().Add(Shelf, Ignition, Burning);
+        Type = TwilightRegistry.AddType(Name, () => new ChiseledShelfBlockEntity(), Shelf);
     }
 }

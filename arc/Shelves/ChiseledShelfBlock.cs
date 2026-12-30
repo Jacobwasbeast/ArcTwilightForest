@@ -62,6 +62,9 @@ public sealed class ChiseledShelfBlock : Block, IEntityBlock
         return state.GetBlock() is ChiseledShelfBlock && state.GetValue(s_haunted);
     }
 
+    internal static void StartHaunting(Level level, BlockPos pos) =>
+        level.SetBlockAndUpdate(pos, level.GetBlockState(pos).SetValue(s_haunted, true));
+
     internal static void StopHaunting(Level level, BlockPos pos) =>
         level.SetBlockAndUpdate(pos, level.GetBlockState(pos).SetValue(s_haunted, false));
 

@@ -1,6 +1,6 @@
 using ConsolesForever.Core;
 
-namespace ArcTwilightForest.Rendering.Aurora;
+namespace ArcTwilightForest.Geometry;
 
 internal static class SimplexNoise
 {
@@ -55,7 +55,7 @@ internal static class SimplexNoise
         return sum;
     }
 
-    private static float Sample(float x, float y, float z)
+    internal static float Sample(float x, float y, float z)
     {
         float skewed = (x + y + z) * Skew;
         int i = Floor(x + skewed);

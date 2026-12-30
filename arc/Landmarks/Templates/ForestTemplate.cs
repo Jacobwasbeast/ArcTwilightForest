@@ -15,10 +15,13 @@ internal sealed class ForestTemplate
     private const string LootTag = "final_loot";
     private const string LootTableTag = "LootTable";
     private const string MarkerTag = "metadata";
+    private const string PriorityTag = "selection_priority";
+    private const char NamespaceEnd = ':';
 
     private readonly StructureTemplate _source = new();
     private readonly List<TemplateBlock> _blocks = new();
     private readonly List<TemplateMarker> _markers = new();
+    private readonly List<TemplateJoint> _joints = new();
 
     internal ForestTemplate(byte[] file)
     {
@@ -32,6 +35,7 @@ internal sealed class ForestTemplate
     internal BlockPos Size => _source.Size;
     internal IReadOnlyList<TemplateBlock> Blocks => _blocks;
     internal IReadOnlyList<TemplateMarker> Markers => _markers;
+    internal IReadOnlyList<TemplateJoint> Joints => _joints;
 
     internal BoundingBox GetBox(BlockPos corner, JavaPlacement placement) => _source.GetBoundingBox(corner, placement);
 
@@ -42,6 +46,8 @@ internal sealed class ForestTemplate
         packed.CopyTo(plain);
         return plain.ToArray();
     }
+
+    private static string Shorten(string name) => name[(name.IndexOf(NamespaceEnd) + 1)..];
 
     private void Read(PaletteBlock block)
     {
@@ -57,6 +63,8 @@ internal sealed class ForestTemplate
 
     private void ReadJoint(BlockPos pos, StructureTemplateJigsaw joint)
     {
+        _joints.Add(new TemplateJoint(pos, joint.Info.Front, joint.Info.Top, Shorten(joint.Info.Name),
+            Shorten(joint.Info.Target), Shorten(joint.Info.Pool), joint.Nbt.GetInt(PriorityTag)));
         if (joint.FinalState == null)
             return;
         CompoundTag data = null;

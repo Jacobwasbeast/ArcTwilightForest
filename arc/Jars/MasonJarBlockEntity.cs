@@ -116,6 +116,13 @@ public sealed class MasonJarBlockEntity : JarBlockEntity, IContainer
         _turn = (int)MathF.Round((viewer.YRot + 180.0f) / TurnStep, MidpointRounding.AwayFromZero) & (Turns - 1);
     }
 
+    internal void Fill(ItemInstance stack, int turn)
+    {
+        _stored = stack;
+        _turn = turn & Turns - 1;
+        SetChanged();
+    }
+
     internal int GetRoomFor(ItemInstance stack)
     {
         if (!CanPlaceItem(0, stack))
