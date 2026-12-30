@@ -134,7 +134,8 @@ internal static class TwilightMasonry
     private static void RegisterAurora()
     {
         ArcBlockSettings ice = Quarried(MaterialColor.Ice, AuroraHardness, StoneResistance);
-        AuroraBlock = BuildingBlocks.AddCube("aurora_block", ArcBlockSettings.Of(Material.Stone, MaterialColor.Ice)
+        AuroraBlock = BuildingBlocks.Add("aurora_block", new AuroraBlock(), ArcBlockSettings
+            .Of(Material.Stone, MaterialColor.Ice)
             .Strength(AuroraBlockHardness, StoneResistance).Sounds(SoundType.Stone)
             .BreakByTool(ArcToolTags.Pickaxes));
         AuroraPillar = BuildingBlocks.AddPillar("aurora_pillar", ice);

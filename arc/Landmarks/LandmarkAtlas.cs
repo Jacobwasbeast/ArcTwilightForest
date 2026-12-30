@@ -64,40 +64,30 @@ internal sealed class LandmarkAtlas
     }
 
     internal bool IsInside(Landmark kind, BlockPos pos) =>
-        FindPlan(pos) is { } plan && Array.IndexOf(LandmarkStyles.Get(kind), plan.Style) >= 0;
-
-    internal LandmarkPlan FindPlan(BlockPos pos)
-    {
-        lock (_lock)
-        {
-            _near.Clear();
-            _sources[0].AddNear(pos.X >> 4, pos.Z >> 4, _near);
-            foreach (LandmarkSite site in _near)
-            {
-                if (site.FindPlan(_seed, _ground) is { } plan && plan.Contains(pos))
-                    return plan;
-            }
-        }
-
-        return null;
-    }
+        FindLandmark(pos.X >> 4, pos.Z >> 4, plan => plan.Contains(pos)) is { } plan &&
+        Array.IndexOf(LandmarkStyles.Get(kind), plan.Style) >= 0;
 
     internal bool HasLandmark(int chunkX, int chunkZ)
     {
         int x = chunkX << 4;
         int z = chunkZ << 4;
+        return FindLandmark(chunkX, chunkZ, plan => plan.MobArea.Intersects(x, z, x | 15, z | 15)) != null;
+    }
+
+    internal LandmarkPlan FindLandmark(int chunkX, int chunkZ, Predicate<LandmarkPlan> isWanted)
+    {
         lock (_lock)
         {
             _near.Clear();
             _sources[0].AddNear(chunkX, chunkZ, _near);
             foreach (LandmarkSite site in _near)
             {
-                if (site.FindPlan(_seed, _ground) is { } plan && plan.MobArea.Intersects(x, z, x | 15, z | 15))
-                    return true;
+                if (site.FindPlan(_seed, _ground) is { } plan && isWanted(plan))
+                    return plan;
             }
         }
 
-        return false;
+        return null;
     }
 
     private void FindNear(int chunkX, int chunkZ)

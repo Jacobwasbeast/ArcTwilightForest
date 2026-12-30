@@ -13,6 +13,8 @@ internal sealed class RuinedHut : StrongholdPiece
     {
     }
 
+    internal override bool IsGuarded => false;
+
     internal override BeardKind Beard => BeardKind.None;
     internal override int SpawnList => -1;
 

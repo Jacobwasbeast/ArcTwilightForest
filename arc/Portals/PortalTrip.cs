@@ -5,6 +5,7 @@ using ArcTwilightForest.Plants;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
+using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
 using ConsolesForever.Levels.Dimensions;
 using ConsolesForever.Server.Levels;
@@ -30,7 +31,7 @@ internal static class PortalTrip
         double z = entity.Z * scale;
         level.ClampWithinLevelBounds(ref x, ref z, BorderMargin);
         BlockPos portal = FindOrBuild(level, (int)Math.Floor(x), (int)Math.Floor(z),
-            entering ? ForestSearch : OverworldSearch);
+            entering ? ForestSearch : OverworldSearch, entity as Player);
         BlockPos stand = FindStand(level, portal);
         Entity arrived = ArcDimensions.Teleport(entity, level,
             new TeleportTarget(stand.X + 0.5, stand.Y + 1.0, stand.Z + 0.5, entity.YRot, entity.XRot));
@@ -38,11 +39,11 @@ internal static class PortalTrip
             arrived.PortalCooldown = arrived.GetDimensionChangingDelay();
     }
 
-    private static BlockPos FindOrBuild(ServerLevel level, int x, int z, int radius)
+    private static BlockPos FindOrBuild(ServerLevel level, int x, int z, int radius, Player traveller)
     {
         PortalSites sites = PortalSites.Get(level);
         BlockPos? known = sites.FindNearest(level, x, z, radius);
-        BlockPos portal = known ?? FindGround(level, new BlockPos(x, 0, z));
+        BlockPos portal = known ?? FindGround(level, new BlockPos(x, 0, z), traveller);
         for (int dx = -ChunksAround; dx <= ChunksAround; ++dx)
         {
             for (int dz = -ChunksAround; dz <= ChunksAround; ++dz)
@@ -56,9 +57,9 @@ internal static class PortalTrip
         return portal;
     }
 
-    private static BlockPos FindGround(ServerLevel level, BlockPos wanted)
+    private static BlockPos FindGround(ServerLevel level, BlockPos wanted, Player traveller)
     {
-        BlockPos safe = PortalSafety.FindSafe(level, wanted);
+        BlockPos safe = PortalSafety.FindSafe(level, wanted, traveller);
         return PortalGround.Find(level, safe.X, safe.Z);
     }
 

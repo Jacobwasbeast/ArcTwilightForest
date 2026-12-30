@@ -2,12 +2,15 @@ using ArcTwilightForest.Building;
 using ArcTwilightForest.Castle;
 using ArcTwilightForest.Feats;
 using ArcTwilightForest.Geometry;
+using ArcTwilightForest.Notices;
+using ArcTwilightForest.Progression;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
+using ConsolesForever.Server.Levels;
 using ConsolesForever.Sounds;
 
 namespace ArcTwilightForest.Trophies;
@@ -47,10 +50,14 @@ public sealed class TrophyPedestalBlock : BoxedBlock
         if (level.IsClientSide || state.GetValue(Active) ||
             !TrophyTags.WakesPedestals.Contains(level.GetBlock(pos.Above())))
             return;
-        level.SetBlockAndUpdate(pos, state.SetValue(Active, true));
+        if (IsAllowed(level, pos))
+        {
+            level.SetBlockAndUpdate(pos, state.SetValue(Active, true));
+            BreakShields(level, pos);
+            level.PlaySound(null, pos, _awakening, SoundSource.Blocks, Volume, Pitch, TwilightSounds.Range);
+        }
+
         ProgressFeats.TrophyPlaced.GiveNear(level, pos, WitnessReach);
-        BreakShields(level, pos);
-        level.PlaySound(null, pos, _awakening, SoundSource.Blocks, Volume, Pitch, TwilightSounds.Range);
     }
 
     public override float GetDestroyProgress(BlockState state, Player player, Level level, BlockPos pos) =>
@@ -65,6 +72,25 @@ public sealed class TrophyPedestalBlock : BoxedBlock
         level.GetBlock(pos.Above()) is StandingTrophyBlock trophy ? trophy.Kind.Signal : 0;
 
     protected override AABB[] GetBoxes(BlockState state) => s_boxes;
+
+    private static bool IsAllowed(Level level, BlockPos pos)
+    {
+        if (level is ServerLevel server && !ProgressionRule.IsEnforced(server))
+            return true;
+        bool isAllowed = false;
+        AABB area = AABB.NewTemp(pos).Grow(WitnessReach);
+        foreach (Player player in level.Players)
+        {
+            if (!player.BoundingBox.Intersects(area))
+                continue;
+            if (player.Abilities.Instabuild || ProgressFeats.Lich.IsDoneBy(player))
+                isAllowed = true;
+            else
+                PlayerNotice.Tell(player, "misc.twilightforest.pedestal_ineligible");
+        }
+
+        return isAllowed;
+    }
 
     private static void BreakShields(Level level, BlockPos pos)
     {

@@ -25,6 +25,7 @@ internal static class TwilightSounds
     internal static SoundEvent LoyalZombieHurt { get; private set; }
     internal static SoundEvent LoyalZombieDeath { get; private set; }
     internal static SoundEvent LoyalZombieStep { get; private set; }
+    internal static SoundEvent AcidRain { get; private set; }
     internal static SoundEvent CandelabraDims { get; private set; }
     internal static SoundEvent CandelabraSparks { get; private set; }
     internal static SoundEvent OminousWhoosh { get; private set; }
@@ -100,6 +101,7 @@ internal static class TwilightSounds
         ChainFired = Add("item.twilightforest.block_and_chain.fire");
         ChainHit = Add("item.twilightforest.block_and_chain.hit");
         ChainCollide = Add("item.twilightforest.block_and_chain.collide");
+        AcidRain = Add("environment.twilightforest.acid_rain");
         CandelabraDims = TwilightRegistry.AddSound("block.twilightforest.candelabra.light");
         CandelabraSparks = TwilightRegistry.AddSound("block.twilightforest.candelabra.ominous");
         OminousWhoosh = TwilightRegistry.AddSound("block.twilightforest.ominous_fire.light");

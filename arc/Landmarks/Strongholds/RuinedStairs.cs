@@ -18,6 +18,8 @@ internal sealed class RuinedStairs : StrongholdPiece
         : base(depth, Frame(entry, facing, 2, entry.Y < HighestClimb ? 1 : 6, 5, 10, 10), facing) =>
         _isAscending = entry.Y < HighestClimb;
 
+    internal override bool IsGuarded => false;
+
     internal override BeardKind Beard => BeardKind.None;
     internal override int SpawnList => -1;
 

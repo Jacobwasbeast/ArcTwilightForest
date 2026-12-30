@@ -17,16 +17,8 @@ namespace ArcTwilightForest.Rendering.Weather;
 
 internal static class CloudWeatherRenderer
 {
-    private const int GridWidth = 32;
-    private const int GridCenter = 16;
-    private const int NormalBlendSource = 4;
-    private const int NormalBlendTarget = 5;
-    private const int Greater = 4;
-    private const float FaintestPixel = 0.01f;
-    private const float TextureRate = 0.25f;
     private const int CycleTicks = 32;
     private const int SnowCycleTicks = 512;
-    private const int FullBright = 0xF000F0;
     private static readonly ResourceLocation s_rain = new(TextureName.EnvironmentRain);
     private static readonly ResourceLocation s_snow = new(TextureName.EnvironmentSnow);
     private static readonly Dictionary<int, CloudColumns> s_columns = new();
@@ -55,92 +47,56 @@ internal static class CloudWeatherRenderer
     {
         if (!s_columns.TryGetValue(context.PlayerId, out CloudColumns columns) || columns.All.Count == 0)
             return;
-        GameRenderer renderer = context.GameRenderer();
-        float partialTick = context.TickDelta();
-        renderer.TurnOnLightLayer(partialTick);
-        GlStateManager.DisableCull();
-        GlStateManager.EnableBlend();
-        GlStateManager.BlendFunc(NormalBlendSource, NormalBlendTarget);
-        GlStateManager.AlphaFunc(Greater, FaintestPixel);
-        GlStateManager.Color4f(1.0f, 1.0f, 1.0f, 1.0f);
-        DrawAll(context, renderer, columns.All, CloudRain.Rain, s_rain);
-        DrawAll(context, renderer, columns.All, CloudRain.Snow, s_snow);
-        GlStateManager.EnableCull();
-        GlStateManager.DisableBlend();
-        renderer.TurnOffLightLayer(partialTick);
+        RainSheets.Begin(context);
+        DrawAll(context, columns.All, CloudRain.Rain, s_rain);
+        DrawAll(context, columns.All, CloudRain.Snow, s_snow);
+        RainSheets.End(context);
     }
 
-    private static void DrawAll(WorldRenderContext context, GameRenderer renderer, List<CloudColumn> columns,
-        CloudRain falling, ResourceLocation texture)
+    private static void DrawAll(WorldRenderContext context, List<CloudColumn> columns, CloudRain falling,
+        ResourceLocation texture)
     {
-        BufferBuilder builder = Tesselator.GetInstance().Builder;
-        Entity camera = renderer.GetCamera();
-        float partialTick = context.TickDelta();
-        double cameraX = Mth.Lerp(camera.XOld, camera.X, partialTick);
-        double cameraY = Mth.Lerp(camera.YOld, camera.Y, partialTick);
-        double cameraZ = Mth.Lerp(camera.ZOld, camera.Z, partialTick);
-        bool isDrawing = false;
+        bool isStarted = false;
         foreach (CloudColumn column in columns)
         {
             if (column.Falling != falling)
                 continue;
-            if (!isDrawing)
-            {
-                renderer.Minecraft.Textures.BindTexture(texture);
-                builder.Begin();
-                isDrawing = true;
-            }
-
-            float strength = column.Weather.StrengthAt(context.World(), partialTick);
-            Draw(builder, renderer, context.World(), column, strength, cameraX, cameraY, cameraZ, partialTick);
+            if (!isStarted)
+                RainSheets.Start(texture);
+            isStarted = true;
+            Draw(context, column);
         }
-
-        if (isDrawing)
-            builder.End();
-        builder.Offset(0.0f, 0.0f, 0.0f);
     }
 
-    private static void Draw(BufferBuilder builder, GameRenderer renderer, Level level, CloudColumn column,
-        float strength, double cameraX, double cameraY, double cameraZ, float partialTick)
+    private static void Draw(WorldRenderContext context, CloudColumn column)
     {
-        int gridX = Math.Clamp(column.X - Mth.Floor(cameraX) + GridCenter, 0, GridWidth - 1);
-        int gridZ = Math.Clamp(column.Z - Mth.Floor(cameraZ) + GridCenter, 0, GridWidth - 1);
-        float halfX = renderer.RainSizeX[gridZ * GridWidth + gridX] * 0.5f;
-        float halfZ = renderer.RainSizeZ[gridZ * GridWidth + gridX] * 0.5f;
+        Level level = context.World();
+        float partialTick = context.TickDelta();
+        int ticks = context.GameRenderer().TickCount;
         int seed = column.X * column.X * 3121 + column.X * 45238971 ^ column.Z * column.Z * 418711 + column.Z * 13761;
         s_random.SetSeed(seed);
         bool isRain = column.Falling == CloudRain.Rain;
         float shiftU = 0.0f;
         float shiftV;
-        int light = level.GetLightColor(new BlockPos(column.X, Math.Clamp(Mth.Floor(cameraY), column.Bottom,
-            column.Top - 1), column.Z), 0, -1);
+        int height = Math.Clamp(Mth.Floor(context.CameraPosition().Y), column.Bottom, column.Top - 1);
+        int light = level.GetLightColor(new BlockPos(column.X, height, column.Z), 0, -1);
         if (isRain)
         {
-            int phase = renderer.TickCount + seed & CycleTicks - 1;
+            int phase = ticks + seed & CycleTicks - 1;
             shiftV = (phase + partialTick) / CycleTicks * (3.0f + s_random.NextFloat());
         }
         else
         {
-            float time = renderer.TickCount + partialTick;
+            float time = ticks + partialTick;
             shiftU = s_random.NextFloat() + time * 0.01f * (float)s_random.NextGaussian();
-            shiftV = ((renderer.TickCount & SnowCycleTicks - 1) + partialTick) / SnowCycleTicks + s_random.NextFloat()
+            shiftV = ((ticks & SnowCycleTicks - 1) + partialTick) / SnowCycleTicks + s_random.NextFloat()
                 + time * 0.001f * (float)s_random.NextGaussian();
-            light = (light * 3 + FullBright) / 4;
+            light = (light * 3 + RainSheets.FullBright) / 4;
         }
 
-        float x = (float)(column.X + 0.5 - cameraX);
-        float z = (float)(column.Z + 0.5 - cameraZ);
-        float distance = MathF.Sqrt(x * x + z * z) / CloudColumns.Radius;
-        float alpha = Math.Max((1.0f - distance * distance) * (isRain ? 0.5f : 0.3f) + 0.5f, 0.0f) * strength;
-        float bottom = (float)(column.Bottom - cameraY);
-        float top = (float)(column.Top - cameraY);
-        float lowV = column.Bottom * TextureRate + shiftV;
-        float highV = column.Top * TextureRate + shiftV;
-        builder.Tex2(light);
-        builder.SetColor(1.0f, 1.0f, 1.0f, alpha);
-        builder.VertexUV(x - halfX, bottom, z - halfZ, shiftU, lowV);
-        builder.VertexUV(x + halfX, bottom, z + halfZ, 1.0f + shiftU, lowV);
-        builder.VertexUV(x + halfX, top, z + halfZ, 1.0f + shiftU, highV);
-        builder.VertexUV(x - halfX, top, z - halfZ, shiftU, highV);
+        float nearness = RainSheets.GetNearness(column.X, column.Z, CloudColumns.Radius);
+        float alpha = (nearness * (isRain ? 0.5f : 0.3f) + 0.5f) * column.Weather.StrengthAt(level, partialTick);
+        Tesselator.GetInstance().Builder.SetColor(1.0f, 1.0f, 1.0f, alpha);
+        RainSheets.Draw(column.X, column.Z, column.Bottom, column.Top, shiftU, shiftV, light);
     }
 }

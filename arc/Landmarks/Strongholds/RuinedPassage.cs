@@ -11,6 +11,8 @@ internal sealed class RuinedPassage : StrongholdPiece
         : base(depth, Frame(entry, facing, 2, 1, 5, 5, HasExit(exits, RuinExits.Ahead) ? 9 : 5), facing) =>
         _exits = exits;
 
+    internal override bool IsGuarded => false;
+
     internal override BeardKind Beard => BeardKind.None;
     internal override int SpawnList => -1;
 

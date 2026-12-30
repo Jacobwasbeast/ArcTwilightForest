@@ -19,6 +19,7 @@ using ArcTwilightForest.Rendering.Mobs.Ice;
 using ArcTwilightForest.Rendering.Mobs.Tower;
 using ArcTwilightForest.Rendering.Paintings;
 using ArcTwilightForest.Rendering.Particles;
+using ArcTwilightForest.Rendering.Progression;
 using ArcTwilightForest.Rendering.Projectiles;
 using ArcTwilightForest.Rendering.Prospecting;
 using ArcTwilightForest.Rendering.Racks;
@@ -83,5 +84,8 @@ public sealed class TwilightForestClient : IClientModInitializer
         ShroudTooltip.Register();
         TwilightParticles.Register();
         CloudWeatherRenderer.Register();
+        LockedWeather.Register();
+        GuardGlowView.Register();
+        LockPopup.Register();
     }
 }

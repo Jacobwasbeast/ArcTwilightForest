@@ -19,6 +19,7 @@ internal static class ProgressFeats
     internal static Feat Pedestal { get; private set; }
     internal static Feat Knights { get; private set; }
     internal static Feat Yeti { get; private set; }
+    internal static Feat Glacier { get; private set; }
     internal static Feat Merge { get; private set; }
     internal static Feat Troll { get; private set; }
 
@@ -37,12 +38,12 @@ internal static class ProgressFeats
         AddDarkForest(page);
         Yeti = AddBoss(page, TwilightBosses.AlphaYeti, new FeatLook("alpha_yeti_fur")
             { Words = new[] { Entity + "alpha_yeti" } }, "yeti", new[] { "alpha_yeti_trophy", "alpha_yeti_fur" }, Lich);
-        Feat glacier = AddBoss(page, TwilightBosses.SnowQueen, new FeatLook("snow_queen_trophy")
+        Glacier = AddBoss(page, TwilightBosses.SnowQueen, new FeatLook("snow_queen_trophy")
             { Words = new[] { Entity + "snow_queen" } }, "glacier", new[] { "snow_queen_trophy" }, Yeti);
         Merge = page.Add("progress_merge", new FeatLook("uberous_soil")
         {
             Words = new[] { Entity + "hydra", Entity + "ur_ghast", Entity + "snow_queen" }
-        }, Hydra, s_urGhast, glacier);
+        }, Hydra, s_urGhast, Glacier);
         AddHighlands(page);
     }
 

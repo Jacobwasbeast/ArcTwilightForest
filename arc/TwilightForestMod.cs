@@ -49,6 +49,7 @@ using ArcTwilightForest.Mushrooms;
 using ArcTwilightForest.Paintings;
 using ArcTwilightForest.Plants;
 using ArcTwilightForest.Portals;
+using ArcTwilightForest.Progression;
 using ArcTwilightForest.Projectiles;
 using ArcTwilightForest.Prospecting;
 using ArcTwilightForest.Racks;
@@ -150,5 +151,6 @@ public sealed class TwilightForestMod : IModInitializer
         FixedEnchantments.Register();
         TwilightPortals.Register();
         ForestFeats.Register();
+        TwilightLocks.Register();
     }
 }

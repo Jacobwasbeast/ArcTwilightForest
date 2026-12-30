@@ -19,6 +19,7 @@ internal abstract class LandmarkPiece
     internal virtual int Order => 0;
     internal virtual bool IsOpenToGrowth => false;
     internal virtual int GrowthGap => 0;
+    internal virtual bool IsGuarded => true;
 
     internal abstract void Build(PieceCanvas canvas);
 }

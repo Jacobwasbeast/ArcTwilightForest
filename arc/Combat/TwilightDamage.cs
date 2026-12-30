@@ -28,6 +28,8 @@ internal sealed class TwilightDamage : DamageSource
         new TwilightDamage(" was scalded by fiery tears").BypassArmor();
     internal static DamageSource FireJet { get; } = new TwilightDamage(" was burnt to a crisp").SetIsFire();
 
+    internal static DamageSource AcidRain { get; } =
+        new TwilightDamage(" went dancing in the acid rain").BypassArmor().SetMagic();
     internal static DamageSource OminousFire { get; } =
         new TwilightDamage(" was subsumed by ominous fire").BypassArmor().SetMagic();
 

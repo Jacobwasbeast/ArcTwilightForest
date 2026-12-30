@@ -90,6 +90,9 @@ internal sealed class LandmarkPlan
     internal bool Contains(BlockPos pos) =>
         Bounds.IsInside(pos) && Array.Exists(_pieces, piece => piece.Box.IsInside(pos));
 
+    internal bool Guards(BlockPos pos) =>
+        Bounds.IsInside(pos) && Array.Exists(_pieces, piece => piece.IsGuarded && piece.Box.IsInside(pos));
+
     internal int FindSpawnList(BlockPos pos)
     {
         int list = -1;
