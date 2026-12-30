@@ -15,7 +15,11 @@ internal static class MushroomGrowths
     {
         growths.Add(new ForestGrowth(ForestKinds.MushroomWoods, new ForestPlacement
         {
-            Feature = new MyceliumFeature(), Spot = ForestSpot.Floor, Rarity = 3, Use = LandUse.Surface
+            Feature = new SoilPatchFeature(GameBlocks.Mycelium, GameBlocks.GrassBlock)
+            {
+                Smallest = 4, Largest = 6, Depth = 3
+            },
+            Spot = ForestSpot.Floor, Rarity = 3, Use = LandUse.Surface
         }));
         AddPatch(growths, ForestKinds.MushroomWoods, GameBlocks.BrownMushroom, 256);
         AddPatch(growths, ForestKinds.MushroomWoods, GameBlocks.RedMushroom, 512);

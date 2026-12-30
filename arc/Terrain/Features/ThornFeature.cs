@@ -18,6 +18,7 @@ internal sealed class ThornFeature : Feature
     private const int LeafOdds = 3;
     private const int RoseOdds = 50;
     private const int LongEnough = 3;
+    private const int HighestTop = TerrainHeights.SeaLevel + 150;
 
     internal ThornFeature() : base(false)
     {
@@ -27,7 +28,8 @@ internal sealed class ThornFeature : Feature
     {
         int length = 2 + random.NextInt(4);
         int most = 2 + random.NextInt(4) + random.NextInt(4) + random.NextInt(4);
-        Grow(level, random, origin, origin, length, Direction.UP, most);
+        if (Math.Max(level.GetHeightmapHeight(origin.X, origin.Z), origin.Y + length) <= HighestTop)
+            Grow(level, random, origin, origin, length, Direction.UP, most);
         return true;
     }
 

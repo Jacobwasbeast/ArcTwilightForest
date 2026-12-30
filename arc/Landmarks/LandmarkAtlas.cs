@@ -20,7 +20,7 @@ internal sealed class LandmarkAtlas
     private readonly Level _level;
     private readonly long _seed;
     private readonly GroundLevels _ground;
-    private readonly Dictionary<long, LandmarkRegion> _regions = new();
+    private readonly Dictionary<long, LandmarkSite[]> _regions = new();
     private readonly Queue<long> _order = new();
     private readonly Lock _lock = new();
 
@@ -44,11 +44,13 @@ internal sealed class LandmarkAtlas
             {
                 for (int stepZ = -1; stepZ <= 1; ++stepZ)
                 {
-                    LandmarkRegion region = GetRegion(middleX + stepX * LandmarkGrid.RegionChunks,
-                        middleZ + stepZ * LandmarkGrid.RegionChunks);
-                    if (region.Style != null && Math.Abs(region.ChunkX - chunkX) <= region.Style.Reach &&
-                        Math.Abs(region.ChunkZ - chunkZ) <= region.Style.Reach)
-                        plans.Add(GetPlan(region));
+                    foreach (LandmarkSite site in GetSites(middleX + stepX * LandmarkGrid.RegionChunks,
+                                 middleZ + stepZ * LandmarkGrid.RegionChunks))
+                    {
+                        if (Math.Abs(site.ChunkX - chunkX) <= site.Style.Reach &&
+                            Math.Abs(site.ChunkZ - chunkZ) <= site.Style.Reach)
+                            plans.Add(GetPlan(site));
+                    }
                 }
             }
         }
@@ -58,15 +60,27 @@ internal sealed class LandmarkAtlas
     {
         mobs = null;
         BlockPos center = LandmarkGrid.GetNearestCenter(pos.X >> 4, pos.Z >> 4);
-        LandmarkPlan plan;
+        LandmarkSite[] sites;
         lock (_lock)
         {
-            LandmarkRegion region = GetRegion(center.X >> 4, center.Z >> 4);
-            if (region.Style == null)
-                return false;
-            plan = GetPlan(region);
+            sites = GetSites(center.X >> 4, center.Z >> 4);
+            foreach (LandmarkSite site in sites)
+                GetPlan(site);
         }
 
+        foreach (LandmarkSite site in sites)
+        {
+            if (TryFindMobs(site.Plan, center, category, pos, out mobs))
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool TryFindMobs(LandmarkPlan plan, BlockPos center, MobCategory category, BlockPos pos,
+        out List<MobSpawnerData> mobs)
+    {
+        mobs = null;
         int chunkX = pos.X & ~15;
         int chunkZ = pos.Z & ~15;
         bool isPeopled = plan.Style.GetMonsters(0) != null;
@@ -87,24 +101,27 @@ internal sealed class LandmarkAtlas
         return true;
     }
 
-    private LandmarkRegion GetRegion(int chunkX, int chunkZ)
+    private LandmarkSite[] GetSites(int chunkX, int chunkZ)
     {
         BlockPos center = LandmarkGrid.GetNearestCenter(chunkX, chunkZ);
         long key = ChunkPos.AsLong(center.X >> 4, center.Z >> 4);
-        if (_regions.TryGetValue(key, out LandmarkRegion region))
-            return region;
+        if (_regions.TryGetValue(key, out LandmarkSite[] sites))
+            return sites;
         if (_regions.Count == MostRegions)
             _regions.Remove(_order.Dequeue());
-        region = new LandmarkRegion(LandmarkStyles.Get(LandmarkPicker.Pick(_level, center.X >> 4, center.Z >> 4)),
-            center.X >> 4, center.Z >> 4);
-        _regions.Add(key, region);
+        LandmarkStyle[] styles =
+            LandmarkStyles.Get(LandmarkPicker.Pick(_level, center.X >> 4, center.Z >> 4));
+        sites = new LandmarkSite[styles.Length];
+        for (int i = 0; i < sites.Length; ++i)
+            sites[i] = new LandmarkSite(styles[i], center.X >> 4, center.Z >> 4);
+        _regions.Add(key, sites);
         _order.Enqueue(key);
-        return region;
+        return sites;
     }
 
-    private LandmarkPlan GetPlan(LandmarkRegion region)
+    private LandmarkPlan GetPlan(LandmarkSite site)
     {
-        return region.Plan ??= region.Style.Plan(region.ChunkX, region.ChunkZ,
-            new Random(_seed + region.ChunkX * SeedStepX + region.ChunkZ * SeedStepZ), _ground);
+        return site.Plan ??= site.Style.Plan(site.ChunkX, site.ChunkZ,
+            new Random(_seed + site.ChunkX * SeedStepX + site.ChunkZ * SeedStepZ), _ground);
     }
 }

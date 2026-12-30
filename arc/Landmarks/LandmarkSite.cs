@@ -1,8 +1,8 @@
 namespace ArcTwilightForest.Landmarks;
 
-internal sealed class LandmarkRegion
+internal sealed class LandmarkSite
 {
-    internal LandmarkRegion(LandmarkStyle style, int chunkX, int chunkZ)
+    internal LandmarkSite(LandmarkStyle style, int chunkX, int chunkZ)
     {
         Style = style;
         ChunkX = chunkX;
