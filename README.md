@@ -1,62 +1,55 @@
-Twilight Forest [![Discord](https://img.shields.io/discord/313006291012288521.svg?colorB=7289DA&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAABWAgMAAABnZYq0AAAACVBMVEUAAB38%2FPz%2F%2F%2F%2Bm8P%2F9AAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfhBxwQJhxy2iqrAAABoElEQVRIx7WWzdGEIAyGgcMeKMESrMJ6rILZCiiBg4eYKr%2Fd1ZAfgXFm98sJfAyGNwno3G9sLucgYGpQ4OGVRxQTREMDZjF7ILSWjoiHo1n%2BE03Aw8p7CNY5IhkYd%2F%2F6MtO3f8BNhR1QWnarCH4tr6myl0cWgUVNcfMcXACP1hKrGMt8wcAyxide7Ymcgqale7hN6846uJCkQxw6GG7h2MH4Czz3cLqD1zHu0VOXMfZjHLoYvsdd0Q7ZvsOkafJ1P4QXxrWFd14wMc60h8JKCbyQvImzlFjyGoZTKzohwWR2UzSONHhYXBQOaKKsySsahwGGDnb%2FiYPJw22sCqzirSULYy1qtHhXGbtgrM0oagBV4XiTJok3GoLoDNH8ooTmBm7ZMsbpFzi2bgPGoXWXME6XT%2BRJ4GLddxJ4PpQy7tmfoU2HPN6cKg%2BledKHBKlF8oNSt5w5g5o8eXhu1IOlpl5kGerDxIVT%2BztzKepulD8utXqpChamkzzuo7xYGk%2FkpSYuviLXun5bzdRf0Krejzqyz7Z3p0I1v2d6HmA07dofmS48njAiuMgAAAAASUVORK5CYII%3D)](https://discord.gg/6v3z26B) [![Crowdin](https://badges.crowdin.net/twilight-forest/localized.svg)](https://crowdin.com/project/twilight-forest) [![Curseforge](http://cf.way2muchnoise.eu/full_227639_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) [![Curseforge](http://cf.way2muchnoise.eu/versions/For%20MC_227639_all.svg)](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest)
-==============
+# The Twilight Forest for Arc
 
-This is the home of the Twilight Forest mod for Minecraft 1.12 and beyond.
+The Twilight Forest for Consoles Forever, rebuilt in C# as an ArcLoader mod. The forest, its landmarks, all the bosses
+and creatures, the magic trees and the gear are here, and every menu works with a mouse, a controller, touch and split
+screen.
 
-## Licensing
-Code unless otherwise stated default to our [LICENSE file here](LICENSE)
+This is an unofficial fork. Team Twilight didn't make it and doesn't support it, so please don't take problems with it
+to them.
 
-Non-Code, [Non-Sound](src/main/resources/assets/twilightforest/sounds) and [Non-Structure](src/main/resources/data/twilightforest/structure) assets [(Located here)](src/main/resources/assets) go by our [ASSET_LICENSE file here](ASSET_LICENSE)
+## Getting there
 
-Sound based assets [(Located Here)](src/main/resources/assets/twilightforest/sounds) and Structure based assets [(Located Here)](src/main/resources/data/twilightforest/structure) are **All Rights Reserved**
+Dig a 2 by 2 pool of water, plant flowers all around it and throw in a diamond.
 
-## Downloads
-Releases will be available on [CurseForge](https://minecraft.curseforge.com/projects/the-twilight-forest) when ready.
+Beat the bosses in order: some places stay closed until you have a trophy or prize from the one before. The achievements
+page shows what comes next.
 
-Alternatively, grab your experimental builds from our [Discord](https://discord.gg/6v3z26B). See the #faq channel for more details.
+## Controls
 
-## Community
-Keep in touch with development on our [Discord server](https://discord.gg/6v3z26B). We also have a [Twitter account](https://twitter.com/teamtwilightdev) we post development and Twilight Forest-related content on.
+| | Keyboard | Controller | Touch |
+| --- | --- | --- | --- |
+| Swap hotbar with the traveller's belt | V | D-pad right | Hotbar, top right |
+| Zoom with the goggles (hold) | Z | D-pad up | Magnifier, top right |
+| Next map on the item display | X | D-pad down | Map, top right |
+| See red thread through walls | Not set | Not set | Spool, top right |
 
-## Translation
-Submitting translations for Twilight Forest can be done via our [Crowdin page](https://crowdin.com/project/twilight-forest). Consider helping us out if you're fluent in any language at all! Alternatively, translations can still be submitted via pull requests.
+A touch button only shows while you wear what it needs.
 
-## Maven
-### 1.20.6+
-https://maven.tamaized.com/#/releases/team-twilight/twilightforest/
+## What works differently
 
-```
-repositories {
-    maven {
-        url = "https://maven.tamaized.com/releases"
-    }
-}
+- **Colours of the land** change by whole columns, because biomes in this game have no height.
+- **Achievements** are goals on one page of the game's own list. Hidden ones stay hidden until you earn them.
+- **Darkness** is Blindness, and copper, amethyst and mud recipes use older materials.
+- **Shulker boxes** taken apart in the uncrafting table give back what was inside.
 
-dependencies {
-    implementation "team-twilight:twilightforest:{version}:universal"
-}
-```
-### 1.20.5 and below
-https://modmaven.dev/teamtwilight/twilightforest/
+## What is missing
 
-```
-repositories {
-    maven {
-        url = "https://modmaven.dev/"
-    }
-}
+- Anything made from blocks newer than Minecraft 1.16.5: the vangrove, cherry and bamboo variants, armour trims,
+  powder snow and decorated pots.
+- Candle cakes, the Curios slots for charms and the developer commands.
+- Links to other mods.
 
-dependencies {
-    implementation fg.deobf("teamtwilight:twilightforest:{version}:universal")
-}
-```
+The final castle has no boss yet, as in the original.
 
-## YourKit
-![](https://www.yourkit.com/images/yklogo.png)
+## Building
 
-We appreciate YourKit, LLC for providing the project developers licenses of its profiler to help us improve performance!
+There is no download, so you build it yourself. You need .NET 10 and Arc API 0.75.0 or newer.
 
-YourKit supports open source projects with its full-featured Java Profiler.
-YourKit, LLC is the creator of [YourKit Java Profiler](https://www.yourkit.com/java/profiler/)
-and [YourKit .NET Profiler](https://www.yourkit.com/.net/profiler/),
-innovative and intelligent tools for profiling Java and .NET applications.
+1. Put `ArcLoader`, `ArcLoaderAPI` and `ConsolesForever` next to the `ArcMods` folder and build each one.
+2. Run `dotnet build -c Release` here.
+3. Copy `bin/Release/net10.0` into your mods folder.
+
+## License
+
+The code is LGPL 2.1, see [LICENSE](LICENSE). The art is CC BY-NC-SA 4.0, see [ASSET_LICENSE](ASSET_LICENSE). The sounds
+and the buildings in `data` belong to Team Twilight, all rights reserved, so don't share a built copy.
