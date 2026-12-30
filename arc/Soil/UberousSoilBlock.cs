@@ -1,5 +1,6 @@
 using Arc.Api.Tags;
 using Arc.Api.Util;
+using ArcTwilightForest.Beanstalk;
 using ArcTwilightForest.Mushrooms;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.Plants;
@@ -7,6 +8,7 @@ using ConsolesForever.Blocks.Plants.Crops;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
+using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Materials;
 using ConsolesForever.Levels;
@@ -20,6 +22,10 @@ public sealed class UberousSoilBlock : Block, IBonemealableBlock
     private const int Meals = 15;
     private const int WettestSoil = 7;
     private const int LevelsPerSide = 3;
+    private const int SparkleOdds = 5;
+    private const int Sparkles = 2;
+    private const double SparkleHeight = 1.25;
+    private const double SparkleRange = 32.0;
     private static readonly AABB s_shape = AABB.NewPermanent(0.0, 0.0, 0.0, 1.0, 0.9375, 1.0);
     private static readonly Tag<Block> s_dirt = TagRegistry.Block(new Identifier("minecraft:dirt"));
 
@@ -74,6 +80,17 @@ public sealed class UberousSoilBlock : Block, IBonemealableBlock
         }
     }
 
+    public override void AnimateTick(BlockState state, Level level, BlockPos pos, Random random)
+    {
+        if (random.NextInt(SparkleOdds) != 0 || !IsBeanCarrierNear(level, pos))
+            return;
+        for (int i = 0; i < Sparkles; ++i)
+        {
+            level.AddParticle(ParticleType.ParticleHappyVillager, pos.X + random.NextDouble(), pos.Y + SparkleHeight,
+                pos.Z + random.NextDouble(), 0.0, 0.0, 0.0, System.Array.Empty<int>());
+        }
+    }
+
     public bool IsValidBonemealTarget(Level level, BlockPos pos, BlockState state, bool isClientSide)
     {
         foreach (Direction side in DirectionPlane.Horizontal.Iterator())
@@ -98,6 +115,14 @@ public sealed class UberousSoilBlock : Block, IBonemealableBlock
             level.SetBlockAndUpdate(target, DefaultBlockState);
             return;
         }
+    }
+
+    private static bool IsBeanCarrierNear(Level level, BlockPos pos)
+    {
+        Player player = level.GetNearestPlayer(pos.X + 0.5, pos.Y + 0.5, pos.Z + 0.5, SparkleRange,
+            false, SparkleRange);
+        return player != null && (player.GetMainHandItem().GetItem() == TwilightBeanstalk.Beans ||
+                                  player.GetOffhandItem().GetItem() == TwilightBeanstalk.Beans);
     }
 
     private void Wake(Level level, BlockPos pos)

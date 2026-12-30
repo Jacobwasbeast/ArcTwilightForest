@@ -62,7 +62,8 @@ internal static class TwilightTrees
         fire.Add(HardenedDarkLeaves, 0, DarkBurning);
         RainbowOakLeaves = AddLeaves("rainbow_oak_leaves", new TwilightLeafBlock());
         TimeLeaves = AddLeaves("time_leaves", new TwilightLeafBlock());
-        TransformationLeaves = AddLeaves("transformation_leaves", new TwilightLeafBlock());
+        TransformationLeafBlock.RegisterRune();
+        TransformationLeaves = AddLeaves("transformation_leaves", new TransformationLeafBlock());
         MiningLeaves = AddLeaves("mining_leaves", new TwilightLeafBlock());
         SortingLeaves = AddLeaves("sorting_leaves", new TwilightLeafBlock());
         BeanstalkLeaves = AddLeaves("beanstalk_leaves",

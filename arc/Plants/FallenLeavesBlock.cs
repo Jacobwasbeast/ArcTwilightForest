@@ -4,6 +4,7 @@ using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Math;
 
 namespace ArcTwilightForest.Plants;
 
@@ -46,12 +47,18 @@ public sealed class FallenLeavesBlock : Bush
 
     public override void EntityInside(Level level, BlockPos pos, BlockState state, Entity entity)
     {
-        int deep = state.GetValue(Layers) - FreeLayers;
+        int layers = state.GetValue(Layers);
+        if (entity is LivingEntity)
+            LeafLitter.Stir(level, pos, layers, entity);
+        int deep = layers - FreeLayers;
         if (deep <= 0)
             return;
         double speed = 1.0 - SlowdownPerLayer * deep;
         entity.MakeStuckInBlock(state, speed, 1.0, speed);
     }
+
+    public override void AnimateTick(BlockState state, Level level, BlockPos pos, Random random) =>
+        LeafLitter.Drop(level, pos, random);
 
     public override BlockState GetBlockState(int data)
     {

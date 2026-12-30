@@ -47,6 +47,7 @@ internal static class TwilightPlants
         Fiddlehead = Add("fiddlehead", new ForestPlantBlock(Material.ReplaceablePlant,
             AABB.NewPermanent(0.1875, 0.0, 0.1875, 0.8125, 0.875, 0.8125)), SoundType.Grass, CommonCompost);
         Block torchberryPlant = Add("torchberry_plant", new TorchberryPlantBlock(), SoundType.Roots, RichCompost);
+        LeafLitter.Register();
         FallenLeaves = new FallenLeavesBlock();
         BuildingBlocks.Add("fallen_leaves", FallenLeaves, new FallenLeavesItem(FallenLeaves),
             MakeSettings(SoundType.Grass));

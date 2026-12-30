@@ -11,11 +11,13 @@ using ArcTwilightForest.Mobs.Bosses.AuroraPalace;
 using ArcTwilightForest.Mobs.Bosses.DarkTower;
 using ArcTwilightForest.Mobs.Monsters;
 using ArcTwilightForest.Mobs.Monsters.Ice;
+using ArcTwilightForest.Plants;
 using ArcTwilightForest.Progression;
 using ArcTwilightForest.Racks;
 using ArcTwilightForest.Scepters;
 using ArcTwilightForest.Travellers;
 using ArcTwilightForest.Travellers.Moves;
+using ArcTwilightForest.Trees;
 using ArcTwilightForest.Trophies;
 
 namespace ArcTwilightForest.Rendering.Particles;
@@ -56,6 +58,8 @@ internal static class TwilightParticles
         factories.Register(TwilightRacks.Haze, new HazeProvider());
         factories.Register(TwilightQueen.Beam, sprites => new IceBeamProvider(sprites));
         factories.Register(TwilightGhast.Tear, new TearProvider());
+        factories.Register(LeafLitter.Leaf, sprites => new FallenLeafProvider(sprites));
+        factories.Register(TransformationLeafBlock.Rune, new LeafRuneProvider());
         factories.Register(GuardNotice.Spark, new GuardSparkProvider());
         factories.Register(TwilightCastle.Annihilate, sprites => new AnnihilateProvider(sprites));
     }
