@@ -1,4 +1,5 @@
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.States;
@@ -7,6 +8,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Server.Levels;
+using ConsolesForever.Util.Text;
 using Random = ConsolesForever.Util.Math.Random;
 
 namespace ArcTwilightForest.Trophies;
@@ -45,6 +47,10 @@ public abstract class TrophyBlock : BoxedBlock, IEntityBlock
             Cry(level, pos);
         level.SetBlockAndUpdate(pos, state.SetValue(Powered, isPowered));
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsUse) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player) => true;
 

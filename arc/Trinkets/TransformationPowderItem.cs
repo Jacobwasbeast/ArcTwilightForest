@@ -3,6 +3,7 @@ using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Trinkets;
 
@@ -14,6 +15,8 @@ public sealed class TransformationPowderItem : Item
     internal TransformationPowderItem()
     {
     }
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsUse;
 
     public override bool InteractEnemy(ItemInstance itemInstance, Player player, LivingEntity target,
         InteractionHand hand)

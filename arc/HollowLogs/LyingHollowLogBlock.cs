@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Plants;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
@@ -8,6 +9,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Tools;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 
 namespace ArcTwilightForest.HollowLogs;
@@ -35,6 +37,10 @@ public sealed class LyingHollowLogBlock : HollowLogBlock
     internal static EnumProperty<LogLining> Lining { get; } = new("variant", typeof(LogLining), LogLining.All);
 
     internal BlockState Along(DirectionAxis axis) => DefaultBlockState.SetValue(HorizontalAxisProperty, axis);
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsUse) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

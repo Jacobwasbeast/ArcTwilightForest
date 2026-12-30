@@ -5,6 +5,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Ropes;
 
@@ -16,6 +17,8 @@ public sealed class RopeItem : BlockItem
     private readonly RopeBlock _rope;
 
     internal RopeItem(RopeBlock rope) : base(rope) => _rope = rope;
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsPlace;
 
     public override InteractionResult UseOn(Player player, Level level, BlockPos pos, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool simulate)

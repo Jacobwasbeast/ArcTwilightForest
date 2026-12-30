@@ -13,6 +13,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Items.Materials;
 using ConsolesForever.Levels;
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 
 namespace ArcTwilightForest.Soil;
@@ -79,6 +80,11 @@ public sealed class UberousSoilBlock : Block, IBonemealableBlock
             Feed(level, pos.Below());
         }
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        tooltipData.ItemInstance.GetItem() == TwilightBeanstalk.Beans
+            ? StringId.TooltipsPlant
+            : base.GetInteractTooltip(tooltipData);
 
     public override void AnimateTick(BlockState state, Level level, BlockPos pos, Random random)
     {

@@ -31,6 +31,8 @@ public sealed class OreMeterItem : UncommonItem
         SetMaxStackSize(1);
     }
 
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsUse;
+
     public override void InventoryTick(ItemInstance itemInstance, Level level, Entity entity, int slot, bool selected)
     {
         if (!level.IsClientSide && OreMeterData.IsScanning(itemInstance))

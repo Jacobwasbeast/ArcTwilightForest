@@ -1,4 +1,5 @@
 using ArcTwilightForest.Materials;
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -7,6 +8,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Items.Enchantments;
 using ConsolesForever.Items.Tools;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Woods;
 
@@ -15,6 +17,13 @@ public sealed class LiverootBlock : Block
     internal LiverootBlock() : base(Material.Wood)
     {
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsStrip) ??
+        base.GetInteractTooltip(tooltipData);
+
+    public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player) =>
+        player.GetMainHandItem().GetItem() is AxeItem;
 
     public override bool Use(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool clientSide)

@@ -49,6 +49,10 @@ public sealed class BanisterBlock : BoxedBlock
                 : BanisterShape.Tall);
     }
 
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsRotate) ??
+        base.GetInteractTooltip(tooltipData);
+
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {
         return player.GetMainHandItem().GetItem() is AxeItem;

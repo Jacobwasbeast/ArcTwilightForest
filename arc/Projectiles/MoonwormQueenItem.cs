@@ -9,6 +9,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Projectiles;
 
@@ -25,6 +26,8 @@ public sealed class MoonwormQueenItem : Item
         SetMaxStackSize(1);
         SetMaxDamage(Durability);
     }
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsThrow;
 
     public override Rarity GetRarity(ItemInstance itemInstance) => Rarity.Rare;
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Trees;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
@@ -9,6 +10,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Loot;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 using Random = ConsolesForever.Util.Math.Random;
 
@@ -107,6 +109,11 @@ public abstract class BushBlock : Block
             Grow(level, pos, state, state.GetValue(Age) + 1);
         BushSnow.Melt(level, pos, level.GetBlockState(pos));
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData,
+            tooltipData.BlockState.GetValue(Age) == RipeAge ? StringId.TooltipsCollect : StringId.TooltipsPlace) ??
+        base.GetInteractTooltip(tooltipData);
 
     public sealed override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

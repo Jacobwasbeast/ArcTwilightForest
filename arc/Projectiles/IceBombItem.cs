@@ -4,6 +4,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Projectiles;
 
@@ -15,6 +16,8 @@ public sealed class IceBombItem : Item
     private const float Volume = 0.5f;
 
     internal IceBombItem() => SetMaxStackSize(StackLimit);
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsThrow;
 
     public override InteractionResultHolder Use(Level level, Player player, InteractionHand hand)
     {

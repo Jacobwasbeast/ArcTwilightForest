@@ -9,6 +9,7 @@ using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Scepters;
 
@@ -20,6 +21,8 @@ public sealed class MysticCrownItem : UncommonItem
 
     internal static bool IsWornBy(LivingEntity wearer) =>
         wearer.GetItemSlot(EquipmentSlot.Head).GetItem() is MysticCrownItem;
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsUse;
 
     public override InteractionResultHolder Use(Level level, Player player, InteractionHand hand)
     {

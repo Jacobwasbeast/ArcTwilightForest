@@ -24,6 +24,8 @@ public abstract class ScepterItem : UncommonItem
         SetMaxDamage(uses);
     }
 
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsUse;
+
     public sealed override InteractionResultHolder Use(Level level, Player player, InteractionHand hand)
     {
         ItemInstance held = player.GetItemInHand(hand);

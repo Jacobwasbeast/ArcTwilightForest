@@ -1,6 +1,7 @@
 using Arc.Api.Achievements;
 using ArcTwilightForest.Building;
 using ArcTwilightForest.Feats;
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -9,6 +10,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Experiments;
 
@@ -48,6 +50,11 @@ public sealed class ExperimentBlock : BoxedBlock
     {
         return new ItemInstance(TwilightExperiments.Slice);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData,
+            tooltipData.Player.IsSneaking() ? StringId.TooltipsCollect : StringId.TooltipsEat) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

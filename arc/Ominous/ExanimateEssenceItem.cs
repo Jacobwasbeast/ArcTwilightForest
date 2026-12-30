@@ -8,6 +8,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Ominous;
 
@@ -16,6 +17,8 @@ public sealed class ExanimateEssenceItem : Item
     private const float WhooshVolume = 1.5f;
     private const float WhooshPitch = 0.75f;
     private const float WhooshRange = 0.2f;
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsUse;
 
     public override Rarity GetRarity(ItemInstance itemInstance) => Rarity.Uncommon;
 

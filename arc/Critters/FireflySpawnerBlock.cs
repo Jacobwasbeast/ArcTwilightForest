@@ -7,6 +7,7 @@ using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 using Random = ConsolesForever.Util.Math.Random;
 
 namespace ArcTwilightForest.Critters;
@@ -49,6 +50,10 @@ public sealed class FireflySpawnerBlock : Block
         if (random.NextInt(SparkOdds) == 0)
             JarSparks.Show(level, pos, random);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsUse) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

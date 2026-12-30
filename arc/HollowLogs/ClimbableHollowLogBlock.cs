@@ -1,4 +1,5 @@
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -6,6 +7,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Items.Tools;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 
 namespace ArcTwilightForest.HollowLogs;
@@ -31,6 +33,10 @@ public sealed class ClimbableHollowLogBlock : HollowLogBlock
     private static EnumProperty<LogClimb> Climb { get; } = new("variant", typeof(LogClimb), LogClimb.All);
 
     internal BlockState With(LogClimb climb, Direction facing) => With(DefaultBlockState, climb, facing);
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsShear) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

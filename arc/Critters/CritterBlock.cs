@@ -1,6 +1,7 @@
 using System;
 using ArcTwilightForest.Feats;
 using ArcTwilightForest.Jars;
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
@@ -14,6 +15,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Loot;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 
 namespace ArcTwilightForest.Critters;
@@ -87,6 +89,10 @@ public sealed class CritterBlock : Block, IEntityBlock
         if (!level.IsClientSide && !CanSurvive(level, pos, state))
             level.DestroyBlock(pos, true);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsCollect) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

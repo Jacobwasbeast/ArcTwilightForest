@@ -10,6 +10,7 @@ using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Mobs.Animals;
 
@@ -47,6 +48,11 @@ public sealed class Deer : ForestAnimal
         GetAttribute(SharedMonsterAttributes.MaxHealth).SetBaseValue(Health);
         GetAttribute(SharedMonsterAttributes.MovementSpeed).SetBaseValue(Pace);
     }
+
+    public override string GetInteractTooltip(EntityTooltipDataHolder tooltipData) =>
+        tooltipData.ItemInstance.GetItem() == TwilightFood.DeerCracker && GetHealth() < GetMaxHealth()
+            ? StringId.TooltipsFeed
+            : base.GetInteractTooltip(tooltipData);
 
     public override bool MobInteract(Player player, InteractionHand hand)
     {

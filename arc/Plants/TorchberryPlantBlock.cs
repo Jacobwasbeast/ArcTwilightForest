@@ -1,3 +1,4 @@
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -6,6 +7,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Plants;
 
@@ -28,6 +30,10 @@ public sealed class TorchberryPlantBlock : HangingPlantBlock, IBonemealableBlock
     {
         return state.GetValue(HasTorchberries) ? RipeLight : BareLight;
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsCollect) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

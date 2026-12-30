@@ -17,6 +17,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Scepters;
 
@@ -79,6 +80,12 @@ public sealed class LoyalZombie : TamableAnimal
             Hurt(TwilightDamage.Expired, Decay);
         base.AiStep();
     }
+
+    public override string GetInteractTooltip(EntityTooltipDataHolder tooltipData) =>
+        IsOwnedBy(tooltipData.Player) &&
+        tooltipData.ItemInstance.GetItem() == ConsolesForever.Items.Items.RottenFlesh
+            ? StringId.TooltipsHeal
+            : base.GetInteractTooltip(tooltipData);
 
     public override bool MobInteract(Player player, InteractionHand hand)
     {

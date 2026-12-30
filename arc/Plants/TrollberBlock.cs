@@ -1,3 +1,4 @@
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -5,6 +6,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Plants;
 
@@ -15,6 +17,10 @@ public sealed class TrollberBlock : TrollRootBlock
     private readonly Block _picked;
 
     internal TrollberBlock(Block picked) => _picked = picked;
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsCollect) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player) => true;
 

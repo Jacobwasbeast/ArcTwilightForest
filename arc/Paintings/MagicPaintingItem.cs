@@ -24,6 +24,8 @@ public sealed class MagicPaintingItem : Item
         return stack;
     }
 
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsHang;
+
     public override InteractionResult UseOn(Player player, Level level, BlockPos pos, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool simulate)
     {

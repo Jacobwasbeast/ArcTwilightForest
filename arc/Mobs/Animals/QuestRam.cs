@@ -12,6 +12,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
 using ConsolesForever.Server.Levels;
+using ConsolesForever.Util.Text;
 using DamageSource = ConsolesForever.Entities.Damage.DamageSource;
 using GameEntityType = ConsolesForever.Entities.EntityType;
 
@@ -132,6 +133,11 @@ public sealed class QuestRam : ForestAnimal, IHomebound
 
         base.CustomServerAiStep();
     }
+
+    public override string GetInteractTooltip(EntityTooltipDataHolder tooltipData) =>
+        Wants(tooltipData.ItemInstance)
+            ? StringId.TooltipsFeed
+            : base.GetInteractTooltip(tooltipData);
 
     public override bool MobInteract(Player player, InteractionHand hand)
     {

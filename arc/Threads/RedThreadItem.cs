@@ -7,6 +7,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Threads;
 
@@ -17,6 +18,8 @@ public sealed class RedThreadItem : BlockItem
     internal RedThreadItem(Block thread) : base(thread)
     {
     }
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsPlace;
 
     public override InteractionResult UseOn(Player player, Level level, BlockPos pos, InteractionHand hand,
         Direction direction, float hitX, float hitY, float hitZ, bool simulate)

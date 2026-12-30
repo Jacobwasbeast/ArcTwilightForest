@@ -1,4 +1,5 @@
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -6,6 +7,7 @@ using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 
 namespace ArcTwilightForest.HollowLogs;
@@ -25,6 +27,10 @@ public sealed class StandingHollowLogBlock : HollowLogBlock
     {
         return direction.Axis == DirectionAxis.Y ? DefaultBlockState : Lying.Along(direction.Axis);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsPlace) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

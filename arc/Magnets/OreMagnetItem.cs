@@ -10,6 +10,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Magnets;
 
@@ -35,6 +36,8 @@ public sealed class OreMagnetItem : Item
         SetMaxStackSize(1);
         SetMaxDamage(Durability);
     }
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsUse;
 
     public override bool IsEnchantable(ItemInstance itemInstance) => false;
 

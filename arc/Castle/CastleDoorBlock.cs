@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ArcTwilightForest.Building;
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Sounds;
 using ArcTwilightForest.Tower;
 using ConsolesForever.Blocks;
@@ -10,6 +11,7 @@ using ConsolesForever.Entities;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 using Random = ConsolesForever.Util.Math.Random;
 
 namespace ArcTwilightForest.Castle;
@@ -66,6 +68,10 @@ public sealed class CastleDoorBlock : Block
         return (beside.GetBlock() is not CastleDoorBlock || beside.GetValue(Vanished) != state.GetValue(Vanished))
                && base.ShouldRenderFace(state, levelSource, pos, direction);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsOpen) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player) => IsStill(state);
 

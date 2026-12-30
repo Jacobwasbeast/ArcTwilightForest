@@ -33,6 +33,8 @@ public sealed class FlaskItem : Item
             SetMaxStackSize(1);
     }
 
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsDrink;
+
     public override Rarity GetRarity(ItemInstance itemInstance) => _isBrittle ? Rarity.Common : Rarity.Uncommon;
 
     public override bool IsBarVisible(ItemInstance itemInstance) => FlaskContents.GetDoses(itemInstance) > 0;

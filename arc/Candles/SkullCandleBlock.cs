@@ -1,3 +1,4 @@
+using ArcTwilightForest.Notices;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.States;
@@ -5,6 +6,7 @@ using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Candles;
 
@@ -32,6 +34,10 @@ public abstract class SkullCandleBlock : CandleHolderBlock
         int each = lighting == CandleLighting.Ominous ? OminousLight : DimLight;
         return (lighting == CandleLighting.Normal ? NormalLight : each) * state.GetValue(Candles);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.ForCandle(this, tooltipData) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player)
     {

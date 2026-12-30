@@ -7,6 +7,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Projectiles;
 
@@ -24,6 +25,8 @@ public sealed class ChainBlockItem : Item
     }
 
     internal static bool IsThrown(ItemInstance stack) => stack.Tag != null && stack.Tag.Contains(ThrownTag);
+
+    public override string GetUseTooltip(ItemTooltipDataHolder tooltipData) => StringId.TooltipsThrow;
 
     public override int GetEnchantmentValue() => 1;
 

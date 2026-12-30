@@ -1,3 +1,4 @@
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Sounds;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
@@ -7,6 +8,7 @@ using ConsolesForever.Entities.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Levels;
 using ConsolesForever.Sounds;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.Candles;
 
@@ -49,6 +51,10 @@ public abstract class CandleStackBlock : Block
         if (!level.IsClientSide && !CanSurvive(level, pos, state))
             level.DestroyBlock(pos, true);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.ForCandle(this, tooltipData) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player) =>
         CanStack(state, player, player.GetMainHandItem());

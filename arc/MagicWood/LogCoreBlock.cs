@@ -1,3 +1,4 @@
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Trees;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.Building;
@@ -6,6 +7,7 @@ using ConsolesForever.Core;
 using ConsolesForever.Entities.Players;
 using ConsolesForever.Levels;
 using ConsolesForever.Util.Math;
+using ConsolesForever.Util.Text;
 
 namespace ArcTwilightForest.MagicWood;
 
@@ -44,6 +46,10 @@ public abstract class LogCoreBlock : RotatedPillarBlockImpl
         base.OnRemove(level, pos, state);
         LeafSupport.CheckAround(level, pos);
     }
+
+    public override string GetInteractTooltip(BlockTooltipDataHolder tooltipData) =>
+        UseHint.For(this, tooltipData, StringId.TooltipsUse) ??
+        base.GetInteractTooltip(tooltipData);
 
     public override bool TestUse(Level level, BlockPos pos, BlockState state, Player player) => true;
 
