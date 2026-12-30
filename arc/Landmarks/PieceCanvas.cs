@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Mobs;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.Containers;
@@ -131,11 +132,28 @@ internal sealed class PieceCanvas
 
     internal void PlaceChest(ChestBlock chest, string loot, Direction facing, BlockPos pos)
     {
-        if (!Clip.IsInside(pos) || Level.GetBlockState(pos).GetBlock() == chest)
+        if (Clip.IsInside(pos) && Level.GetBlockState(pos).GetBlock() != chest)
+            PlaceContainer(chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing), loot, pos);
+    }
+
+    internal void PlaceContainer(BlockState container, string loot, BlockPos pos)
+    {
+        if (!Clip.IsInside(pos))
             return;
-        Level.SetBlock(pos, chest.DefaultBlockState.SetValue(ChestBlock.Facing, facing),
-            Block.UpdateClients, false);
+        Level.SetBlock(pos, container, Block.UpdateClients, false);
         FillChest(loot, pos);
+    }
+
+    internal void PlaceMob(ulong type, BlockPos pos)
+    {
+        if (!Clip.IsInside(pos) || EntityIO.NewEntity(type, Level) is not Mob mob)
+            return;
+        mob.SetPersistenceRequired(true);
+        mob.MoveTo(pos.X + 0.5, pos.Y, pos.Z + 0.5, 0.0f, 0.0f);
+        mob.FinalizeMobSpawn(Level.GetCurrentDifficultyAt(pos), null, "structure");
+        if (mob is IHomebound homebound)
+            homebound.Home.Set(Level, pos);
+        Level.AddEntity(mob);
     }
 
     internal void SetDoubleChest(ChestBlock chest, string loot, string otherLoot, Direction facing, int y,

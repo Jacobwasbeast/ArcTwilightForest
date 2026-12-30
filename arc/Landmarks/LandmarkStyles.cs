@@ -7,6 +7,7 @@ using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
 using ArcTwilightForest.Landmarks.Labyrinths;
 using ArcTwilightForest.Landmarks.Lairs;
+using ArcTwilightForest.Landmarks.QuestGroves;
 using ArcTwilightForest.Landmarks.Scatter;
 using ArcTwilightForest.Landmarks.Strongholds;
 using ArcTwilightForest.Landmarks.TrollCaves;
@@ -24,6 +25,7 @@ internal static class LandmarkStyles
         Add(Landmark.MediumHollowHill, new HollowHillStyle(HillSizes.MakeMedium()));
         Add(Landmark.LargeHollowHill, new HollowHillStyle(HillSizes.MakeLarge()));
         Add(Landmark.HedgeMaze, new HedgeMazeStyle());
+        Add(Landmark.QuestGrove, new QuestGroveStyle());
         Add(Landmark.HydraLair, new HydraLairStyle());
         Add(Landmark.Labyrinth, new LabyrinthStyle());
         Add(Landmark.KnightStronghold, new StrongholdStyle());

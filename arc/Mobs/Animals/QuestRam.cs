@@ -1,5 +1,6 @@
 using System.Numerics;
 using ArcTwilightForest.Mobs.Goals;
+using ArcTwilightForest.Terrain;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Entities.Ai.Goals;
@@ -116,6 +117,7 @@ public sealed class QuestRam : ForestAnimal, IHomebound
             {
                 MobDrops.Spill(this, RamQuest.Reward, DamageSource.Generic, 1.0f);
                 IsRewarded = true;
+                LandmarkConquests.Conquer(Level, _home, Landmark.QuestGrove);
             }
         }
 
