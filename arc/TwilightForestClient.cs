@@ -25,6 +25,7 @@ using ArcTwilightForest.Rendering.Prospecting;
 using ArcTwilightForest.Rendering.Racks;
 using ArcTwilightForest.Rendering.Scepters;
 using ArcTwilightForest.Rendering.Shields;
+using ArcTwilightForest.Rendering.Sky;
 using ArcTwilightForest.Rendering.Threads;
 using ArcTwilightForest.Rendering.Travellers;
 using ArcTwilightForest.Rendering.Trinkets;
@@ -85,6 +86,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         TwilightParticles.Register();
         CloudWeatherRenderer.Register();
         LockedWeather.Register();
+        AuroraRendering.Register();
         GuardGlowView.Register();
         LockPopup.Register();
     }
