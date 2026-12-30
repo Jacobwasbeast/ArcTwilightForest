@@ -56,7 +56,7 @@ internal sealed class HintScout
 
     private static int Scatter(Random random, int reach) => random.NextInt(reach) - random.NextInt(reach);
 
-    private ItemInstance MakeBook()
+    internal ItemInstance MakeBook()
     {
         var pages = new ListTag();
         for (int page = 1; page <= _pages; ++page)

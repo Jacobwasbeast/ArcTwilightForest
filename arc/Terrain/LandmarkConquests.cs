@@ -34,8 +34,13 @@ public sealed class LandmarkConquests : VersionedSavedData
         BlockPos center = LandmarkGrid.GetNearestCenter(spot.X >> 4, spot.Z >> 4);
         if (LandmarkPicker.Pick(level, center.X >> 4, center.Z >> 4) != kind)
             return;
-        LandmarkConquests conquests = Get(server);
-        if (conquests._centers.Add(center))
+        Set(server, center, true);
+    }
+
+    internal static void Set(ServerLevel level, BlockPos center, bool isConquered)
+    {
+        LandmarkConquests conquests = Get(level);
+        if (isConquered ? conquests._centers.Add(center) : conquests._centers.Remove(center))
             conquests.SetDirty();
     }
 

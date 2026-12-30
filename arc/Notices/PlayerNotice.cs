@@ -15,10 +15,14 @@ internal static class PlayerNotice
     internal static void Tell(Player player, string key, int number) =>
         Tell(player, key, number.ToString(CultureInfo.InvariantCulture));
 
-    internal static void Tell(Player player, string key, string detail = "")
+    internal static void Tell(Player player, string key, params string[] words)
     {
-        if (player is ServerPlayer { Connection: not null } receiver)
-            ServerPlayNetworking.Send(receiver, Phrase, PacketByteBufs.Create().WriteString(key).WriteString(detail));
+        if (player is not ServerPlayer { Connection: not null } receiver)
+            return;
+        PacketByteBuf buffer = PacketByteBufs.Create().WriteString(key).WriteVarInt(words.Length);
+        foreach (string word in words)
+            buffer.WriteString(word);
+        ServerPlayNetworking.Send(receiver, Phrase, buffer);
     }
 
     internal static void Show(Player player, ItemInstance stack)

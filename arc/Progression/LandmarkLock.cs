@@ -36,6 +36,8 @@ internal sealed class LandmarkLock
 
     internal static LandmarkLock Get(Landmark kind) => s_byKind[kind];
 
+    internal static bool TryGet(Landmark kind, out LandmarkLock found) => s_byKind.TryGetValue(kind, out found);
+
     internal static LandmarkLock Find(LandmarkPlan plan, Player player) =>
         s_byStyle.TryGetValue(plan.Style, out LandmarkLock found) && !found._key.IsDoneBy(player) ? found : null;
 

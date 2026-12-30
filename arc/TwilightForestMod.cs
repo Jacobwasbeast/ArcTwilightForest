@@ -16,6 +16,7 @@ using ArcTwilightForest.Cinder;
 using ArcTwilightForest.Cloth;
 using ArcTwilightForest.Clouds;
 using ArcTwilightForest.Combat;
+using ArcTwilightForest.Commands;
 using ArcTwilightForest.Critters;
 using ArcTwilightForest.Enchanting;
 using ArcTwilightForest.Experiments;
@@ -164,5 +165,6 @@ public sealed class TwilightForestMod : IModInitializer
         TwilightPortals.Register();
         ForestFeats.Register();
         TwilightLocks.Register();
+        ForestCommands.Register();
     }
 }

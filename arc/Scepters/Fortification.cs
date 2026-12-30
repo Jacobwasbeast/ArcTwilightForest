@@ -29,8 +29,13 @@ internal static class Fortification
 
     internal static int GetCount(LivingEntity entity) => entity.Attachments().Get(s_shields)?.Count ?? 0;
 
-    internal static void Raise(LivingEntity entity, int count) =>
-        entity.Attachments().Set(s_shields, new RaisedShields(count));
+    internal static void Raise(LivingEntity entity, int count, bool isTemporary = true)
+    {
+        if (count > 0)
+            entity.Attachments().Set(s_shields, new RaisedShields(count, isTemporary));
+        else
+            entity.Attachments().Remove(s_shields);
+    }
 
     private static void Tick(ServerLevel level)
     {
