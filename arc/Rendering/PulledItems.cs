@@ -4,6 +4,7 @@ using ArcTwilightForest.Annihilation;
 using ArcTwilightForest.Bows;
 using ArcTwilightForest.Magnets;
 using ArcTwilightForest.Projectiles;
+using ArcTwilightForest.Trinkets;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
 
@@ -25,6 +26,8 @@ internal static class PulledItems
         ItemModelRegistry.RegisterPredicate(TwilightProjectiles.BlockAndChain,
             new Identifier(TwilightForestMod.Id, "thrown"),
             (stack, level, holder) => ChainBlockItem.IsThrown(stack) ? 1.0f : 0.0f);
+        ItemModelRegistry.RegisterPredicate(TwilightTrinkets.Horn, new Identifier(TwilightForestMod.Id, "tooting"),
+            (stack, level, holder) => IsPulling(stack, holder) ? 1.0f : 0.0f);
         ItemModelRegistry.RegisterPredicate(TwilightAnnihilation.Cube, new Identifier(TwilightForestMod.Id, "thrown"),
             (stack, level, holder) => AnnihilationCubeItem.IsThrown(stack) ? 1.0f : 0.0f);
     }
