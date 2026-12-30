@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -22,7 +23,7 @@ internal static class SoilDome
             {
                 var pos = new BlockPos(x, foot.Y + y, z);
                 if (isCovered(canvas.Level.GetBlockState(pos).GetBlock()))
-                    canvas.Level.SetBlock(pos, cover, Block.UpdateClients, false);
+                    ChunkEdits.Set(canvas.Level, pos, cover);
             }
         }
     }

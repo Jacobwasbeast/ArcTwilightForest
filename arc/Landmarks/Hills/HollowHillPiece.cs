@@ -73,8 +73,8 @@ internal sealed class HollowHillPiece : HillPiece
             canvas.SetSpawner(Size.SpawnerMobs[canvas.Random.NextInt(Size.SpawnerMobs.Length)], pos.Above());
         else
             canvas.PlaceChest(Size.Loot, Facing, pos.Above());
-        canvas.Level.SetBlock(pos.Below(), GameBlocks.Cobblestone.DefaultBlockState, Block.UpdateClients, false);
-        canvas.Level.SetBlock(pos, GameBlocks.Cobblestone.DefaultBlockState, Block.UpdateClients, false);
+        ChunkEdits.Set(canvas.Level, pos.Below(), GameBlocks.Cobblestone.DefaultBlockState);
+        ChunkEdits.Set(canvas.Level, pos, GameBlocks.Cobblestone.DefaultBlockState);
     }
 
     private double GetFloor(double distance) =>

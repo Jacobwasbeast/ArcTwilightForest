@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.States;
@@ -68,7 +69,7 @@ internal sealed class TemplateSpot
                 continue;
             state = state.GetBlock().Mirror(state, _placement.Mirror);
             state = state.GetBlock().Rotate(state, Rotation);
-            canvas.Level.SetBlock(pos, state, Block.UpdateClients, false);
+            ChunkEdits.Set(canvas.Level, pos, state);
             if (block.IsFlooded)
                 canvas.Level.SetExtraBlock(pos, GameBlocks.Water.DefaultBlockState, Block.UpdateClients, false);
             if (block.Data != null)

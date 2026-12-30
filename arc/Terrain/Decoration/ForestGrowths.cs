@@ -7,6 +7,8 @@ internal static class ForestGrowths
     private static readonly List<ForestGrowth> s_all = new();
 
     internal static IReadOnlyList<ForestGrowth> All => s_all;
+    internal static int FirstTree { get; private set; }
+    internal static int TreesEnd { get; private set; }
 
     internal static void Register()
     {
@@ -16,7 +18,9 @@ internal static class ForestGrowths
         CaveGrowths.Add(s_all);
         GrassGrowths.Add(s_all);
         BushGrowths.Add(s_all);
+        FirstTree = s_all.Count;
         TreeGrowths.Add(s_all);
+        TreesEnd = s_all.Count;
         MushroomGrowths.Add(s_all);
         SwampGrowths.Add(s_all);
         SpookyGrowths.Add(s_all);

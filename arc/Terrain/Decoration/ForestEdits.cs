@@ -15,7 +15,7 @@ internal static class ForestEdits
     internal static void Set(Level level, BlockPos pos, BlockState state, int flags = Block.UpdateClients)
     {
         if (level.HasChunkAt(pos))
-            level.SetBlock(pos, state, flags, false);
+            ChunkEdits.Set(level, pos, state, flags);
         else if (level.Dimension is TwilightDimension && !level.IsClientSide && pos.Y is > 0 and < Level.MaxBuildHeight)
             SpilledBlocks.Get(level).Add(pos, state);
     }

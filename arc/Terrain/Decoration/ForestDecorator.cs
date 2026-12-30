@@ -12,13 +12,15 @@ internal sealed class ForestDecorator
     private const int HalfChunk = 8;
     private const int Cells = 5;
 
+    private readonly ChunkEdits _edits;
     private readonly Level _level;
     private readonly TwilightBiomeSource _biomes;
     private readonly ForestBiome[] _cells = new ForestBiome[Cells * Cells];
     private readonly WorldgenRandom _random = new();
 
-    internal ForestDecorator(Level level, TwilightBiomeSource biomes)
+    internal ForestDecorator(Level level, TwilightBiomeSource biomes, ChunkEdits edits)
     {
+        _edits = edits;
         _level = level;
         _biomes = biomes;
     }
@@ -34,6 +36,10 @@ internal sealed class ForestDecorator
         IReadOnlyList<ForestGrowth> growths = ForestGrowths.All;
         for (int i = 0; i < growths.Count; ++i)
         {
+            if (i == ForestGrowths.FirstTree)
+                _edits.Open(chunkX, chunkZ);
+            else if (i == ForestGrowths.TreesEnd)
+                _edits.Close();
             ForestGrowth growth = growths[i];
             if ((growth.Kinds & present) == 0)
                 continue;

@@ -30,6 +30,7 @@ public sealed class TwilightGenerator : ChunkGenerator
     private readonly TwilightCaves _caves;
     private readonly ForestBlankets _blankets;
     private readonly ForestDecorator _decorator;
+    private readonly ChunkEdits _edits;
     private readonly LandmarkAtlas _landmarks;
     private readonly List<LandmarkPlan> _plans = new();
     private readonly List<TerrainShape> _shapes = new();
@@ -46,7 +47,8 @@ public sealed class TwilightGenerator : ChunkGenerator
         _terrain = new TerrainHeights(seed, _biomes);
         _caves = new TwilightCaves(seed, _biomes);
         _blankets = new ForestBlankets(_biomes);
-        _decorator = new ForestDecorator(level, _biomes);
+        _edits = new ChunkEdits(level);
+        _decorator = new ForestDecorator(level, _biomes, _edits);
         _landmarks = LandmarkAtlas.Of(level) ?? new LandmarkAtlas(level, _biomes);
         LevelSize = level.GetLevelData().GetXZSize();
         ConfigureStructures(level, level.GetLevelData().IsGenerateMapFeatures(), false);
@@ -83,8 +85,14 @@ public sealed class TwilightGenerator : ChunkGenerator
         _landmarks.Collect(chunkX, chunkZ, _plans);
         var clip = new BoundingBox(chunkX * Width + HalfWidth, 0, chunkZ * Width + HalfWidth,
             chunkX * Width + HalfWidth + Width - 1, Height - 1, chunkZ * Width + HalfWidth + Width - 1);
-        foreach (LandmarkPlan plan in _plans)
-            plan.Build(_level, clip);
+        if (_plans.Count > 0)
+        {
+            _edits.Open(chunkX, chunkZ);
+            foreach (LandmarkPlan plan in _plans)
+                plan.Build(_level, clip);
+            _edits.Close();
+        }
+
         _decorator.Decorate(chunkX, chunkZ, _plans);
         FallingBlock.FallInstantly = false;
     }

@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
@@ -39,11 +40,11 @@ internal abstract class HillPiece : LandmarkPiece
             var pos = new BlockPos(x, y, z);
             BlockState state = canvas.Level.GetBlockState(pos);
             if (state.GetMaterial() == Material.Water)
-                canvas.Level.SetBlock(pos, GameBlocks.Air.DefaultBlockState, Block.UpdateClients, false);
+                ChunkEdits.Set(canvas.Level, pos, GameBlocks.Air.DefaultBlockState);
             else if (state.GetMaterial() != Material.Air)
                 hasFloor = true;
             if (hasFloor && (state.GetBlock() == GameBlocks.Dirt || state.GetBlock() == soil))
-                canvas.Level.SetBlock(pos, filling, Block.UpdateClients, false);
+                ChunkEdits.Set(canvas.Level, pos, filling);
         }
     }
 }

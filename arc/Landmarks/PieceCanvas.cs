@@ -1,5 +1,6 @@
 using System;
 using ArcTwilightForest.Mobs;
+using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.BlockEntities;
 using ConsolesForever.Blocks.Containers;
@@ -66,7 +67,7 @@ internal sealed class PieceCanvas
     {
         if (!Clip.IsInside(pos) || pos.Y < LowestBlock)
             return;
-        Level.SetBlock(pos, state, Block.UpdateClients, false);
+        ChunkEdits.Set(Level, pos, state);
         if (state.GetMaterial() == Material.Water || state.GetMaterial() == Material.Lava)
             Level.AddToTickNextTick(pos, state.GetBlock(), 0);
     }
@@ -92,7 +93,7 @@ internal sealed class PieceCanvas
         if (!Clip.IsInside(pos))
             return;
         for (; pos.Y >= LowestBlock && Level.GetBlockState(pos).GetMaterial().IsReplaceable(); pos = pos.Below())
-            Level.SetBlock(pos, state, Block.UpdateClients, false);
+            ChunkEdits.Set(Level, pos, state);
     }
 
     internal void Shell(BlockState edge, BlockState inside, int x0, int y0, int z0, int x1, int y1, int z1,
