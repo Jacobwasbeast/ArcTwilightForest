@@ -21,6 +21,8 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
     private const int PostIndex = 16;
     private const int CappedIndex = 32;
     private const int ShapeCount = 48;
+    private const int CappedData = 1;
+    private const int PostData = 2;
 
     private static readonly EnumProperty<FenceSide> s_north = MakeSide("north_fence");
     private static readonly EnumProperty<FenceSide> s_east = MakeSide("east_fence");
@@ -39,7 +41,7 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
     {
         BlockType = BlockType.Fence;
         DerivedInit();
-        RegisterDefaultState(StateDefinition.Any().SetValue(Post, FencePost.Post).SetValue(s_north, FenceSide.None)
+        RegisterDefaultState(StateDefinition.Any().SetValue(Post, FencePost.None).SetValue(s_north, FenceSide.None)
             .SetValue(s_east, FenceSide.None).SetValue(s_south, FenceSide.None).SetValue(s_west, FenceSide.None));
     }
 
@@ -51,7 +53,7 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
 
     internal BlockState SetCapped(BlockState state, bool capped)
     {
-        return state.SetValue(Post, capped ? FencePost.Capped : FencePost.Post);
+        return state.SetValue(Post, capped ? FencePost.Capped : FencePost.None);
     }
 
     internal bool HasPost(LevelSource levelSource, BlockPos pos)
@@ -63,7 +65,7 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
 
     public override void NeighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos)
     {
-        if (!level.IsClientSide && IsCapped(state) && !IsOpenAbove(level, pos))
+        if (!level.IsClientSide && (IsPost(state) || IsCapped(state) && !IsOpenAbove(level, pos)))
             level.SetBlockAndUpdate(pos, SetCapped(state, false));
     }
 
@@ -76,9 +78,12 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
             .SetValue(Post, PostAt(state, levelSource, pos));
     }
 
-    public override BlockState GetBlockState(int data) => SetCapped(DefaultBlockState, data != 0);
+    public override BlockState GetBlockState(int data) => data == PostData
+        ? DefaultBlockState.SetValue(Post, FencePost.Post)
+        : SetCapped(DefaultBlockState, data == CappedData);
 
-    public override int ConvertBlockStateToLegacyData(BlockState state) => IsCapped(state) ? 1 : 0;
+    public override int ConvertBlockStateToLegacyData(BlockState state) =>
+        IsPost(state) ? PostData : IsCapped(state) ? CappedData : 0;
 
     public override BlockStateDefinition CreateBlockStateDefinition()
     {
@@ -106,6 +111,8 @@ public sealed class WroughtIronFenceBlock : BoxedBlock
     {
         if (IsCapped(state) && IsOpenAbove(levelSource, pos))
             return FencePost.Capped;
+        if (IsPost(state))
+            return FencePost.Post;
         BlockPos other = pos;
         while (levelSource.GetBlock(other) == this)
         {
