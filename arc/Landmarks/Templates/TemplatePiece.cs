@@ -4,24 +4,22 @@ namespace ArcTwilightForest.Landmarks.Templates;
 
 internal abstract class TemplatePiece : LandmarkPiece
 {
-    private readonly TemplateSpot _spot;
-    private readonly BlockChange[] _changes;
+    private readonly TemplateLayer[] _layers;
 
-    protected TemplatePiece(TemplateSpot spot, BoundingBox box, params BlockChange[] changes)
-        : base(box, spot.Rotation.Rotate(Direction.South))
-    {
-        _spot = spot;
-        _changes = changes;
-    }
+    protected TemplatePiece(BoundingBox box, params TemplateLayer[] layers)
+        : base(box, layers[0].Spot.Rotation.Rotate(Direction.South)) => _layers = layers;
 
     internal override void Build(PieceCanvas canvas)
     {
-        _spot.Place(canvas, _changes);
-        foreach (TemplateMarker marker in _spot.FindMarkers(canvas.Clip))
-            Furnish(canvas, marker.Name, marker.Pos);
+        foreach (TemplateLayer layer in _layers)
+        {
+            layer.Place(canvas);
+            foreach (TemplateMarker marker in layer.Spot.FindMarkers(canvas.Clip))
+                Furnish(canvas, marker.Name, marker.Pos);
+        }
     }
 
-    protected Direction Turn(Direction direction) => _spot.Rotation.Rotate(direction);
+    protected Direction Turn(Direction direction) => _layers[0].Spot.Rotation.Rotate(direction);
 
     protected virtual void Furnish(PieceCanvas canvas, string marker, BlockPos pos)
     {

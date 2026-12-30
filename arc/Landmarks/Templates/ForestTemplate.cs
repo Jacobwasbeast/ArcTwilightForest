@@ -11,6 +11,7 @@ namespace ArcTwilightForest.Landmarks.Templates;
 
 internal sealed class ForestTemplate
 {
+    private const string FloodedTag = "flooded";
     private const string LootTag = "final_loot";
     private const string LootTableTag = "LootTable";
     private const string MarkerTag = "metadata";
@@ -48,8 +49,10 @@ internal sealed class ForestTemplate
             ReadJoint(block.Pos, _source.Jigsaws[block.Jigsaw]);
         else if (block.State.GetBlock() == GameBlocks.StructureBlock)
             _markers.Add(new TemplateMarker(block.Nbt.GetString(MarkerTag), block.Pos));
+        else if (block.Nbt != null && block.Nbt.Contains(FloodedTag))
+            _blocks.Add(new TemplateBlock(block.Pos, block.State, null, true));
         else
-            _blocks.Add(new TemplateBlock(block.Pos, block.State, block.Nbt));
+            _blocks.Add(new TemplateBlock(block.Pos, block.State, block.Nbt, false));
     }
 
     private void ReadJoint(BlockPos pos, StructureTemplateJigsaw joint)
@@ -63,6 +66,6 @@ internal sealed class ForestTemplate
             data.PutString(LootTableTag, joint.Nbt.GetString(LootTag));
         }
 
-        _blocks.Add(new TemplateBlock(pos, joint.FinalState, data));
+        _blocks.Add(new TemplateBlock(pos, joint.FinalState, data, false));
     }
 }

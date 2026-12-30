@@ -7,15 +7,15 @@ namespace ArcTwilightForest.Landmarks.Templates;
 
 internal sealed class CrumblingBlock : BlockChange
 {
-    private readonly Block _block;
     private readonly float _chance;
+    private readonly Block _only;
 
-    internal CrumblingBlock(Block block, float chance)
+    internal CrumblingBlock(float chance, Block only = null)
     {
-        _block = block;
         _chance = chance;
+        _only = only;
     }
 
     internal override BlockState Change(Level level, BlockPos pos, BlockState state) =>
-        state.GetBlock() == _block && MakeRandom(pos, 1).NextFloat() < _chance ? null : state;
+        (_only == null || state.GetBlock() == _only) && MakeRandom(pos, 1).NextFloat() < _chance ? null : state;
 }

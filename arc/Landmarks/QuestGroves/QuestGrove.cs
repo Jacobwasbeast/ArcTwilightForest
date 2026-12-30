@@ -20,8 +20,8 @@ internal sealed class QuestGrove : TemplatePiece
     {
     }
 
-    private QuestGrove(TemplateSpot spot) : base(spot, Raise(spot.Box),
-        new CrumblingBlock(GameBlocks.MossyStoneBricks, RuinChance), AgedMasonry.StoneBricks)
+    private QuestGrove(TemplateSpot spot) : base(Raise(spot.Box), new TemplateLayer(spot,
+        new CrumblingBlock(RuinChance, GameBlocks.MossyStoneBricks), AgedMasonry.StoneBricks))
     {
     }
 

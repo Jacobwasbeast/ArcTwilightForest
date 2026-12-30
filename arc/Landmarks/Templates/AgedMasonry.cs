@@ -19,13 +19,26 @@ internal sealed class AgedMasonry : BlockChange
         .With(GameBlocks.Cobblestone, GameBlocks.MossyCobblestone)
         .With(GameBlocks.StoneStairs, GameBlocks.MossyCobblestoneStairs)
         .With(GameBlocks.CobblestoneSlab, GameBlocks.MossyCobblestoneSlab)
+        .With(GameBlocks.DoubleCobblestoneSlab, GameBlocks.DoubleMossyCobblestoneSlab)
         .With(GameBlocks.CobblestoneWall, GameBlocks.MossyCobblestoneWall);
 
     internal static AgedMasonry StoneBricks { get; } = new AgedMasonry(3)
         .With(GameBlocks.StoneBricks, GameBlocks.MossyStoneBricks, GameBlocks.CrackedStoneBricks)
         .With(GameBlocks.StoneBrickStairs, GameBlocks.MossyStoneBrickStairs)
         .With(GameBlocks.StoneBrickSlab, GameBlocks.MossyStoneBrickSlab)
+        .With(GameBlocks.DoubleStoneBrickSlab, GameBlocks.DoubleMossyStoneBrickSlab)
         .With(GameBlocks.StoneBrickWall, GameBlocks.MossyStoneBrickWall);
+
+    internal static AgedMasonry SmoothStone { get; } = new AgedMasonry(4)
+        .With(GameBlocks.SmoothStone, GameBlocks.Cobblestone)
+        .With(GameBlocks.SmoothStoneSlab, GameBlocks.CobblestoneSlab)
+        .With(GameBlocks.DoubleSmoothStoneSlab, GameBlocks.DoubleCobblestoneSlab);
+
+    internal static AgedMasonry Nagastone { get; } = new AgedMasonry(5)
+        .WithNagastone("etched_nagastone")
+        .WithNagastone("nagastone_pillar")
+        .WithNagastone("nagastone_stairs_left")
+        .WithNagastone("nagastone_stairs_right");
 
     internal override BlockState Change(Level level, BlockPos pos, BlockState state)
     {
@@ -34,6 +47,9 @@ internal sealed class AgedMasonry : BlockChange
         Random random = MakeRandom(pos, _salt);
         return random.NextBoolean() ? BlockShapes.Copy(state, looks[random.NextInt(looks.Length)]) : state;
     }
+
+    private AgedMasonry WithNagastone(string name) => With(TwilightRegistry.FindBlock(name),
+        TwilightRegistry.FindBlock("mossy_" + name), TwilightRegistry.FindBlock("cracked_" + name));
 
     private AgedMasonry With(Block block, params Block[] looks)
     {

@@ -6,6 +6,7 @@ using ConsolesForever.Core;
 using ConsolesForever.Levels;
 using ConsolesForever.Levels.Generation.Structures.Templates;
 using ConsolesForever.Nbt;
+using GameBlocks = ConsolesForever.Blocks.Blocks;
 
 namespace ArcTwilightForest.Landmarks.Templates;
 
@@ -52,6 +53,8 @@ internal sealed class TemplateSpot
             state = state.GetBlock().Mirror(state, _placement.Mirror);
             state = state.GetBlock().Rotate(state, Rotation);
             canvas.Level.SetBlock(pos, state, Block.UpdateClients, false);
+            if (block.IsFlooded)
+                canvas.Level.SetExtraBlock(pos, GameBlocks.Water.DefaultBlockState, Block.UpdateClients, false);
             if (block.Data != null)
                 Load(canvas, pos, block.Data);
         }

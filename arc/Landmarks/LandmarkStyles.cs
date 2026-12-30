@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ArcTwilightForest.Landmarks.AuroraPalaces;
+using ArcTwilightForest.Landmarks.Courtyards;
 using ArcTwilightForest.Landmarks.DarkTowers;
 using ArcTwilightForest.Landmarks.GiantHouses;
 using ArcTwilightForest.Landmarks.HedgeMazes;
@@ -25,6 +26,7 @@ internal static class LandmarkStyles
         Add(Landmark.MediumHollowHill, new HollowHillStyle(HillSizes.MakeMedium()));
         Add(Landmark.LargeHollowHill, new HollowHillStyle(HillSizes.MakeLarge()));
         Add(Landmark.HedgeMaze, new HedgeMazeStyle());
+        Add(Landmark.NagaCourtyard, new CourtyardStyle());
         Add(Landmark.QuestGrove, new QuestGroveStyle());
         Add(Landmark.HydraLair, new HydraLairStyle());
         Add(Landmark.Labyrinth, new LabyrinthStyle());
