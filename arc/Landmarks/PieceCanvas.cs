@@ -5,6 +5,7 @@ using ConsolesForever.Blocks.Containers;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
+using ConsolesForever.Entities.Mobs;
 using ConsolesForever.Levels;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 using Random = ConsolesForever.Util.Math.Random;
@@ -98,15 +99,17 @@ internal sealed class PieceCanvas
     internal void Clear(int x0, int y0, int z0, int x1, int y1, int z1) =>
         Fill(GameBlocks.Air.DefaultBlockState, x0, y0, z0, x1, y1, z1);
 
-    internal void SetSpawner(ulong mob, int x, int y, int z) => SetSpawner(mob, Find(x, y, z));
+    internal BaseMobSpawner SetSpawner(ulong mob, int x, int y, int z) => SetSpawner(mob, Find(x, y, z));
 
-    internal void SetSpawner(ulong mob, BlockPos pos)
+    internal BaseMobSpawner SetSpawner(ulong mob, BlockPos pos)
     {
         if (!Clip.IsInside(pos))
-            return;
+            return null;
         Level.SetBlock(pos, GameBlocks.Spawner.DefaultBlockState, Block.UpdateClients, false);
-        if (Level.GetBlockEntity(pos) is MobSpawnerBlockEntity spawner)
-            spawner.Spawner.SetEntityId(EntityIO.GetKey(mob));
+        if (Level.GetBlockEntity(pos) is not MobSpawnerBlockEntity spawner)
+            return null;
+        spawner.Spawner.SetEntityId(EntityIO.GetKey(mob));
+        return spawner.Spawner;
     }
 
     internal void SetChest(string loot, int x, int y, int z, Direction facing = null, bool isTrapped = false) =>

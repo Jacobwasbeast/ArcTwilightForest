@@ -7,6 +7,8 @@ namespace ArcTwilightForest.Landmarks.Strongholds;
 internal sealed class AtriumRoom : StrongholdPiece
 {
     private const float GrassShare = 0.5f;
+    private const int LowestJungleTree = 4;
+    private const int JungleTreeRange = 7;
 
     private readonly bool _isAscending;
 
@@ -45,7 +47,8 @@ internal sealed class AtriumRoom : StrongholdPiece
         canvas.Fill(grass, 7, 0, 7, 10, 0, 10);
         BlockPos trunk = canvas.Find(8, 1, 8);
         if (canvas.Clip.IsInside(trunk))
-            AtriumTrees.Grow(canvas.Level, canvas.Random, trunk);
+            PlanterTrees.Grow(canvas.Level, canvas.Random, trunk, canvas.Random.NextInt(PlanterTrees.Kinds),
+                LowestJungleTree + canvas.Random.NextInt(JungleTreeRange));
         StrongholdDecor.BuildCornerStatue(canvas, 2, 8, 2, Direction.East, Direction.South);
         StrongholdDecor.BuildCornerStatue(canvas, 2, 1, 15, Direction.East, Direction.North);
         StrongholdDecor.BuildCornerStatue(canvas, 15, 1, 2, Direction.West, Direction.South);

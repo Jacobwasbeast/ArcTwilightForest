@@ -35,8 +35,7 @@ internal static class LabyrinthBlocks
     }
 
     internal static BlockState MakeStair(Direction facing, bool isUpsideDown = false) =>
-        GameBlocks.OakStairs.DefaultBlockState.SetValue(StairBlock.Facing, facing)
-            .SetValue(StairBlock.Half, isUpsideDown ? StairBlockHalf.Top : StairBlockHalf.Bottom);
+        Fittings.MakeStair(GameBlocks.OakStairs, facing, isUpsideDown);
 
     internal static BlockState MakeTorch(Direction facing) =>
         GameBlocks.WallTorch.DefaultBlockState.SetValue(HorizontalDirectionalBlock.FacingProperty, facing);

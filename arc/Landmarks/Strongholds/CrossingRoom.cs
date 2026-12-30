@@ -35,13 +35,13 @@ internal sealed class CrossingRoom : StrongholdPiece
 
     private static void BuildTable(PieceCanvas canvas)
     {
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.OakStairs, Direction.West, true), 5, 1, 3);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.OakStairs, Direction.South, true), 5, 1, 4);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.OakStairs, Direction.North, true), 6, 1, 3);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.OakStairs, Direction.East, true), 6, 1, 4);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.SpruceStairs, Direction.South), 5, 1, 2);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.SpruceStairs, Direction.West), 7, 1, 3);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.SpruceStairs, Direction.North), 6, 1, 5);
-        canvas.Set(StrongholdBlocks.MakeStair(GameBlocks.SpruceStairs, Direction.East), 4, 1, 4);
+        canvas.Set(Fittings.MakeStair(GameBlocks.OakStairs, Direction.West, true), 5, 1, 3);
+        canvas.Set(Fittings.MakeStair(GameBlocks.OakStairs, Direction.South, true), 5, 1, 4);
+        canvas.Set(Fittings.MakeStair(GameBlocks.OakStairs, Direction.North, true), 6, 1, 3);
+        canvas.Set(Fittings.MakeStair(GameBlocks.OakStairs, Direction.East, true), 6, 1, 4);
+        canvas.Set(Fittings.MakeStair(GameBlocks.SpruceStairs, Direction.South), 5, 1, 2);
+        canvas.Set(Fittings.MakeStair(GameBlocks.SpruceStairs, Direction.West), 7, 1, 3);
+        canvas.Set(Fittings.MakeStair(GameBlocks.SpruceStairs, Direction.North), 6, 1, 5);
+        canvas.Set(Fittings.MakeStair(GameBlocks.SpruceStairs, Direction.East), 4, 1, 4);
     }
 }

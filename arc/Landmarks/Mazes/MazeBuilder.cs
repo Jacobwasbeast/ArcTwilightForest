@@ -28,12 +28,15 @@ internal sealed class MazeBuilder
         for (int column = 0; column < _grid.Width; ++column)
         for (int row = 0; row < _grid.Width; ++row)
         {
-            if (_grid.Get(column, row) == MazeGrid.Wall)
-                BuildSpot(column, row);
+            int spot = _grid.Get(column, row);
+            if (spot == MazeGrid.Wall)
+                BuildSpot(column, row, null);
+            else if (spot == MazeGrid.Door && _look.Door != null)
+                BuildSpot(column, row, _look.Door);
         }
     }
 
-    private void BuildSpot(int column, int row)
+    private void BuildSpot(int column, int row, BlockState door)
     {
         int x = _left + column / 2 * (_look.CorridorWidth + 1);
         int z = _front + row / 2 * (_look.CorridorWidth + 1);
@@ -42,10 +45,10 @@ internal sealed class MazeBuilder
             BuildPost(column, row, x, z);
         else if ((column & 1) == 0)
             for (int step = 1; step <= _look.CorridorWidth; ++step)
-                BuildWall(x, z + step);
+                BuildColumn(x, z + step, door);
         else if ((row & 1) == 0)
             for (int step = 1; step <= _look.CorridorWidth; ++step)
-                BuildWall(x + step, z);
+                BuildColumn(x + step, z, door);
     }
 
     private void BuildPost(int column, int row, int x, int z)
@@ -58,16 +61,14 @@ internal sealed class MazeBuilder
             _canvas.Set(_look.Torch, x, _floor + TorchHeight, z);
     }
 
-    private void BuildWall(int x, int z) => BuildColumn(x, z, null);
-
-    private void BuildColumn(int x, int z, BlockState pillar)
+    private void BuildColumn(int x, int z, BlockState filling)
     {
         if (!_canvas.Contains(x, _floor, z))
             return;
         for (int y = 1; y <= _look.RootDepth; ++y)
             _canvas.Set(_look.Root, x, _floor - y, z);
         for (int y = 0; y < _look.Tall; ++y)
-            _canvas.Set(pillar ?? _look.Wall(_canvas.Random), x, _floor + y, z);
+            _canvas.Set(filling ?? _look.Wall(_canvas.Random), x, _floor + y, z);
         for (int y = 0; y < _look.HeadHeight; ++y)
             _canvas.Set(_look.Head, x, _floor + _look.Tall + y, z);
     }

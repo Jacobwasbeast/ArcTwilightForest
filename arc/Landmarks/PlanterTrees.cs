@@ -8,24 +8,24 @@ using ConsolesForever.Levels.Generation.Features.Trees;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 using Random = ConsolesForever.Util.Math.Random;
 
-namespace ArcTwilightForest.Landmarks.Strongholds;
+namespace ArcTwilightForest.Landmarks;
 
-internal static class AtriumTrees
+internal static class PlanterTrees
 {
+    internal const int Kinds = 5;
+
     private const int Tries = 100;
-    private const int LowestJungleTree = 4;
-    private const int JungleTreeRange = 7;
 
     private static readonly Feature s_oak = new TreeFeature(false);
     private static readonly Feature s_birch = new BirchFeature(false, false);
     private static readonly Feature s_twilightOak = MakeOak(TwilightTrees.OakLeaves);
     private static readonly Feature s_rainbowOak = MakeOak(TwilightTrees.RainbowOakLeaves);
 
-    internal static void Grow(Level level, Random random, BlockPos pos)
+    internal static void Grow(Level level, Random random, BlockPos pos, int kind, int jungleHeight)
     {
-        Feature tree = random.NextInt(5) switch
+        Feature tree = kind switch
         {
-            1 => MakeJungleTree(random),
+            1 => MakeJungleTree(jungleHeight),
             2 => s_birch,
             3 => s_twilightOak,
             4 => s_rainbowOak,
@@ -39,7 +39,6 @@ internal static class AtriumTrees
     private static Feature MakeOak(TwilightLeafBlock leaves) =>
         new OakFeature(TreePalette.Of(TwilightWoods.TwilightOak, leaves), new TreeClearance(1, 0, 1), false);
 
-    private static Feature MakeJungleTree(Random random) => new TreeFeature(false,
-        LowestJungleTree + random.NextInt(JungleTreeRange), GameBlocks.JungleLog.DefaultBlockState,
-        GameBlocks.JungleLeaves.DefaultBlockState, true);
+    private static Feature MakeJungleTree(int height) => new TreeFeature(false, height,
+        GameBlocks.JungleLog.DefaultBlockState, GameBlocks.JungleLeaves.DefaultBlockState, true);
 }

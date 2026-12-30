@@ -14,6 +14,7 @@ internal sealed class MazeLook
     internal BlockState Head { get; init; }
     internal BlockState Root { get; init; }
     internal BlockState Pillar { get; init; }
+    internal BlockState Door { get; init; }
     internal BlockState Torch { get; init; }
     internal float TorchChance { get; init; }
     internal IMazePost Post { get; init; }

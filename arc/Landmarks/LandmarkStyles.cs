@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcTwilightForest.Landmarks.DarkTowers;
 using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
 using ArcTwilightForest.Landmarks.Labyrinths;
@@ -21,6 +22,7 @@ internal static class LandmarkStyles
         s_styles.Add(Landmark.HydraLair, new HydraLairStyle());
         s_styles.Add(Landmark.Labyrinth, new LabyrinthStyle());
         s_styles.Add(Landmark.KnightStronghold, new StrongholdStyle());
+        s_styles.Add(Landmark.DarkTower, new DarkTowerStyle());
         s_styles.Add(Landmark.YetiLair, new YetiLairStyle());
     }
 

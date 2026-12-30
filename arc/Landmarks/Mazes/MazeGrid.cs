@@ -72,11 +72,20 @@ internal sealed class MazeGrid
         Put(Width - 1, middle, Room);
     }
 
-    internal void CarvePassages(Random random, float doorChance = 0.0f)
+    internal void Open(int x0, int z0, int x1, int z1)
+    {
+        for (int x = x0; x <= x1; ++x)
+        for (int z = z0; z <= z1; ++z)
+            Put(x, z, Room);
+    }
+
+    internal void SetDoor(int x, int z) => Put(x, z, Door);
+
+    internal void CarvePassages(Random random, float doorChance = 0.0f, int startX = 0, int startZ = 0)
     {
         var trail = new Stack<(int X, int Z)>();
-        trail.Push((0, 0));
-        Put(1, 1, Visited);
+        trail.Push((startX, startZ));
+        Put(startX * 2 + 1, startZ * 2 + 1, Visited);
         while (trail.Count > 0)
         {
             (int x, int z) = trail.Peek();

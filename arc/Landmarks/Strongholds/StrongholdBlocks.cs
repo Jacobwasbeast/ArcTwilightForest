@@ -1,5 +1,4 @@
 using ConsolesForever.Blocks;
-using ConsolesForever.Blocks.Building;
 using ConsolesForever.Blocks.States;
 using ConsolesForever.Core;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
@@ -23,11 +22,7 @@ internal static class StrongholdBlocks
     internal static BlockState Bars => GameBlocks.IronBars.DefaultBlockState;
 
     internal static BlockState MakeStair(Direction facing, bool isUpsideDown = false) =>
-        MakeStair(GameBlocks.StoneBrickStairs, facing, isUpsideDown);
-
-    internal static BlockState MakeStair(Block stairs, Direction facing, bool isUpsideDown = false) =>
-        stairs.DefaultBlockState.SetValue(StairBlock.Facing, facing)
-            .SetValue(StairBlock.Half, isUpsideDown ? StairBlockHalf.Top : StairBlockHalf.Bottom);
+        Fittings.MakeStair(GameBlocks.StoneBrickStairs, facing, isUpsideDown);
 
     internal static BlockState PickWall(Random random)
     {
