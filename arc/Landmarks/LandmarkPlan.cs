@@ -24,12 +24,10 @@ internal sealed class LandmarkPlan
         _pieces = new LandmarkPiece[layout.Pieces.Count];
         var order = new long[_pieces.Length];
         for (int i = 0; i < _pieces.Length; ++i)
-        {
-            _pieces[i] = layout.Pieces[i];
-            order[i] = ((long)_pieces[i].Order << 32) + i;
-        }
-
-        Array.Sort(order, _pieces);
+            order[i] = ((long)layout.Pieces[i].Order << 32) + i;
+        Array.Sort(order);
+        for (int i = 0; i < _pieces.Length; ++i)
+            _pieces[i] = layout.Pieces[(int)order[i]];
         Bounds = new BoundingBox(_pieces[0].Box);
         foreach (LandmarkPiece piece in _pieces)
             Bounds.Expand(piece.Box);

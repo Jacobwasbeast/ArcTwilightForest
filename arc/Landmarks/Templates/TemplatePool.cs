@@ -32,11 +32,22 @@ internal sealed class TemplatePool
 
     internal string[] Shuffle(Random random)
     {
-        var names = (string[])_names.Clone();
+        var names = new string[_names.Length];
         var order = new double[names.Length];
         for (int i = 0; i < order.Length; ++i)
-            order[i] = -Math.Log(1.0 - random.NextDouble()) / _weights[i];
-        Array.Sort(order, names);
+        {
+            double delay = -Math.Log(1.0 - random.NextDouble()) / _weights[i];
+            int at = i;
+            for (; at > 0 && order[at - 1] > delay; --at)
+            {
+                order[at] = order[at - 1];
+                names[at] = names[at - 1];
+            }
+
+            order[at] = delay;
+            names[at] = _names[i];
+        }
+
         return names;
     }
 }

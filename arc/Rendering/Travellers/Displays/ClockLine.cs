@@ -26,8 +26,8 @@ internal sealed class ClockLine : DisplayLine
     private const int Sunset = 2;
     private const int Night = 3;
 
-    private static readonly bool s_isFullDay =
-        CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Contains('H');
+    private static readonly bool s_isFullDay = CultureInfo.CurrentCulture.Name.Length == 0 ||
+                                               CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.Contains('H');
 
     private int _minute = Unset;
 
