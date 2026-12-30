@@ -74,7 +74,7 @@ public class JarBlockEntity : BlockEntity, IBlockEntityClientSerializable
         return (Level.GetGameTime() - _wobbleStart + partialTicks) / (Wobble == JarWobble.Nod ? NodTicks : ShakeTicks);
     }
 
-    internal virtual ItemInstance MakeItem() => JarContents.MakeJar((JarBlock)Block, Lid);
+    internal virtual ItemInstance MakeItem() => JarContents.MakeJar((JarBlock)GetBlock(), Lid);
 
     protected virtual void Read(CompoundTag tag) => _lid = JarContents.ReadLid(tag);
 
