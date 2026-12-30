@@ -36,6 +36,7 @@ using ArcTwilightForest.Magnets;
 using ArcTwilightForest.Maps;
 using ArcTwilightForest.Materials;
 using ArcTwilightForest.Miniatures;
+using ArcTwilightForest.Mobs;
 using ArcTwilightForest.Mobs.Animals;
 using ArcTwilightForest.Mobs.Bosses;
 using ArcTwilightForest.Mobs.Monsters;
@@ -141,6 +142,9 @@ public sealed class TwilightForestMod : IModInitializer
         GraveMonsters.Register();
         CastleMonsters.Register();
         TwilightBosses.Register();
+        ParrotVoices.Register();
+        WildPrey.Register();
+        LecternTomes.Register();
         TwilightTrophies.Register();
         TwilightSpawners.Register();
         TwilightShelves.Register();

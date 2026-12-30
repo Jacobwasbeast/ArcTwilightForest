@@ -55,6 +55,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         ClientNotices.Register();
         ResourceManagerHelper.Get(ResourceType.ClientResources).RegisterReloadListener(new FeatTexts());
         CritterRendering.Register();
+        WornCicadaSong.Register();
         JarRendering.Register();
         CandleRendering.Register();
         WoodRendering.Register();
