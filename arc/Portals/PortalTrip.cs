@@ -42,7 +42,7 @@ internal static class PortalTrip
     {
         PortalSites sites = PortalSites.Get(level);
         BlockPos? known = sites.FindNearest(level, x, z, radius);
-        BlockPos portal = known ?? PortalGround.Find(level, x, z);
+        BlockPos portal = known ?? FindGround(level, new BlockPos(x, 0, z));
         for (int dx = -ChunksAround; dx <= ChunksAround; ++dx)
         {
             for (int dz = -ChunksAround; dz <= ChunksAround; ++dz)
@@ -54,6 +54,12 @@ internal static class PortalTrip
         PortalFrame.Build(level, portal);
         sites.Add(portal);
         return portal;
+    }
+
+    private static BlockPos FindGround(ServerLevel level, BlockPos wanted)
+    {
+        BlockPos safe = PortalSafety.FindSafe(level, wanted);
+        return PortalGround.Find(level, safe.X, safe.Z);
     }
 
     private static BlockPos FindStand(ServerLevel level, BlockPos portal)

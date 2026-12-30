@@ -62,6 +62,24 @@ internal sealed class LandmarkAtlas
         return false;
     }
 
+    internal bool HasLandmark(int chunkX, int chunkZ)
+    {
+        int x = chunkX << 4;
+        int z = chunkZ << 4;
+        lock (_lock)
+        {
+            _near.Clear();
+            _sources[0].AddNear(chunkX, chunkZ, _near);
+            foreach (LandmarkSite site in _near)
+            {
+                if (site.FindPlan(_seed, _ground) is { } plan && plan.MobArea.Intersects(x, z, x | 15, z | 15))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     private void FindNear(int chunkX, int chunkZ)
     {
         _near.Clear();

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Arc.Api.Tags;
 using Arc.Api.Util;
+using ArcTwilightForest.Notices;
 using ArcTwilightForest.Terrain;
 using ConsolesForever.Blocks;
 using ConsolesForever.Blocks.States;
@@ -17,6 +18,7 @@ namespace ArcTwilightForest.Portals;
 internal static class PortalLighter
 {
     private const int CheckTicks = 20;
+    private const int WarningTicks = 100;
     private const double Reach = 32.0;
     private const double LightningReach = 3.0;
 
@@ -31,7 +33,7 @@ internal static class PortalLighter
         {
             ItemEntity thrown = FindThrown(level, player);
             if (thrown != null)
-                Light(level, thrown);
+                Light(level, player, thrown);
         }
     }
 
@@ -55,12 +57,19 @@ internal static class PortalLighter
         return null;
     }
 
-    private static void Light(ServerLevel level, ItemEntity thrown)
+    private static void Light(ServerLevel level, Player player, ItemEntity thrown)
     {
         var start = new BlockPos(thrown);
         List<BlockPos> pool = PortalPool.Find(level, start);
         if (pool == null)
             return;
+        if (!PortalSafety.IsSafe(level, start))
+        {
+            if (level.GetGameTime() % WarningTicks == 0)
+                PlayerNotice.Tell(player, "misc.twilightforest.portal_unsafe");
+            return;
+        }
+
         ItemInstance stack = thrown.GetItem();
         stack.Shrink(1);
         if (stack.IsEmpty())
