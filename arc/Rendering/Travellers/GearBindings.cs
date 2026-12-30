@@ -35,13 +35,13 @@ internal static class GearBindings
     internal static void Register()
     {
         s_swapHotbar = Add("swap_hotbar", ScancodeV, DPadRight);
-        AddTouch("swap_hotbar", player => Send(player, GearButton.SwapHotbar), HasPocket);
+        AddTouch(s_swapHotbar, "swap_hotbar", player => Send(player, GearButton.SwapHotbar), HasPocket);
         s_zoom = Add("zoom", ScancodeZ, DPadUp);
-        AddTouch("zoom", GoggleZoom.Latch, GoggleZoom.IsPossible);
+        AddTouch(s_zoom, "zoom", GoggleZoom.Latch, GoggleZoom.IsPossible);
         s_cycleMap = Add("item_display_map_cycle", ScancodeX, DPadDown);
-        AddTouch("cycle_map", player => Send(player, GearButton.CycleMap), HasMaps);
+        AddTouch(s_cycleMap, "cycle_map", player => Send(player, GearButton.CycleMap), HasMaps);
         s_redThread = Add("red_thread_vision", KeyBinding.Unbound, NoButton);
-        AddTouch("red_thread_vision", ThreadSight.Toggle, ThreadSight.CanToggle);
+        AddTouch(s_redThread, "red_thread_vision", ThreadSight.Toggle, ThreadSight.CanToggle);
         ClientTickEvents.EndClientTick.Register(Tick);
     }
 
@@ -52,9 +52,12 @@ internal static class GearBindings
     private static KeyBinding Add(string name, int key, int button) =>
         KeyBindingHelper.RegisterKeyBinding(new KeyBinding("key.twilightforest." + name, key, button, Category));
 
-    private static void AddTouch(string name, Action<LocalPlayer> pressed, Predicate<LocalPlayer> isUsable) =>
+    private static void AddTouch(KeyBinding binding, string name, Action<LocalPlayer> pressed,
+        Predicate<LocalPlayer> isUsable) =>
         TouchButtonRegistry.Register(new TouchButton(new Identifier(ArtFolder + name + ".png"), pressed)
         {
+            Id = TwilightRegistry.Id(name),
+            TranslationKey = binding.GetTranslationKey(),
             IsShown = isUsable
         });
 
