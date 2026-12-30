@@ -15,6 +15,7 @@ internal sealed class WoodSet
     private const float PlankResistance = 3.0f;
     private const float DoorStrength = 3.0f;
     private const float SwitchStrength = 0.5f;
+    private const int FuelTicks = 300;
     private const int PlankIgnition = 5;
     private const int PlankBurning = 20;
     private const int LogBurning = 5;
@@ -44,8 +45,8 @@ internal sealed class WoodSet
         SlabBlock slab = BuildingBlocks.AddSlab(name + "_slab", Material.Wood, Species.Planks, boards);
         BurnLikePlanks(slab);
         BurnLikePlanks(slab.Double);
-        AddBoards(name + "_fence", new FenceBlock(name, Material.Wood, Species.Planks), boards);
-        AddBoards(name + "_fence_gate", new FenceGateBlock(name, Material.Wood, Species.Planks), boards);
+        Kindle(AddBoards(name + "_fence", new FenceBlock(name, Material.Wood, Species.Planks), boards));
+        Kindle(AddBoards(name + "_fence_gate", new FenceGateBlock(name, Material.Wood, Species.Planks), boards));
         ArcBlockSettings hung = MakeSettings(Species.Planks).Strength(DoorStrength).NonOpaque();
         var door = new DoorBlock(Material.Wood);
         Door = BuildingBlocks.Add(name + "_door", door, new DoorItem(door), hung);
@@ -70,6 +71,8 @@ internal sealed class WoodSet
         BurnLikePlanks(block);
         return block;
     }
+
+    private static void Kindle(Block block) => FuelRegistry.Instance.Add(Item.ByBlock(block), FuelTicks);
 
     private static void BurnLikePlanks(Block block)
     {

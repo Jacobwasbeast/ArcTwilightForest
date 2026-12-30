@@ -48,8 +48,7 @@ public abstract class SkullCandleBlock : CandleHolderBlock
         {
             if (level.IsClientSide)
                 return true;
-            level.SetBlockAndUpdate(pos, state.SetValue(Candles, state.GetValue(Candles) + 1));
-            CandlePlacing.PlaySound(level, pos);
+            Stack(level, pos, state);
             if (!player.Abilities.Instabuild)
                 held.Shrink(1);
             return true;
@@ -81,6 +80,21 @@ public abstract class SkullCandleBlock : CandleHolderBlock
     private static bool CanStack(Level level, BlockPos pos, BlockState state, Player player, ItemInstance held) =>
         player.Abilities.MayBuild && !player.IsSneaking() && state.GetValue(Candles) < CandleLayout.Most &&
         CandleColour.Of(held) is { } colour && colour == ColourOf(level.GetBlockEntity(pos));
+
+    internal static bool TryStack(Level level, BlockPos pos, SkullCandleEntity skull, CandleColour colour)
+    {
+        BlockState state = level.GetBlockState(pos);
+        if (skull.Colour != colour || state.GetValue(Candles) >= CandleLayout.Most)
+            return false;
+        Stack(level, pos, state);
+        return true;
+    }
+
+    private static void Stack(Level level, BlockPos pos, BlockState state)
+    {
+        level.SetBlockAndUpdate(pos, state.SetValue(Candles, state.GetValue(Candles) + 1));
+        CandlePlacing.PlaySound(level, pos);
+    }
 
     private static bool CanTake(Player player, ItemInstance held) =>
         held.IsEmpty() && player.IsSneaking() && player.Abilities.MayBuild;

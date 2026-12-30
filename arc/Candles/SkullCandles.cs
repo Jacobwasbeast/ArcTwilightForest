@@ -46,11 +46,24 @@ internal static class SkullCandles
         if (player.IsSneaking() || !player.Abilities.MayBuild || CandleColour.Of(held) is not { } colour)
             return InteractionResult.Pass;
         BlockPos pos = hitResult.AsBlockPos;
-        BlockState state = level.GetBlockState(pos);
-        if (state.GetBlock() is not SkullBlock skull || SkullKind.Of(skull) is not { } kind)
+        if (!IsBareSkull(level, pos))
             return InteractionResult.Pass;
         if (level.IsClientSide)
             return InteractionResult.Success;
+        Top(level, pos, colour);
+        if (!player.Abilities.Instabuild)
+            held.Shrink(1);
+        return InteractionResult.Success;
+    }
+
+    internal static bool IsBareSkull(Level level, BlockPos pos) =>
+        level.GetBlock(pos) is SkullBlock skull && SkullKind.Of(skull) != null;
+
+    internal static void Top(Level level, BlockPos pos, CandleColour colour)
+    {
+        BlockState state = level.GetBlockState(pos);
+        var skull = (SkullBlock)state.GetBlock();
+        SkullKind kind = SkullKind.Of(skull);
         BlockState topped = skull.IsWall()
             ? kind.Wall.DefaultBlockState.SetValue(WallSkullCandleBlock.Facing,
                 state.GetValue(HorizontalDirectionalBlock.FacingProperty))
@@ -59,8 +72,5 @@ internal static class SkullCandles
         if (level.GetBlockEntity(pos) is SkullCandleEntity candle)
             candle.Colour = colour;
         CandlePlacing.PlaySound(level, pos);
-        if (!player.Abilities.Instabuild)
-            held.Shrink(1);
-        return InteractionResult.Success;
     }
 }

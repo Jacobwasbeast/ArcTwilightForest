@@ -4,6 +4,8 @@ using ArcTwilightForest.Building;
 using ArcTwilightForest.Gear;
 using ArcTwilightForest.Ominous;
 using ConsolesForever.Blocks;
+using ConsolesForever.Blocks.Containers;
+using ConsolesForever.Items;
 
 namespace ArcTwilightForest.Candles;
 
@@ -35,6 +37,7 @@ internal static class TwilightCandles
         foreach (CandleColour colour in CandleColour.All)
         {
             BuildingBlocks.Add(colour.Name, colour.Candle, Wax());
+            DispenserBlock.DispenserRegistry.Add(Item.ByBlock(colour.Candle), new CandleDispensing());
             ominous[colour.Index] = TwilightRegistry.AddBlock("ominous_" + colour.Name, colour.Ominous, Wax());
         }
 

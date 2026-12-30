@@ -185,6 +185,27 @@ public sealed class CandelabraBlock : CandleHolderBlock
         level.SetBlockAndUpdate(pos, state);
     }
 
+    internal static bool TryFill(Level level, BlockPos pos, CandelabraEntity holder, CandleColour colour)
+    {
+        for (int i = 0; i < Places; ++i)
+        {
+            if (holder.GetCandle(i) != null)
+                continue;
+            Fit(level, pos, level.GetBlockState(pos), holder, i, colour);
+            return true;
+        }
+
+        return false;
+    }
+
+    private static void Fit(Level level, BlockPos pos, BlockState state, CandelabraEntity holder, int place,
+        CandleColour colour)
+    {
+        holder.SetCandle(place, colour);
+        ShowCandles(level, pos, state, holder);
+        CandlePlacing.PlaySound(level, pos);
+    }
+
     private static bool Swap(Level level, BlockPos pos, BlockState state, Player player, ItemInstance held, int place)
     {
         if (level.IsClientSide || level.GetBlockEntity(pos) is not CandelabraEntity holder)
@@ -193,9 +214,7 @@ public sealed class CandelabraBlock : CandleHolderBlock
         CandleColour added = CandleColour.Of(held);
         if (present != null ? !player.IsSneaking() : added == null)
             return true;
-        holder.SetCandle(place, present == null ? added : null);
-        ShowCandles(level, pos, state, holder);
-        CandlePlacing.PlaySound(level, pos);
+        Fit(level, pos, state, holder, place, present == null ? added : null);
         if (present != null)
             CandlePlacing.GiveBack(player, present);
         else if (!player.Abilities.Instabuild)
