@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Arc.Api.Resource;
+using ArcTwilightForest.Loading;
 using ConsolesForever.Util.Io;
 
 namespace ArcTwilightForest.Paintings;
@@ -15,7 +16,7 @@ internal static class PaintingArts
         "castaway_paradise", "darkness", "lucid_lands", "music_in_the_mire", "the_hostile_paradise"
     };
 
-    private static readonly Lazy<PaintingArt[]> s_all = new(Load);
+    private static readonly Deferred<PaintingArt[]> s_all = new(Load);
 
     internal static PaintingArt[] All => s_all.Value;
 

@@ -2,6 +2,7 @@ using System;
 using Arc.Api.Client.Rendering;
 using Arc.Api.Registries;
 using ArcTwilightForest.Gear;
+using ArcTwilightForest.Loading;
 using ConsolesForever.Core;
 using ConsolesForever.Entities;
 using ConsolesForever.Items;
@@ -28,8 +29,8 @@ internal static class ArmourRendering
 
     private static void Register(string metal, Func<float, ForestArmourModel> make)
     {
-        var inner = new Lazy<ForestArmourModel>(() => make(InnerGrow));
-        var outer = new Lazy<ForestArmourModel>(() => make(OuterGrow));
+        var inner = new Deferred<ForestArmourModel>(() => make(InnerGrow));
+        var outer = new Deferred<ForestArmourModel>(() => make(OuterGrow));
         foreach (string piece in new[] { "helmet", "chestplate", "leggings", "boots" })
         {
             Item item = Registry.Items.Get(TwilightRegistry.Id(metal + "_" + piece));

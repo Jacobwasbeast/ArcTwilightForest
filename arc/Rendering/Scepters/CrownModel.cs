@@ -1,4 +1,5 @@
 using System;
+using ArcTwilightForest.Loading;
 using ConsolesForever.Client;
 using ConsolesForever.Client.Models;
 using ConsolesForever.Client.Renderer.Items;
@@ -20,7 +21,7 @@ internal sealed class CrownModel : Model
     private const float IconYaw = 45.0f;
 
     private static readonly ResourceLocation s_texture = new(TwilightForestMod.Id, "entity/twilightlich64");
-    private static readonly Lazy<CrownModel> s_crown = new(() => new CrownModel());
+    private static readonly Deferred<CrownModel> s_crown = new(() => new CrownModel());
 
     private readonly ModelPart _crown;
 

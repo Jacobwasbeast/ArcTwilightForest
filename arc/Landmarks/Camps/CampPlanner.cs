@@ -1,5 +1,6 @@
 using System;
 using ArcTwilightForest.Landmarks.Templates;
+using ArcTwilightForest.Loading;
 using ConsolesForever.Core;
 using Random = ConsolesForever.Util.Math.Random;
 
@@ -19,7 +20,7 @@ internal sealed class CampPlanner
     private const int LowFloor = 2;
     private const int GroundLines = 2;
 
-    private static readonly Lazy<TemplatePools> s_pools = new(() => new TemplatePools("camp"));
+    private static readonly Deferred<TemplatePools> s_pools = new(() => new TemplatePools("camp"));
 
     private readonly LandmarkLayout _layout;
 

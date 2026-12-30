@@ -1,6 +1,7 @@
 using System;
 using Arc.Api.Client.Event.Lifecycle;
 using Arc.Api.Client.Rendering;
+using ArcTwilightForest.Loading;
 using ArcTwilightForest.Rendering.Travellers.Displays;
 using ArcTwilightForest.Rendering.Travellers.Moves;
 using ArcTwilightForest.Travellers;
@@ -19,14 +20,14 @@ internal static class TravellersRendering
 {
     private static readonly ResourceLocation s_goggleEyes =
         new("twilightforest:textures/models/armor/travellers_layer_1_down.png");
-    private static readonly Lazy<GogglesModel> s_goggles = new(() => new GogglesModel());
-    private static readonly Lazy<TravellersBootsModel> s_boots = new(() => new TravellersBootsModel());
-    private static readonly Lazy<VestModel> s_vest = new(() => new VestModel(true, false, false));
+    private static readonly Deferred<GogglesModel> s_goggles = new(() => new GogglesModel());
+    private static readonly Deferred<TravellersBootsModel> s_boots = new(() => new TravellersBootsModel());
+    private static readonly Deferred<VestModel> s_vest = new(() => new VestModel(true, false, false));
     private static readonly GloveModels s_gloves = new(false);
     private static readonly GloveModels s_glovedVest = new(true);
-    private static readonly Lazy<WingsModel> s_wings = new(() => new WingsModel(true, false));
-    private static readonly Lazy<WingsModel> s_beltedWings = new(() => new WingsModel(true, true));
-    private static readonly Lazy<WingsModel> s_belt = new(() => new WingsModel(false, true));
+    private static readonly Deferred<WingsModel> s_wings = new(() => new WingsModel(true, false));
+    private static readonly Deferred<WingsModel> s_beltedWings = new(() => new WingsModel(true, true));
+    private static readonly Deferred<WingsModel> s_belt = new(() => new WingsModel(false, true));
 
     internal static void Register()
     {
