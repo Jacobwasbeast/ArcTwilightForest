@@ -17,6 +17,9 @@ internal static class HoverLines
         AddPlain(lines, L10N.GetString(key));
     }
 
+    internal static void AddRed(List<HtmlString> lines, string key) =>
+        lines.Add(new HtmlString(L10N.GetString(key), MinecraftColour.HTMLColorC, false, false, 0));
+
     internal static void AddCount(List<HtmlString> lines, string key, int count)
     {
         AddPlain(lines, Fill(key, count.ToString(CultureInfo.InvariantCulture)));

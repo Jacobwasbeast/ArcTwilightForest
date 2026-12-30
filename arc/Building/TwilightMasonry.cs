@@ -28,7 +28,6 @@ internal static class TwilightMasonry
     private const float GlassHardness = 0.3f;
     private const int ShelfIgnition = 5;
     private const int ShelfBurning = 20;
-    private const float CinderHardness = 1.0f;
 
     internal static Block HugeStalk { get; private set; }
     internal static Block Deadrock { get; private set; }
@@ -183,10 +182,6 @@ internal static class TwilightMasonry
         HugeStalk = BuildingBlocks.AddPillar("huge_stalk", ArcBlockSettings.Of(Material.Wood, MaterialColor.Plant)
             .Strength(StoneHardness, StalkResistance).Sounds(SoundType.Stem).BreakByTool(ArcToolTags.Axes));
         CompostingChanceRegistry.Instance.Add(HugeStalk, StalkCompost);
-        ArcBlockSettings cinder = ArcBlockSettings.Of(Material.Wood, MaterialColor.ColorGrey)
-            .Strength(CinderHardness).BreakByTool(ArcToolTags.Axes);
-        BuildingBlocks.AddPillar("cinder_log", cinder);
-        BuildingBlocks.AddCube("cinder_wood", cinder);
         Trollsteinn = BuildingBlocks.Add("trollsteinn", new TrollsteinnBlock(),
             Quarried(MaterialColor.Stone, TrollsteinnHardness, StoneResistance).TicksRandomly());
     }

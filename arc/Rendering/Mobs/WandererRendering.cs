@@ -4,6 +4,7 @@ using ArcTwilightForest.Mobs.Monsters.Giants;
 using ArcTwilightForest.Mobs.Monsters.Rising;
 using ArcTwilightForest.Mobs.Monsters.Tome;
 using ArcTwilightForest.Projectiles;
+using ArcTwilightForest.Rendering.Annihilation;
 using ArcTwilightForest.Rendering.Mobs.Castle;
 using ArcTwilightForest.Rendering.Mobs.Giants;
 using ArcTwilightForest.Rendering.Mobs.Rising;
@@ -17,6 +18,8 @@ namespace ArcTwilightForest.Rendering.Mobs;
 internal static class WandererRendering
 {
     private const float CubeShadow = 1.0f;
+    private const float RovingSize = 2.0f;
+    private const float RovingLift = 1.5f;
 
     internal static void Register()
     {
@@ -27,6 +30,7 @@ internal static class WandererRendering
         MobRendering.Add(CastleMonsters.Adherent, dispatcher => new AdherentRenderer(dispatcher));
         MobRendering.Add(CastleMonsters.HarbingerCube, dispatcher => new ForestMobRenderer(dispatcher,
             new FourLeggedModel("harbinger_cube", null), CubeShadow, new MobTextures("apocalypse2")));
+        MobRendering.Add(CastleMonsters.RovingCube, dispatcher => new CubeRenderer(dispatcher, RovingSize, RovingLift));
         EntityRendererRegistry.Instance.Register(TwilightProjectiles.TomeBoltType,
             (dispatcher, context) => new ThrownItemRenderer(dispatcher, Items.Paper));
     }

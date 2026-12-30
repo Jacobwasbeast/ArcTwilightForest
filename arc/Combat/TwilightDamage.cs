@@ -14,6 +14,7 @@ internal sealed class TwilightDamage : DamageSource
     internal static TwilightDamage Oreberry { get; } = new(" was stabbed to death by an oreberry bush");
     internal static DamageSource Fiery { get; } = new TwilightDamage(" walked onto a Fiery block").SetIsFire();
     internal static TwilightDamage Knightmetal { get; } = new(" was skewered by a Knightmetal block");
+    internal static TwilightDamage Slider { get; } = new(" was sliced up by a Sliding Trap");
     internal static DamageSource Freeze { get; } = new TwilightDamage(" froze to death").BypassArmor();
     internal static DamageSource Expired { get; } =
         new TwilightDamage("'s life expired").BypassArmor().BypassInvul();

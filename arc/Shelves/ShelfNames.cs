@@ -28,7 +28,7 @@ internal static class ShelfNames
         "mossy_nagastone_stairs_right nagastone_head nagastone spiral_bricks bold_stone_pillar twisted_stone " +
         "twisted_stone_pillar terrorcotta_lines terrorcotta_curves terrorcotta_arcs skeleton_skull_candle " +
         "wither_skeleton_skull_candle player_skull_candle zombie_skull_candle creeper_skull_candle " +
-        "keepsake_casket skull_chest wrought_iron_fence candelabra candle white_candle light_gray_candle " +
+        "keepsake_casket skull_chest wrought_iron_fence brazier candelabra candle white_candle light_gray_candle " +
         "gray_candle black_candle brown_candle red_candle orange_candle yellow_candle lime_candle " +
         "green_candle cyan_candle light_blue_candle blue_candle purple_candle magenta_candle pink_candle " +
         "coronation_carpet huge_water_lily huge_lily_pad maze_slime_block mazestone mazestone_brick " +
@@ -49,7 +49,7 @@ internal static class ShelfNames
         "pink_castle_door yellow_castle_door blue_castle_door violet_castle_door pink_force_field " +
         "orange_force_field green_force_field blue_force_field violet_force_field uncrafting_table " +
         "iron_ladder rope ironwood_block steeleaf_block fiery_block knightmetal_block carminite_block " +
-        "arctic_fur_block cinder_log cinder_wood twilight_portal_miniature_structure " +
+        "arctic_fur_block cinder_furnace cinder_log cinder_wood slider twilight_portal_miniature_structure " +
         "naga_courtyard_miniature_structure lich_tower_miniature_structure " +
         "minotaur_labyrinth_miniature_structure dark_tower_miniature_structure";
 
@@ -60,7 +60,7 @@ internal static class ShelfNames
         "armor_shard armor_shard_cluster knightmetal_ingot knightmetal_ring tannin treated_leather " +
         "tanned_leather fiery_blood fiery_tears fiery_ingot arctic_fur alpha_yeti_fur brittle_potion_flask " +
         "greater_potion_flask exanimate_essence crown_splinter red_thread borer_essence carminite tower_key " +
-        "magic_beans four_leaf_clover copper_nugget iron_berry gold_berry copper_berry essence_berry " +
+        "cube_talisman magic_beans four_leaf_clover copper_nugget iron_berry gold_berry copper_berry essence_berry " +
         "music_disc_thread music_disc_findings music_disc_radiance music_disc_steps music_disc_motion " +
         "music_disc_wayfarer music_disc_home music_disc_maker music_disc_superstitious naga_banner_pattern " +
         "lich_banner_pattern minoshroom_banner_pattern hydra_banner_pattern knight_phantom_banner_pattern " +
@@ -89,8 +89,9 @@ internal static class ShelfNames
         "ironwood_pickaxe ironwood_axe ironwood_hoe steeleaf_helmet steeleaf_chestplate steeleaf_leggings " +
         "steeleaf_boots steeleaf_sword steeleaf_shovel steeleaf_pickaxe steeleaf_axe steeleaf_hoe " +
         "knightmetal_helmet knightmetal_chestplate knightmetal_leggings knightmetal_boots knightmetal_sword " +
-        "knightmetal_pickaxe knightmetal_axe block_and_chain knightmetal_shield fiery_helmet fiery_chestplate " +
-        "fiery_leggings fiery_boots fiery_sword fiery_pickaxe mazebreaker_pickaxe gold_minotaur_axe " +
+        "knightmetal_pickaxe knightmetal_axe block_and_chain cube_of_annihilation knightmetal_shield " +
+        "fiery_helmet fiery_chestplate fiery_leggings fiery_boots fiery_sword fiery_pickaxe mazebreaker_pickaxe " +
+        "gold_minotaur_axe " +
         "diamond_minotaur_axe arctic_helmet arctic_chestplate arctic_leggings arctic_boots ice_sword " +
         "triple_bow seeker_bow ice_bow ender_bow yeti_helmet yeti_chestplate yeti_leggings yeti_boots " +
         "giant_sword giant_pickaxe glass_sword ice_bomb phantom_helmet phantom_chestplate naga_chestplate " +

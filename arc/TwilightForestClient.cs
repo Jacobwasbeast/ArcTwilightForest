@@ -5,6 +5,7 @@ using ArcTwilightForest.Notices;
 using ArcTwilightForest.Rendering;
 using ArcTwilightForest.Rendering.Armour;
 using ArcTwilightForest.Rendering.Aurora;
+using ArcTwilightForest.Rendering.Braziers;
 using ArcTwilightForest.Rendering.Candles;
 using ArcTwilightForest.Rendering.Caskets;
 using ArcTwilightForest.Rendering.Charms;
@@ -58,6 +59,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         WornCicadaSong.Register();
         JarRendering.Register();
         CandleRendering.Register();
+        BrazierRenderer.Register();
         WoodRendering.Register();
         BiomeChangeView.Register();
         ThreadSight.Register();
@@ -84,6 +86,7 @@ public sealed class TwilightForestClient : IClientModInitializer
         OreMeterView.Register();
         FanGustView.Register();
         ShroudTooltip.Register();
+        UnfinishedTooltip.Register();
         TwilightParticles.Register();
         CloudWeatherRenderer.Register();
         LockedWeather.Register();

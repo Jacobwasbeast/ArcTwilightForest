@@ -131,7 +131,7 @@ internal static class CandleFlames
     internal static bool IsWet(Level level, BlockPos pos) =>
         level.GetExtraBlockState(pos).GetMaterial() == Material.Water;
 
-    private static bool IsLighter(ItemInstance held) =>
+    internal static bool IsLighter(ItemInstance held) =>
         held.GetItem() == Items.FlintAndSteel || held.GetItem() == Items.FireCharge;
 
     private static ParticleType GetFlame(CandleLighting lighting)

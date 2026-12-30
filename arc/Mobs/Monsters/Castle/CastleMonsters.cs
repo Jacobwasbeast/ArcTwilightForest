@@ -6,6 +6,7 @@ internal static class CastleMonsters
 {
     internal static MobKind Adherent { get; private set; }
     internal static MobKind HarbingerCube { get; private set; }
+    internal static MobKind RovingCube { get; private set; }
 
     internal static void Register()
     {
@@ -15,5 +16,8 @@ internal static class CastleMonsters
         HarbingerCube = MobRegistry.Add("harbinger_cube",
             MobRegistry.Build<HarbingerCube>(SpawnGroup.Monster, (type, level) => new HarbingerCube(level), 1.9f, 2.4f)
                 .FireImmune(), voice);
+        RovingCube = MobRegistry.Add("roving_cube",
+            MobRegistry.Build<RovingCube>(SpawnGroup.Monster, (type, level) => new RovingCube(level), 1.2f, 2.1f),
+            voice);
     }
 }

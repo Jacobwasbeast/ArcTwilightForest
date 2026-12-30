@@ -1,6 +1,9 @@
 using Arc.Api.Client.Rendering;
+using ArcTwilightForest.Annihilation;
 using ArcTwilightForest.Bows;
 using ArcTwilightForest.Projectiles;
+using ArcTwilightForest.Rendering.Annihilation;
+using ArcTwilightForest.Sliders;
 
 namespace ArcTwilightForest.Rendering.Projectiles;
 
@@ -17,5 +20,8 @@ internal static class ProjectileRendering
             (dispatcher, context) => new MoonwormShotRenderer(dispatcher));
         renderers.Register(TwilightProjectiles.SpikedBallType,
             (dispatcher, context) => new SpikedBallRenderer(dispatcher));
+        renderers.Register(TwilightAnnihilation.CubeType,
+            (dispatcher, context) => new CubeRenderer(dispatcher, 1.0f, AnnihilationCube.Width / 2.0f));
+        renderers.Register(TwilightSliders.TrapType, (dispatcher, context) => new SlidingTrapRenderer(dispatcher));
     }
 }

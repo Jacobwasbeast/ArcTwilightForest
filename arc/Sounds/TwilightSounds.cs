@@ -71,6 +71,8 @@ internal static class TwilightSounds
     internal static SoundEvent DoorActivate { get; private set; }
     internal static SoundEvent DoorReappear { get; private set; }
     internal static SoundEvent DoorVanish { get; private set; }
+    internal static SoundEvent BlockAnnihilated { get; private set; }
+    internal static SoundEvent SliderMove { get; private set; }
     internal static SoundEvent BeanstalkGrow { get; private set; }
     internal static SoundEvent FanWhoosh { get; private set; }
     internal static SoundEvent LampBurn { get; private set; }
@@ -145,6 +147,8 @@ internal static class TwilightSounds
         DoorActivate = Add("block.twilightforest.door.activate");
         DoorReappear = Add("block.twilightforest.door.reappear");
         DoorVanish = Add("block.twilightforest.door.vanish");
+        BlockAnnihilated = Add("block.twilightforest.generic.annihilation");
+        SliderMove = Add("block.twilightforest.slider.move");
         BeanstalkGrow = Add("block.twilightforest.beanstalk.grow");
         TwilightCast = Add("item.twilightforest.twilight_scepter.use");
         TwilightHit = Add("item.twilightforest.twilight_scepter.pearl_hit");
