@@ -80,6 +80,15 @@ internal sealed class PieceCanvas
     internal void Cover(BlockState state, int x0, int y0, int z0, int x1, int y1, int z1) =>
         Shell(state, state, x0, y0, z0, x1, y1, z1, true);
 
+    internal void FillDown(BlockState state, int x, int y, int z)
+    {
+        BlockPos pos = Find(x, y, z);
+        if (!Clip.IsInside(pos))
+            return;
+        for (; pos.Y >= LowestBlock && Level.GetBlockState(pos).GetMaterial().IsReplaceable(); pos = pos.Below())
+            Level.SetBlock(pos, state, Block.UpdateClients, false);
+    }
+
     internal void Shell(BlockState edge, BlockState inside, int x0, int y0, int z0, int x1, int y1, int z1,
         bool onlySolid = false, float chance = 1.0f)
     {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArcTwilightForest.Landmarks.AuroraPalaces;
 using ArcTwilightForest.Landmarks.DarkTowers;
 using ArcTwilightForest.Landmarks.HedgeMazes;
 using ArcTwilightForest.Landmarks.Hills;
@@ -24,6 +25,7 @@ internal static class LandmarkStyles
         s_styles.Add(Landmark.KnightStronghold, new StrongholdStyle());
         s_styles.Add(Landmark.DarkTower, new DarkTowerStyle());
         s_styles.Add(Landmark.YetiLair, new YetiLairStyle());
+        s_styles.Add(Landmark.AuroraPalace, new AuroraPalaceStyle());
     }
 
     internal static LandmarkStyle Get(Landmark kind) => s_styles.GetValueOrDefault(kind);

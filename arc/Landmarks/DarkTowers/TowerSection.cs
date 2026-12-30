@@ -8,8 +8,6 @@ namespace ArcTwilightForest.Landmarks.DarkTowers;
 
 internal abstract class TowerSection : TowerPiece
 {
-    private const long ColumnSalt = 321534781L;
-    private const long RowSalt = 756839L;
     private const int DoorDrop = 4;
     private const int LowestWing = 8;
     private const int HighestWing = 250;
@@ -31,9 +29,6 @@ internal abstract class TowerSection : TowerPiece
     internal abstract void Grow(LandmarkLayout layout);
 
     protected static int RoundHeight(int height) => height / HeightStep * HeightStep + 1;
-
-    protected Random MakeRandom(Level level) =>
-        new(level.GetSeed() + Box.X0 * ColumnSalt ^ Box.Z0 * RowSalt);
 
     protected BlockPos FindDoor(Rotation turn) => FindDoor(turn, Height - DoorDepth);
 

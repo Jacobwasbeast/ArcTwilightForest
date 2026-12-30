@@ -22,6 +22,8 @@ internal sealed class LandmarkLayout
 
     internal void Add(LandmarkPiece piece) => _pieces.Add(piece);
 
+    internal void Clear() => _pieces.Clear();
+
     internal LandmarkPiece FindCollision(BoundingBox box, LandmarkPiece except = null)
     {
         foreach (LandmarkPiece piece in _pieces)
