@@ -1,5 +1,6 @@
 using System;
 using Arc.Api.Client.Rendering;
+using ArcTwilightForest.Rendering.Drawing;
 using ArcTwilightForest.Rendering.Prospecting;
 using ArcTwilightForest.Travellers.Storage;
 using ConsolesForever.Client;
@@ -42,9 +43,16 @@ internal sealed class ItemDisplayView
     {
         MapItemSavedData map = FindMap(contents.ActiveMap, player.Level);
         int width = map == null ? 0 : MapSize;
+        int bottom = map == null ? Edge : Edge + MapRoom;
         for (int i = 0; i < _lines.Length; ++i)
-            if (contents.Has(DisplayCase.Compass + i))
-                width = Math.Max(width, _lines[i].Measure(context, player));
+        {
+            if (!contents.Has(DisplayCase.Compass + i))
+                continue;
+            width = Math.Max(width, _lines[i].Measure(context, player));
+            bottom += DisplayLine.Height;
+        }
+
+        HudFit.Begin(context, Edge + width, bottom);
         int middle = Edge + width / 2;
         int top = Edge;
         if (map != null)
@@ -60,6 +68,8 @@ internal sealed class ItemDisplayView
             _lines[i].Draw(context, player, middle, top);
             top += DisplayLine.Height;
         }
+
+        HudFit.End();
     }
 
     private static MapItemSavedData FindMap(ItemInstance map, Level level) =>

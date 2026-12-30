@@ -3,6 +3,7 @@ using System.Globalization;
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Notices;
 using ArcTwilightForest.Prospecting;
+using ArcTwilightForest.Rendering.Drawing;
 using ConsolesForever.Blocks;
 using ConsolesForever.Core;
 using ConsolesForever.Nbt;
@@ -63,15 +64,17 @@ internal sealed class OreTable
 
     internal CompoundTag Source { get; }
 
-    internal void Draw(DrawContext context, int left, int top)
+    internal void Draw(HudDrawContext context, int left, int top)
     {
         int nameWidth = Measure(context, 0);
         int countWidth = Measure(context, 1);
         int width = nameWidth + Gap + countWidth + Gap + Measure(context, 2);
         foreach (string header in _headers)
             width = System.Math.Max(width, context.GetTextWidth(header));
-        context.Fill(left, top, left + width + Pad * 2,
-            top + (_headers.Length + _rows.Count) * LineHeight + Pad * 2, Shade);
+        int right = left + width + Pad * 2;
+        int bottom = top + (_headers.Length + _rows.Count) * LineHeight + Pad * 2;
+        HudFit.Begin(context, right, bottom);
+        context.Fill(left, top, right, bottom, Shade);
         int x = left + Pad;
         int y = top + Pad;
         foreach (string header in _headers)
@@ -90,6 +93,8 @@ internal sealed class OreTable
             context.DrawText(row[2], x + nameWidth + Gap + countWidth + Gap, y, colour, false);
             y += LineHeight;
         }
+
+        HudFit.End();
     }
 
     private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
