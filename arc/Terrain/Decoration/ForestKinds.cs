@@ -23,6 +23,7 @@ internal static class ForestKinds
     internal const uint Everywhere = uint.MaxValue;
     internal const uint MushroomWoods = Mushrooms | DenseMushrooms;
     internal const uint LeafyWoods = Forest | DenseForest | Fireflies | MushroomWoods;
+    internal const uint CampSites = Forest | Fireflies | Mushrooms | Clearing | Savannah;
     internal const uint OpenWoods = LeafyWoods | Clearing | Savannah;
     internal const uint HollowTrees = LeafyWoods | Savannah | Enchanted | FireSwamp;
     internal const uint Grassy = OpenWoods | Swamp | FireSwamp | Spooky;

@@ -23,6 +23,7 @@ internal abstract class LandmarkStyle
     internal virtual int Margin => 0;
     internal virtual int HighestMob => int.MaxValue;
     internal virtual bool IsLichTower => false;
+    internal virtual bool RulesMobs => true;
     protected virtual bool IsCentered => true;
     protected virtual bool FollowsGround => false;
 

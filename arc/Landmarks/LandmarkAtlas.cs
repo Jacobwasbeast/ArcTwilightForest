@@ -53,7 +53,8 @@ internal sealed class LandmarkAtlas
             FindNear(pos.X >> 4, pos.Z >> 4);
             foreach (LandmarkSite site in _near)
             {
-                if (site.FindPlan(_seed, _ground) is { } plan && TryFindMobs(plan, category, pos, out mobs))
+                if (site.FindPlan(_seed, _ground) is { } plan && plan.Style.RulesMobs &&
+                    TryFindMobs(plan, category, pos, out mobs))
                     return true;
             }
         }

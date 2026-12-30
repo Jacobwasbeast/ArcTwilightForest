@@ -11,7 +11,6 @@ using ConsolesForever.Items.Brewing;
 using ConsolesForever.Items.Enchantments;
 using ConsolesForever.Items.Recipes;
 using ConsolesForever.Levels;
-using ConsolesForever.Loot;
 using GameBlocks = ConsolesForever.Blocks.Blocks;
 using GameItems = ConsolesForever.Items.Items;
 using Random = ConsolesForever.Util.Math.Random;
@@ -98,16 +97,9 @@ internal static class RoomStorage
         stand.Fuel = LeastFuel + random.NextInt(FuelSpread);
     }
 
-    private static ItemInstance PickStored(Level level, string label, Random random)
-    {
-        if (label != TowerLoot.Jar)
-            return new ItemInstance(JavaRecipes.ItemNamed(MinecraftSpace + label));
-        var table = new ResourceLocation(TwilightForestMod.Id, TowerLoot.Get(label));
-        LootTableContext context = new LootTableContextBuilder(level).Build();
-        foreach (ItemInstance stack in level.LootTables.Get(table).GetRandomItems(random, context))
-            return stack;
-        return ItemInstance.Empty;
-    }
+    private static ItemInstance PickStored(Level level, string label, Random random) => label == TowerLoot.Jar
+        ? LootPicks.PickFirst(level, TowerLoot.Get(label), random)
+        : new ItemInstance(JavaRecipes.ItemNamed(MinecraftSpace + label));
 
     private static void LowerShelf(FurnitureSpot spot)
     {

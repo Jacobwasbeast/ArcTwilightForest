@@ -32,6 +32,7 @@ internal sealed class TemplateSpot
 
     internal BoundingBox Box { get; }
     internal Rotation Rotation => _placement.Rotation;
+    internal IReadOnlyList<TemplateBlock> Blocks => _template.Blocks;
 
     internal BlockPos Find(BlockPos pos)
     {
