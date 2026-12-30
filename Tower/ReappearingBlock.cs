@@ -28,6 +28,8 @@ public sealed class ReappearingBlock : VanishingBlock
 
     public override bool IsCubeShaped(BlockState state) => !state.GetValue(Vanished);
 
+    public override bool IsViewBlocking(BlockState state) => !state.GetValue(Vanished);
+
     public override AABB GetShape(BlockState state, LevelSource levelSource, BlockPos pos)
     {
         return state.GetValue(Vanished) ? s_trace : base.GetShape(state, levelSource, pos);

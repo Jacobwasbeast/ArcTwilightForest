@@ -43,6 +43,8 @@ public sealed class CastleDoorBlock : Block
 
     public override bool IsCubeShaped(BlockState state) => !state.GetValue(Vanished);
 
+    public override bool IsViewBlocking(BlockState state) => !state.GetValue(Vanished);
+
     public override PistonPushReaction GetPistonPushReaction(BlockState state) => PistonPushReaction.Block;
 
     public override AABB GetShape(BlockState state, LevelSource levelSource, BlockPos pos)
