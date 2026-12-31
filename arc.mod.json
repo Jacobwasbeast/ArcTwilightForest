@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "twilightforest",
   "name": "The Twilight Forest (Arc port)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An unofficial port of The Twilight Forest. Built from the fork, never downloaded.",
   "license": "LGPL-2.1 code, CC BY-NC-SA 4.0 art, all rights reserved sounds and structures",
   "assembly": "ArcTwilightForest.dll",

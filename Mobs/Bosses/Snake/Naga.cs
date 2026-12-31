@@ -271,7 +271,7 @@ public sealed class Naga : ForestBoss, IMultiEntityMob
             ItemInstance shield = player.UseItem;
             Item item = shield.GetItem();
             shield.HurtAndBreak(10, player);
-            player.Field0x738.AddCooldown(item, ShieldRest);
+            player.Cooldowns.AddCooldown(item, ShieldRest);
             player.StopUsingItem();
             Level.BroadcastEntityEvent(player, ShieldBreakEvent, 0);
         }

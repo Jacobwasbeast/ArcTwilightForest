@@ -82,7 +82,7 @@ internal static class HeadAttacks
         ItemInstance shield = player.UseItem;
         Item item = shield.GetItem();
         shield.HurtAndBreak(BiteShieldDamage, player);
-        player.Field0x738.AddCooldown(item, ShieldRest);
+        player.Cooldowns.AddCooldown(item, ShieldRest);
         player.StopUsingItem();
         Random random = player.Level.Random;
         player.Level.PlaySound(null, player.X, player.Y, player.Z,

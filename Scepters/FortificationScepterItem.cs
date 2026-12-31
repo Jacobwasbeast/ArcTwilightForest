@@ -30,7 +30,7 @@ public sealed class FortificationScepterItem : ScepterItem
         level.PlaySound(player, player.X, player.Y, player.Z, TwilightSounds.ShieldRaise, SoundSource.Players, 1.0f,
             (level.Random.NextFloat() - level.Random.NextFloat()) * PitchRange + 1.0f, TwilightSounds.Range);
         if (!player.Abilities.Instabuild)
-            player.Field0x738.AddCooldown(this, RestTicks);
+            player.Cooldowns.AddCooldown(this, RestTicks);
         return InteractionResult.Success;
     }
 }

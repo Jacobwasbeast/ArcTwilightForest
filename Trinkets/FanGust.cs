@@ -95,7 +95,7 @@ internal static class FanGust
             {
                 if (other.IsSneaking())
                     continue;
-                player.Field0x738.AddCooldown(fan, PlayerRest);
+                player.Cooldowns.AddCooldown(fan, PlayerRest);
                 blown += PlayerWear;
             }
             else if (!entity.IsPushable(player) && entity is not (ItemEntity or IProjectile))

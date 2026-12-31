@@ -18,6 +18,6 @@ public static class WornShieldHooks
     public static void Disabling(Player self, bool force, ref CallbackInfo ci)
     {
         if (self.UseItem.GetItem() is KnightmetalShieldItem shield)
-            self.Field0x738.AddCooldown(shield, DisabledTicks);
+            self.Cooldowns.AddCooldown(shield, DisabledTicks);
     }
 }
