@@ -5,6 +5,7 @@ using ConsolesForever.Client;
 using ConsolesForever.Client.Players;
 using ConsolesForever.Items;
 using ConsolesForever.Nbt;
+using ConsolesForever.Network;
 using ConsolesForever.Packs;
 using ConsolesForever.Util.Text;
 
@@ -24,7 +25,7 @@ internal static class OreMeterView
     private const int White = 0xffffff;
 
     private static readonly string[] s_dots = { ".", "..", "..." };
-    private static readonly OreTable[] s_tables = new OreTable[Minecraft.GetInstance().LocalPlayers.Length];
+    private static readonly OreTable[] s_tables = new OreTable[GameNetworkManager.MaxLocalPlayers];
 
     internal static void Register()
     {

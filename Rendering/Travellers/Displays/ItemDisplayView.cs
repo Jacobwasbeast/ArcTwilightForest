@@ -11,6 +11,7 @@ using ConsolesForever.Items;
 using ConsolesForever.Items.Tools;
 using ConsolesForever.Levels;
 using ConsolesForever.Levels.Storage;
+using ConsolesForever.Network;
 
 namespace ArcTwilightForest.Rendering.Travellers.Displays;
 
@@ -25,7 +26,7 @@ internal sealed class ItemDisplayView
 
     private static readonly ResourceLocation s_paper = new(Paper);
     private static readonly ItemDisplayView[] s_views =
-        new ItemDisplayView[Minecraft.GetInstance().LocalPlayers.Length];
+        new ItemDisplayView[GameNetworkManager.MaxLocalPlayers];
 
     private readonly DisplayLine[] _lines = { new CompassLine(), new ClockLine(), new MoonLine() };
 

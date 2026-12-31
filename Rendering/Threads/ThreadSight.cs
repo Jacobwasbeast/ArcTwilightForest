@@ -2,9 +2,9 @@ using Arc.Api.Client.Models;
 using Arc.Api.Client.Rendering;
 using ArcTwilightForest.Threads;
 using ArcTwilightForest.Travellers;
-using ConsolesForever.Client;
 using ConsolesForever.Client.Players;
 using ConsolesForever.Items;
+using ConsolesForever.Network;
 
 namespace ArcTwilightForest.Rendering.Threads;
 
@@ -17,7 +17,7 @@ internal static class ThreadSight
     private const float SpoolSize = 0.5f;
     private const float BundleSize = 0.25f;
 
-    private static readonly bool[] s_isOff = new bool[Minecraft.GetInstance().LocalPlayers.Length];
+    private static readonly bool[] s_isOff = new bool[GameNetworkManager.MaxLocalPlayers];
 
     internal static void Register()
     {
