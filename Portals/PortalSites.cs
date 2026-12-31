@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Arc.Api.Saving;
 using Arc.Api.World;
+using ArcTwilightForest.Terrain;
 using ConsolesForever.Core;
 using ConsolesForever.Levels;
 using ConsolesForever.Nbt;
@@ -11,7 +12,9 @@ namespace ArcTwilightForest.Portals;
 
 public sealed class PortalSites : VersionedSavedData
 {
-    private const string Name = "twilightforest_portals";
+    private const string OverworldName = "twilightforest_portals_overworld";
+    private const string ForestName = "twilightforest_portals_forest";
+    private const string SharedName = "twilightforest_portals";
     private const int Coordinates = 3;
 
     private readonly List<BlockPos> _sites = new();
@@ -24,7 +27,24 @@ public sealed class PortalSites : VersionedSavedData
 
     internal static PortalSites Get(ServerLevel level)
     {
-        return PersistentStateManager.GetOrCreate(level, Name, id => new PortalSites(id));
+        string name = level.Dimension.GetDimensionType() == TwilightWorld.Forest ? ForestName : OverworldName;
+        return PersistentStateManager.Get(level, name, Create) ?? Start(level, name);
+    }
+
+    private static PortalSites Start(ServerLevel level, string name)
+    {
+        PortalSites sites = PersistentStateManager.GetOrCreate(level, name, Create);
+        PortalSites shared = PersistentStateManager.Get(level, SharedName, Create);
+        if (shared == null)
+            return sites;
+        foreach (BlockPos pos in shared._sites)
+            sites.Add(pos);
+        return sites;
+    }
+
+    private static PortalSites Create(string id)
+    {
+        return new PortalSites(id);
     }
 
     internal void Add(BlockPos pos)
