@@ -23,7 +23,6 @@ internal static class GearBindings
     private const int ScancodeZ = 29;
     private const int ScancodeX = 27;
     private const int NoButton = 0;
-    private const int DPadRight = 6;
     private const int DPadUp = 7;
     private const int DPadDown = 8;
 
@@ -34,7 +33,7 @@ internal static class GearBindings
 
     internal static void Register()
     {
-        s_swapHotbar = Add("swap_hotbar", ScancodeV, DPadRight);
+        s_swapHotbar = Add("swap_hotbar", ScancodeV, NoButton);
         AddTouch(s_swapHotbar, "swap_hotbar", player => Send(player, GearButton.SwapHotbar), HasPocket);
         s_zoom = Add("zoom", ScancodeZ, DPadUp);
         AddTouch(s_zoom, "zoom", GoggleZoom.Latch, GoggleZoom.IsPossible);

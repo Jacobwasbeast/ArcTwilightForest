@@ -18,12 +18,14 @@ page shows what comes next.
 
 | | Keyboard | Controller | Touch |
 | --- | --- | --- | --- |
-| Swap hotbar with the traveller's belt | V | D-pad right | Hotbar, top right |
+| Swap hotbar with the traveller's belt | V | Not set | Hotbar, top right |
 | Zoom with the goggles (hold) | Z | D-pad up | Magnifier, top right |
 | Next map on the item display | X | D-pad down | Map, top right |
 | See red thread through walls | Not set | Not set | Spool, top right |
 
 A touch button only shows while you wear what it needs.
+
+You can choose a button for anything marked Not set in the game's controls menu.
 
 ## What works differently
 
